@@ -2,7 +2,7 @@ name: Supabase Keepalive
 
 on:
   schedule:
-    -cron: '0 8 */5 * *'
+    - cron: '0 8 */5 * *'
   workflow_dispatch: {}
 
 jobs:
@@ -11,27 +11,27 @@ jobs:
       steps:
       - name: Ping Supabase REST endpoint
           run: |
-          set -euo pipefail
-          URL="https://srugmuuyxpqhoemealxk.supabase.co/rest/v1/family_brain_rooms?select=room&limit=1"
-          KEY="${SUPABASE_PUBLISHABLE_KEY:-}"
+           set -euo pipefail
+           URL="https://srugmuuyxpqhoemealxk.supabase.co/rest/v1/family_brain_rooms?select=room&limit=1"
+           KEY="${SUPABASE_PUBLISHABLE_KEY:-}"
 
-          if [ -z "$KEY" ]; then
-          echo "Kein SUPABASE_PUBLISHABLE_KEY Secret gesetzt – sende Basis-Ping."
-          CODE=$(curl -sS -o /dev/null -w "\%{http_code}" "$URL" || true)
-          echo "Basis-Ping HTTP Status: $CODE"
-          exit 0
-          fi
+           if [ -z "$KEY" ]; then
+           echo "Kein SUPABASE_PUBLISHABLE_KEY Secret gesetzt – sende Basis-Ping."
+           CODE=$(curl -sS -o /dev/null -w "\%{http_code}" "$URL" || true)
+           echo "Basis-Ping HTTP Status: $CODE"
+           exit 0
+           fi
 
-          if [[ "$KEY" == sb_publishable_* ]] || [[ "$KEY" == sb_secret_* ]]; then
-          CODE=$(curl -sS -o /dev/null -w "%{http_code}" -H "apikey: $KEY" "$URL")
-          else
-          CODE=$(curl -sS -o /dev/null -w "%{http_code}" \
-          -H "apikey: $KEY" \
-          -H "Authorization: Bearer $KEY" \
-          "$URL")
-          fi
+           if [[ "$KEY" == sb_publishable_* ]] || [[ "$KEY" == sb_secret_* ]]; then
+           CODE=$(curl -sS -o /dev/null -w "%{http_code}" -H "apikey: $KEY" "$URL")
+           else
+           CODE=$(curl -sS -o /dev/null -w "%{http_code}" \
+           -H "apikey: $KEY" \
+           -H "Authorization: Bearer $KEY" \
+           "$URL")
+           fi
 
-          echo "Supabase Keepalive Status: $CODE"
-          test "$CODE" -eq 200
+           echo "Supabase Keepalive Status: $CODE"
+           test "$CODE" -eq 200
       env:
               SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
