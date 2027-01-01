@@ -973,6 +973,8 @@
       const qtyInput = document.getElementById(`st-item-qty-${boxId}`);
       const tagsInput = document.getElementById(`st-item-tags-${boxId}`);
       const photoInput = document.getElementById(`st-item-photo-${boxId}`);
+      const lentToInput = document.getElementById(`st-item-lentto-${boxId}`);
+      const lentDateInput = document.getElementById(`st-item-lentdate-${boxId}`);
 
       const name = nameInput?.value.trim();
       if (!name) return;
@@ -981,6 +983,8 @@
         .split(',')
         .map((t) => t.trim())
         .filter(Boolean);
+      const lentTo = lentToInput?.value.trim() || '';
+      const lentDate = lentDateInput?.value || '';
 
       let photo = '';
       if (photoInput?.files?.[0]) {
@@ -994,13 +998,17 @@
         name,
         qty,
         tags,
-        photo
+        photo,
+        lentTo,
+        lentDate
       });
 
       if (nameInput) nameInput.value = '';
       if (qtyInput) qtyInput.value = '1';
       if (tagsInput) tagsInput.value = '';
       if (photoInput) photoInput.value = '';
+      if (lentToInput) lentToInput.value = '';
+      if (lentDateInput) lentDateInput.value = '';
 
       saveState();
       renderStorageBoxes();
@@ -1011,12 +1019,22 @@
       const box = (appState.storageBoxes || []).find((b) => b.id === boxId);
       const item = box?.items?.find((i) => i.id === itemId);
       if (!item) return;
+      const isLentRoom = String(box.location || '').toLowerCase() === 'verliehen';
       const nextName = prompt('Gegenstand bearbeiten:', item.name);
       if (nextName === null || !nextName.trim()) return;
       const nextQty = prompt('Anzahl:', String(item.qty || 1));
       if (nextQty === null) return;
       const nextTags = prompt('Tags (kommagetrennt):', (item.tags || []).join(', '));
       if (nextTags === null) return;
+
+      if (isLentRoom || item.lentTo || item.lentDate) {
+        const nextLentTo = prompt('An wen verliehen?', item.lentTo || '');
+        if (nextLentTo === null) return;
+        const nextLentDate = prompt('Wann verliehen? (z. B. 2027-01-01 oder 01.01.2027)', item.lentDate || '');
+        if (nextLentDate === null) return;
+        item.lentTo = nextLentTo.trim();
+        item.lentDate = nextLentDate.trim();
+      }
 
       item.name = nextName.trim();
       item.qty = Math.max(1, Number(nextQty) || 1);
@@ -1184,6 +1202,7 @@
         cardsWrap.className = 'grid grid-cols-1 lg:grid-cols-2 gap-3';
 
         groupBoxes.forEach((b) => {
+          const isLentBox = meta.key.toLowerCase() === 'verliehen';
           const card = document.createElement('div');
           card.id = `storage-box-card-${b.id}`;
           card.className = 'rounded-2xl bg-white border p-3 space-y-2.5 text-xs';
@@ -1210,6 +1229,7 @@
                     ${it.photo ? `<img src="${it.photo}" alt="${it.name}" class="w-10 h-10 rounded-lg object-cover border border-slate-200 shrink-0" />` : ''}
                     <div class="min-w-0 flex-1">
                       <div class="font-semibold text-slate-800 break-words"><span class="font-extrabold text-violet-700">${it.qty}×</span> ${it.name}</div>
+                      ${(it.lentTo || it.lentDate) ? `<div class="flex flex-wrap gap-1 mt-1"><span class="px-1.5 py-0.5 rounded bg-rose-50 border border-rose-200 text-rose-800 text-[10px] font-bold">↗ Verliehen${it.lentTo ? ` an ${it.lentTo}` : ''}${it.lentDate ? ` (${it.lentDate})` : ''}</span></div>` : ''}
                       ${(it.tags || []).length ? `<div class="flex flex-wrap gap-1 mt-0.5">${it.tags.map((t) => `<span class="px-1.5 py-0.2 rounded bg-white border border-slate-200 text-[10px] text-slate-600">#${t}</span>`).join('')}</div>` : ''}
                     </div>
                   </div>
@@ -1228,6 +1248,10 @@
               <input id="st-item-name-${b.id}" type="text" required placeholder="Gegenstand..." class="px-2 py-1 rounded-lg border border-slate-300 text-[11px] sm:col-span-3" />
               <input id="st-item-qty-${b.id}" type="number" min="1" value="1" class="px-2 py-1 rounded-lg border border-slate-300 text-[11px] sm:col-span-1" title="Anzahl" />
               <input id="st-item-tags-${b.id}" type="text" placeholder="Tags (a, b)" class="px-2 py-1 rounded-lg border border-slate-300 text-[11px] sm:col-span-2" />
+              ${isLentBox ? `
+                <input id="st-item-lentto-${b.id}" type="text" placeholder="An wen verliehen?" class="px-2 py-1 rounded-lg border border-rose-300 bg-rose-50/40 text-[11px] sm:col-span-3" />
+                <input id="st-item-lentdate-${b.id}" type="date" class="px-2 py-1 rounded-lg border border-rose-300 bg-rose-50/40 text-[11px] sm:col-span-3" title="Wann verliehen?" />
+              ` : ''}
               <input id="st-item-photo-${b.id}" type="file" accept="image/*" capture="environment" class="text-[10px] sm:col-span-4" />
               <button type="submit" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold sm:col-span-2">+ Gegenstand</button>
             </form>
