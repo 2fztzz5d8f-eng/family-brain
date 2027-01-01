@@ -8,7 +8,7 @@ on:
 jobs:
   ping-supabase:
     runs-on: ubuntu-latest
-    steps:
+      steps:
       - name: Ping Supabase REST endpoint
         run: |
           set -euo pipefail
