@@ -2,7 +2,6 @@ name: Supabase Keepalive
 
 on:
   schedule:
-# Läuft alle 5 Tage um 08:00 UTC
 - cron: '0 8 */5 * *'
   workflow_dispatch: {}
 
