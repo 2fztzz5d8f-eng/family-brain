@@ -199,6 +199,9 @@
         <button type="button" data-section="todos" onclick="setActiveSection('todos')" class="section-tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition bg-slate-100 hover:bg-slate-200 text-slate-700">
           ✅ To-Do-Listen
         </button>
+        <button type="button" data-section="storage" onclick="setActiveSection('storage')" class="section-tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition bg-slate-100 hover:bg-slate-200 text-slate-700">
+          📦 Lager &amp; Kisten
+        </button>
         <button type="button" data-section="projects" onclick="setActiveSection('projects')" class="section-tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition bg-slate-100 hover:bg-slate-200 text-slate-700">
           📋 Projekt-Listen
         </button>
@@ -506,152 +509,734 @@
           <ul id="wishlistList" class="space-y-2 max-h-72 overflow-y-auto custom-scroll pr-1"></ul>
         </div>
 
-        <div id="section-stars" class="glass-card p-4 sm:p-5 space-y-4 lg:col-span-2">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <!-- Lager & Kisten direkt neben den To-Do-Listen im Grid -->
+        <div id="section-storage" class="glass-card p-4 sm:p-5 space-y-4 lg:col-span-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">📦 Lager &amp; Kisten · Inventar &amp; QR-Etiketten</h2>
+              <p class="text-xs text-slate-500">
+                Räume von oben nach unten im Haus mit Farben, Kisten-Verwaltung, Gegenständen inkl. Anzahl, Tags &amp; Foto sowie modularem QR-Etiketten-Generator (<code>?box=ID</code>).
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+              <input
+                type="search"
+                id="storageSearchInput"
+                oninput="renderStorageBoxes()"
+                placeholder="Suche: Kiste, Raum, Gegenstand, Tag..."
+                class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white w-full sm:w-64"
+              />
+            </div>
+          </div>
+
+          <!-- Raum-Filterleiste (Farben von oben nach unten) & Tag-Filter -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="storageRoomFilterBar" class="flex flex-wrap gap-1.5"></div>
+              <button
+                type="button"
+                onclick="toggleRoomManager()"
+                class="px-2.5 py-1 rounded-full border border-slate-300 bg-white hover:bg-slate-100 text-[10px] font-bold text-slate-700 transition shrink-0"
+              >
+                ⚙️ Räume verwalten
+              </button>
+            </div>
+            <div id="storageRoomManager" class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-2.5 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+                <div class="font-extrabold text-slate-900">Räume sortieren, umbenennen, einfärben oder neu anlegen</div>
+                <button
+                  type="button"
+                  onclick="restoreDefaultRooms()"
+                  class="px-2 py-0.5 rounded bg-white border border-slate-300 hover:bg-slate-100 text-[10px] font-semibold text-slate-700"
+                >
+                  ↺ Standard-Räume
+                </button>
+              </div>
+              <form onsubmit="addHouseRoom(event)" class="flex flex-wrap items-center gap-2">
+                <input type="text" id="newRoomNameInput" required placeholder="Neuer Raum (z. B. Spitzboden)" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs flex-1 min-w-[160px]" />
+                <input type="color" id="newRoomColorInput" value="#6366f1" class="w-9 h-8 rounded border border-slate-300 bg-white cursor-pointer" title="Farbe wählen" />
+                <button type="submit" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">+ Raum</button>
+              </form>
+              <div id="storageRoomManagerList" class="space-y-1.5 max-h-60 overflow-y-auto custom-scroll pr-1"></div>
+            </div>
+            <div id="storageTagFilterBar" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Neue Kiste anlegen -->
+          <form onsubmit="addStorageBox(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+            <input type="text" id="storageBoxNameInput" required placeholder="Kistenname (z. B. Kiste 3 · Advent)" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+            <select id="storageBoxLocationInput" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold"></select>
+            <button type="submit" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">+ Kiste</button>
+          </form>
+
+          <!-- Gruppierte Kisten-Ansicht nach Räumen -->
+          <div id="storageBoxesGrid" class="space-y-4"></div>
+        </div>
+
+        <!-- Sterne & Schatztruhen -->
+        <div id="section-stars" class="glass-card p-4 sm:p-5 space-y-3 lg:col-span-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
             <div>
               <h2 class="text-base sm:text-lg font-bold text-slate-900">⭐ Fridas Sterne &amp; Schatztruhen</h2>
-              <p class="text-xs text-slate-500">Sterne für F sammeln und in Schatztruhen einlösen.</p>
+              <p class="text-xs text-slate-500">Kleine Aufgaben für F mit Stern-Belohnung und einlösbaren Schatztruhen.</p>
             </div>
-            <span id="fridaStarCountBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold self-start sm:self-center">0 Sterne</span>
+            <span id="fridaStarCountBadge" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 text-xs font-extrabold">0 Sterne</span>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="changeFridaStars(1)" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold transition">+1 Stern für F</button>
-            <button type="button" onclick="changeFridaStars(-1)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold transition">-1 Stern einlösen</button>
-          </div>
-          <div id="fridaStarsVisual" class="flex flex-wrap gap-1.5 pt-1 min-h-[28px]"></div>
-          <div class="pt-3 border-t border-slate-100 space-y-3">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <h3 class="text-sm font-extrabold text-slate-900">🧒 Fridas Aufgaben (mit Stern-Belohnung)</h3>
-              <form id="fridaTaskForm" onsubmit="addFridaTask(event)" class="flex flex-wrap sm:flex-nowrap gap-2">
-                <input type="text" id="fridaTaskInput" required placeholder="Neue Aufgabe für Frida..." class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white min-w-[180px]" />
-                <input type="number" id="fridaTaskStarsInput" required min="1" max="20" value="1" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs bg-white w-16 font-bold" />
-                <button type="submit" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold transition shrink-0">+ Aufgabe</button>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <form onsubmit="addFridaTask(event)" class="flex gap-2">
+                <input type="text" id="fridaTaskInput" required placeholder="Neue Stern-Aufgabe für F..." class="flex-1 px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white" />
+                <input type="number" id="fridaTaskStarsInput" min="1" value="1" class="w-16 px-2 py-1.5 rounded-xl border border-slate-300 text-xs bg-white" />
+                <button type="submit" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">+ Aufgabe</button>
               </form>
+              <ul id="fridaTasksList" class="space-y-1.5"></ul>
             </div>
-            <ul id="fridaTasksList" class="space-y-2"></ul>
-          </div>
-          <div class="pt-3 border-t border-slate-100 space-y-3">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <h3 class="text-sm font-extrabold text-slate-900">🪙 Schatztruhen-Stufen</h3>
-              <form id="treasureChestForm" onsubmit="addTreasureChest(event)" class="flex flex-wrap sm:flex-nowrap gap-2">
-                <input type="text" id="chestNameInput" required placeholder="Neue Schatztruhe..." class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white min-w-[180px]" />
-                <input type="number" id="chestCostInput" required min="1" max="999" value="10" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs bg-white w-20 font-bold" />
-                <button type="submit" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold transition shrink-0">+ Schatztruhe</button>
+            <div class="space-y-2">
+              <form onsubmit="addTreasureChest(event)" class="flex gap-2">
+                <input type="text" id="chestNameInput" required placeholder="Schatztruhe (z. B. Eis essen)" class="flex-1 px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white" />
+                <input type="number" id="chestCostInput" min="1" value="10" class="w-20 px-2 py-1.5 rounded-xl border border-slate-300 text-xs bg-white" />
+                <button type="submit" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">+ Truhe</button>
               </form>
+              <div id="treasureChestsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
             </div>
-            <div id="treasureChestsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- ANSICHT 2: DÆLY-HEUTE -->
+    <!-- ANSICHT 2: DÆLY-HEUTE (FOKUSANSICHT) -->
     <div id="dailyView" class="hidden space-y-5">
-      <section class="glass-card p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+      <section class="glass-card p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-violet-700">Dæly-Heute · Fokusansicht</span>
-            <h2 id="dailyDateTitle" class="text-xl font-extrabold text-slate-900 mt-0.5"></h2>
+            <div class="text-xs font-bold uppercase tracking-wider text-violet-700">Dæly-Heute · Fokusansicht</div>
+            <h2 id="dailyDateTitle" class="text-xl font-extrabold text-slate-900">Heute</h2>
           </div>
-          <span id="dailyLockStatusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 self-start sm:self-center">Kindersperre aus (Bearbeiten erlaubt)</span>
-        </div>
-        <div id="dailyWasteBox" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-medium text-slate-800"></div>
-        <div class="space-y-2">
-          <h3 class="text-sm font-bold text-slate-800">✨ Besondere Termine heute</h3>
-          <ul id="dailySpecialEventsList" class="space-y-1.5 text-sm text-slate-700"></ul>
-        </div>
-        <div class="space-y-2">
-          <h3 class="text-sm font-bold text-slate-800">🗓️ Heutige Wochenaufgaben</h3>
-          <ul id="dailyWeeklyTasksList" class="space-y-2"></ul>
-        </div>
-        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-between">
-          <div>
-            <div class="text-xs font-bold text-amber-900">⭐ Sterne für F</div>
-            <div id="dailyStarsText" class="text-sm font-extrabold text-slate-900 mt-0.5"></div>
+          <div class="flex items-center gap-2">
+            <span id="dailyLockStatusBadge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">Kindersperre aus</span>
+            <button id="dailyAddStarBtn" type="button" onclick="changeFridaStars(1)" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">⭐ +1 Stern</button>
           </div>
-          <button id="dailyAddStarBtn" type="button" onclick="changeFridaStars(1)" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold transition">+1 Stern</button>
+        </div>
+        <div id="dailyWasteBox" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700"></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <h3 class="text-sm font-extrabold text-slate-900">Heutige besondere Termine</h3>
+            <ul id="dailySpecialEventsList" class="space-y-1.5"></ul>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-sm font-extrabold text-slate-900">Wochenaufgaben für heute</h3>
+            <ul id="dailyWeeklyTasksList" class="space-y-1.5"></ul>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-slate-100 text-xs font-bold text-amber-800">
+          Fridas Sternestand: <span id="dailyStarsText">0 Sterne gesammelt</span>
         </div>
       </section>
     </div>
   </main>
 
-  <script>
-    const STORAGE_KEY = 'family_brain_arnbach_state_v1';
-    const NUGGET_NOTE_URL = 'https://www.icloud.com/notes/072vmQlirWAiFjZ0R6EhRsnCwP';
-    const SUPABASE_ICLOUD_PROXY_URL = 'https://srugmuuyxpqhoemealxk.supabase.co/functions/v1/icloud_proxy';
+  <!-- Modal: Modularer QR-Etiketten-Generator -->
+  <div id="storageLabelModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <h3 class="text-base font-extrabold text-slate-900">🏷️ Etiketten-Generator</h3>
+        <button type="button" onclick="closeStorageLabelModal()" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">×</button>
+      </div>
+      <div class="flex flex-wrap gap-3 text-xs font-semibold text-slate-700">
+        <label class="inline-flex items-center gap-1.5"><input type="checkbox" id="lblShowName" checked onchange="updateStorageLabelPreview()" /> Kistenname</label>
+        <label class="inline-flex items-center gap-1.5"><input type="checkbox" id="lblShowRoom" checked onchange="updateStorageLabelPreview()" /> Raum</label>
+        <label class="inline-flex items-center gap-1.5"><input type="checkbox" id="lblShowQr" checked onchange="updateStorageLabelPreview()" /> QR-Code</label>
+        <label class="inline-flex items-center gap-1.5"><input type="checkbox" id="lblShowTags" checked onchange="updateStorageLabelPreview()" /> Tags</label>
+        <label class="inline-flex items-center gap-1.5"><input type="checkbox" id="lblShowItems" checked onchange="updateStorageLabelPreview()" /> Gegenstände</label>
+      </div>
+      <div id="storageLabelPreview" class="border-2 border-dashed border-slate-300 rounded-xl p-4 bg-slate-50"></div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeStorageLabelModal()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold">Schließen</button>
+        <button type="button" onclick="printStorageLabel()" class="px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold">🖨️ Drucken / PDF</button>
+      </div>
+    </div>
+  </div>
 
-    function getOptionalProxyHeaders() {
-      const cleanedKey = normalizeSupabaseKey(appState.syncSettings?.cloudAnonKey || '');
-      if (!cleanedKey) return {};
-      return buildSupabaseHeaders(cleanedKey);
-    }
+  <script>
+    const STORAGE_KEY = 'family_brain_state_v1';
+    const NUGGET_NOTE_URL = 'https://www.icloud.com/notes/';
+    const SUPABASE_ICLOUD_PROXY_URL = 'https://srugmuuyxpqhoemealxk.supabase.co/functions/v1/icloud-proxy';
 
     const CALENDAR_CATEGORIES = {
-      S_work: { initial: 'S', label: 'S · beruflich', style: { bg: '#fde047', fg: '#0f172a', border: '#eab308' } },
-      S_private: { initial: 'S', label: 'S · privat', style: { bg: '#7f1d1d', fg: '#ffffff', border: '#450a0a' } },
-      E_work: { initial: 'E', label: 'E · beruflich', style: { bg: '#78350f', fg: '#ffffff', border: '#451a03' } },
-      E_private: { initial: 'E', label: 'E · privat', style: { bg: '#064e3b', fg: '#ffffff', border: '#022c22' } },
-      F: { initial: 'F', label: 'F', style: { bg: '#f9a8d4', fg: '#0f172a', border: '#ec4899' } },
-      K: { initial: 'K', label: 'K', style: { bg: '#bef264', fg: '#0f172a', border: '#84cc16' } },
-      R: { initial: 'R', label: 'R', style: { bg: '#fb923c', fg: '#0f172a', border: '#ea580c' } }
+      S_work: { initial: 'S', label: 'S · beruflich', style: { bg: '#fdf2f8', fg: '#9d174d', border: '#fbcfe8' } },
+      S_private: { initial: 'S', label: 'S · privat', style: { bg: '#faf5ff', fg: '#6b21a8', border: '#e9d5ff' } },
+      E_work: { initial: 'E', label: 'E · beruflich', style: { bg: '#eff6ff', fg: '#1e40af', border: '#bfdbfe' } },
+      E_private: { initial: 'E', label: 'E · privat', style: { bg: '#f0f9ff', fg: '#075985', border: '#bae6fd' } },
+      F: { initial: 'F', label: 'F', style: { bg: '#fffbeb', fg: '#92400e', border: '#fde68a' } },
+      K: { initial: 'K', label: 'Kiwi', style: { bg: '#ecfdf5', fg: '#065f46', border: '#a7f3d0' } },
+      R: { initial: 'R', label: 'Rusty', style: { bg: '#fff7ed', fg: '#9a3412', border: '#fed7aa' } }
     };
 
+    function getDefaultCalendarFeeds() {
+      return [
+        { id: 'feed-s-priv', name: 'S privat', category: 'S_private', url: '' },
+        { id: 'feed-e-priv', name: 'E privat', category: 'E_private', url: '' }
+      ];
+    }
+
+    function isWasteRelatedEventTitle(title) {
+      return /(müll|restmüll|gelbe|leichtverpackung|papier|glas|abfuhr|tonne)/i.test(String(title || ''));
+    }
+
+    const DEFAULT_HOUSE_ROOMS = [
+      { key: 'Drempel', label: 'Drempel', color: '#7c3aed', bg: '#f5f3ff', border: '#c4b5fd', text: '#4c1d95' },
+      { key: 'Silke Büro', label: 'Silke Büro', color: '#db2777', bg: '#fdf2f8', border: '#fbcfe8', text: '#831843' },
+      { key: 'Eik Büro', label: 'Eik Büro', color: '#0284c7', bg: '#f0f9ff', border: '#bae6fd', text: '#0c4a6e' },
+      { key: 'Speisekammer', label: 'Speisekammer', color: '#d97706', bg: '#fffbeb', border: '#fde68a', text: '#78350f' },
+      { key: 'Wohnzimmer', label: 'Wohnzimmer', color: '#059669', bg: '#ecfdf5', border: '#a7f3d0', text: '#064e3b' },
+      { key: 'großes Bad', label: 'großes Bad', color: '#0891b2', bg: '#ecfeff', border: '#a5f3fc', text: '#164e63' },
+      { key: 'Gästezimmer', label: 'Gästezimmer', color: '#4f46e5', bg: '#eef2ff', border: '#c7d2fe', text: '#312e81' },
+      { key: 'Hobbyraum', label: 'Hobbyraum', color: '#9333ea', bg: '#faf5ff', border: '#e9d5ff', text: '#581c87' },
+      { key: 'kleine Garage', label: 'kleine Garage', color: '#ea580c', bg: '#fff7ed', border: '#fdba74', text: '#7c2d12' },
+      { key: 'große Garage', label: 'große Garage', color: '#c2410c', bg: '#fff7ed', border: '#fed7aa', text: '#7c2d12' },
+      { key: 'Keller', label: 'Keller', color: '#475569', bg: '#f8fafc', border: '#cbd5e1', text: '#0f172a' },
+      { key: 'verliehen', label: 'verliehen', color: '#e11d48', bg: '#fff1f2', border: '#fecdd3', text: '#881337' }
+    ];
+
+    function buildRoomThemeFromColor(hex) {
+      const clean = /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : '#475569';
+      return {
+        color: clean,
+        bg: clean + '14',
+        border: clean + '55',
+        text: clean
+      };
+    }
+
+    function getHouseRooms() {
+      if (!Array.isArray(appState.houseRooms) || !appState.houseRooms.length) {
+        appState.houseRooms = JSON.parse(JSON.stringify(DEFAULT_HOUSE_ROOMS));
+      }
+      return appState.houseRooms;
+    }
+
+    function toggleRoomManager() {
+      const el = document.getElementById('storageRoomManager');
+      if (!el) return;
+      el.classList.toggle('hidden');
+      renderRoomManagerList();
+    }
+
+    function addHouseRoom(e) {
+      e.preventDefault();
+      const rooms = getHouseRooms();
+      const nameInput = document.getElementById('newRoomNameInput');
+      const colorInput = document.getElementById('newRoomColorInput');
+      const name = nameInput?.value.trim();
+      if (!name) return;
+      if (rooms.some((r) => r.key.toLowerCase() === name.toLowerCase())) {
+        return showToast(`Raum „${name}“ existiert bereits.`, 'warn');
+      }
+      const theme = buildRoomThemeFromColor(colorInput?.value || '#6366f1');
+      rooms.push({ key: name, label: name, ...theme });
+      if (nameInput) nameInput.value = '';
+      saveState();
+      populateStorageRoomSelect(true);
+      renderRoomManagerList();
+      renderStorageBoxes();
+      showToast(`Raum „${name}“ hinzugefügt.`, 'success');
+    }
+
+    function renameHouseRoom(idx) {
+      const rooms = getHouseRooms();
+      const room = rooms[idx];
+      if (!room) return;
+      const oldKey = room.key;
+      const next = prompt('Raum umbenennen:', room.label);
+      if (next === null || !next.trim()) return;
+      const trimmed = next.trim();
+      room.key = trimmed;
+      room.label = trimmed;
+      (appState.storageBoxes || []).forEach((b) => {
+        if (String(b.location || '').toLowerCase() === oldKey.toLowerCase()) {
+          b.location = trimmed;
+        }
+      });
+      if (storageRoomFilter === oldKey) storageRoomFilter = trimmed;
+      saveState();
+      populateStorageRoomSelect(true);
+      renderRoomManagerList();
+      renderStorageBoxes();
+    }
+
+    function changeHouseRoomColor(idx, hex) {
+      const rooms = getHouseRooms();
+      const room = rooms[idx];
+      if (!room) return;
+      Object.assign(room, buildRoomThemeFromColor(hex));
+      saveState();
+      renderRoomManagerList();
+      renderStorageBoxes();
+    }
+
+    function moveHouseRoomOrder(idx, dir) {
+      const rooms = getHouseRooms();
+      const nextIdx = idx + dir;
+      if (idx < 0 || nextIdx < 0 || nextIdx >= rooms.length) return;
+      const [moved] = rooms.splice(idx, 1);
+      rooms.splice(nextIdx, 0, moved);
+      saveState();
+      populateStorageRoomSelect(true);
+      renderRoomManagerList();
+      renderStorageBoxes();
+    }
+
+    function deleteHouseRoom(idx) {
+      const rooms = getHouseRooms();
+      const room = rooms[idx];
+      if (!room) return;
+      if (!confirm(`Raum „${room.label}“ wirklich entfernen? Vorhandene Kisten bleiben unter „Sonstiger Ort“ erhalten.`)) return;
+      rooms.splice(idx, 1);
+      if (storageRoomFilter === room.key) storageRoomFilter = 'ALL';
+      saveState();
+      populateStorageRoomSelect(true);
+      renderRoomManagerList();
+      renderStorageBoxes();
+    }
+
+    function restoreDefaultRooms() {
+      appState.houseRooms = JSON.parse(JSON.stringify(DEFAULT_HOUSE_ROOMS));
+      storageRoomFilter = 'ALL';
+      saveState();
+      populateStorageRoomSelect(true);
+      renderRoomManagerList();
+      renderStorageBoxes();
+      showToast('Standard-Räume wiederhergestellt.', 'info');
+    }
+
+    function renderRoomManagerList() {
+      const list = document.getElementById('storageRoomManagerList');
+      if (!list) return;
+      const rooms = getHouseRooms();
+      list.innerHTML = rooms.map((r, idx) => `
+        <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <input type="color" value="${r.color}" onchange="changeHouseRoomColor(${idx}, this.value)" class="w-6 h-6 rounded border border-slate-200 cursor-pointer shrink-0" title="Raumfarbe ändern" />
+            <span class="font-bold text-slate-800 truncate">${r.label}</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="moveHouseRoomOrder(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-[10px] font-bold" title="Nach oben">↑</button>
+            <button type="button" onclick="moveHouseRoomOrder(${idx}, 1)" ${idx === rooms.length - 1 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-[10px] font-bold" title="Nach unten">↓</button>
+            <button type="button" onclick="renameHouseRoom(${idx})" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-semibold">Edit</button>
+            <button type="button" onclick="deleteHouseRoom(${idx})" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold">×</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    let storageRoomFilter = 'ALL';
+    let storageTagFilter = 'ALL';
+    let activeLabelBoxId = null;
+
+    function setStorageRoomFilter(roomKey) {
+      storageRoomFilter = roomKey || 'ALL';
+      renderStorageBoxes();
+    }
+
+    function setStorageTagFilter(tag) {
+      storageTagFilter = tag || 'ALL';
+      renderStorageBoxes();
+    }
+
+    function getRoomMeta(location) {
+      const rooms = getHouseRooms();
+      const loc = String(location || '').trim().toLowerCase();
+      if (!loc) return { key: 'Sonstiges', label: 'Sonstiger Ort', color: '#64748b', bg: '#f1f5f9', border: '#cbd5e1', text: '#334155' };
+      const exact = rooms.find((r) => r.key.toLowerCase() === loc || r.label.toLowerCase() === loc);
+      if (exact) return exact;
+      const partial = rooms.find((r) => loc.includes(r.key.toLowerCase()));
+      if (partial) return partial;
+      return { key: 'Sonstiges', label: location, color: '#64748b', bg: '#f1f5f9', border: '#cbd5e1', text: '#334155' };
+    }
+
+    function populateStorageRoomSelect(force = false) {
+      const sel = document.getElementById('storageBoxLocationInput');
+      if (!sel || (!force && sel.options.length > 0)) return;
+      const prev = sel.value;
+      const rooms = getHouseRooms();
+      sel.innerHTML = rooms.map((r) => `<option value="${r.key}">${r.label}</option>`).join('');
+      if (prev && rooms.some((r) => r.key === prev)) sel.value = prev;
+    }
+    function isWasteEventForCategory(ev, cat) {
+      return (ev?.category || 'S_private') === cat && isWasteRelatedEventTitle(ev?.title);
+    }
+    function sanitizeSpecialEventsForEPrivate() {
+      appState.specialEvents = (appState.specialEvents || []).filter((ev) => !isWasteEventForCategory(ev, 'E_private'));
+    }
+    function normalizeFeedUrlToHttps(url) {
+      return String(url || '').trim().replace(/^webcal:\/\//i, 'https://');
+    }
+    function getOptionalProxyHeaders() { return {}; }
     function applyCategoryInlineStyle(el, cat) {
-      if (!el || !cat || !cat.style) return;
+      if (!el || !cat?.style) return;
       el.style.backgroundColor = cat.style.bg;
       el.style.color = cat.style.fg;
       el.style.borderColor = cat.style.border;
     }
-
-    function getDefaultCalendarFeeds() {
-      return [
-        { id: 'feed-s-work', name: 'S beruflich', category: 'S_work', url: 'webcal://p62-caldav.icloud.com/published/2/ODAzNDQwNzE2ODgwMzQ0MD3tPyOJln09JQEJM1BJnmNMLbkL1VIWQS5JJvfbVI2j' },
-        { id: 'feed-s-priv', name: 'S privat', category: 'S_private', url: 'webcal://p62-caldav.icloud.com/published/2/ODAzNDQwNzE2ODgwMzQ0MD3tPyOJln09JQEJM1BJnmOy3jO4IhzkSqOGJhXoleGv' },
-        { id: 'feed-e-work', name: 'E beruflich', category: 'E_work', url: '' },
-        { id: 'feed-e-priv', name: 'E privat', category: 'E_private', url: '' },
-        { id: 'feed-f', name: 'F', category: 'F', url: 'webcal://p118-caldav.icloud.com/published/2/ODAzNDQwNzE2ODgwMzQ0MD3tPyOJln09JQEJM1BJnmMURIfIxiWwyq066CMKz8QIMl0L22Xdx4mtyKBIugmp-HSwiriAz-qJ86YNOSLxC-c' },
-        { id: 'feed-k', name: 'K', category: 'K', url: 'webcal://p118-caldav.icloud.com/published/2/ODAzNDQwNzE2ODgwMzQ0MD3tPyOJln09JQEJM1BJnmPggmeHQ6AVzVV3tDfqxZacxdvxd4yz23M-kjRBOWX0xrEIbUkqWRTB-gYB06xq0fo' },
-        { id: 'feed-r', name: 'R', category: 'R', url: '' }
-      ];
-    }
-
-    function normalizeFeedUrlToHttps(rawUrl) {
-      const trimmed = String(rawUrl || '').trim();
-      if (!trimmed) return '';
-      if (/^webcal:\/\//i.test(trimmed)) return trimmed.replace(/^webcal:\/\//i, 'https://');
-      if (/^webcals:\/\//i.test(trimmed)) return trimmed.replace(/^webcals:\/\//i, 'https://');
-      return trimmed;
-    }
-
-    function isWasteRelatedEventTitle(title) {
-      const normalized = String(title || '').toLowerCase();
-      return (
-        /\b(müll|abfall|restmüll|biomüll|papiermüll|glasmüll|glas|papier|altglas|altpapier|glastonne|papiertonne|glascontainer|blauer\s*sack|gelber\s*sack|gelbe\s*tonne|leichtverpackung|wertstoff|tonne|leerung|sperrmüll)\b/i.test(normalized) ||
-        /[⚫🟡🔵🟢]?🗑️/.test(normalized)
-      );
-    }
-
-    function isWasteEventForCategory(ev, categoryKey) {
-      if (!ev || categoryKey !== 'E_private') return false;
-      if ((ev.category || 'S_private') !== 'E_private') return false;
-      return isWasteRelatedEventTitle(ev.title);
-    }
-
-    function sanitizeSpecialEventsForEPrivate() {
-      const before = Array.isArray(appState.specialEvents) ? appState.specialEvents.length : 0;
-      appState.specialEvents = (appState.specialEvents || []).filter((ev) => !isWasteEventForCategory(ev, 'E_private'));
-      return before - appState.specialEvents.length;
-    }
-
-    function getVisibleSpecialEventsForDate(isoDate) {
-      const activeFilter = appState.calendarCategoryFilter || 'ALL';
+    function getVisibleSpecialEventsForDate(iso) {
+      const active = appState.calendarCategoryFilter || 'ALL';
       return (appState.specialEvents || []).filter((ev) => {
-        if (ev.date !== isoDate) return false;
-        const evCat = ev.category || 'S_private';
-        if (isWasteEventForCategory(ev, 'E_private')) return false;
-        if (activeFilter === 'E_private' && isWasteRelatedEventTitle(ev.title)) return false;
-        if (!activeFilter || activeFilter === 'ALL') return true;
-        return evCat === activeFilter;
+        if (ev.date !== iso) return false;
+        if (active !== 'ALL' && (ev.category || 'S_private') !== active) return false;
+        return true;
+      });
+    }
+
+    function normalizeStorageBoxes() {
+      if (!Array.isArray(appState.storageBoxes)) appState.storageBoxes = [];
+      appState.storageBoxes.forEach((b) => {
+        if (!Array.isArray(b.items)) {
+          b.items = [];
+          if (b.content && String(b.content).trim()) {
+            b.items.push({
+              id: 'it-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+              name: String(b.content).trim(),
+              qty: 1,
+              tags: [],
+              photo: ''
+            });
+          }
+        }
+      });
+    }
+
+    function addStorageBox(e) {
+      e.preventDefault();
+      normalizeStorageBoxes();
+      const name = document.getElementById('storageBoxNameInput')?.value.trim();
+      const location = document.getElementById('storageBoxLocationInput')?.value || 'Keller';
+      if (!name) return;
+      appState.storageBoxes.push({ id: 'box-' + Date.now(), name, location, items: [] });
+      document.getElementById('storageBoxNameInput').value = '';
+      saveState();
+      renderStorageBoxes();
+      showToast(`Kiste „${name}“ angelegt.`, 'success');
+    }
+
+    function renameStorageBox(boxId) {
+      const box = (appState.storageBoxes || []).find((b) => b.id === boxId);
+      if (!box) return;
+      const next = prompt('Kistenname ändern:', box.name);
+      if (next === null || !next.trim()) return;
+      box.name = next.trim();
+      saveState();
+      renderStorageBoxes();
+    }
+
+    function changeStorageBoxRoom(boxId, newRoom) {
+      const box = (appState.storageBoxes || []).find((b) => b.id === boxId);
+      if (!box) return;
+      box.location = newRoom;
+      saveState();
+      renderStorageBoxes();
+    }
+
+    function deleteStorageBox(id) {
+      appState.storageBoxes = (appState.storageBoxes || []).filter((b) => b.id !== id);
+      saveState();
+      renderStorageBoxes();
+    }
+
+    function compressImageFile(file, maxWidth = 480, quality = 0.65) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function addStorageItem(e, boxId) {
+      e.preventDefault();
+      normalizeStorageBoxes();
+      const box = appState.storageBoxes.find((b) => b.id === boxId);
+      if (!box) return;
+      const nameInput = document.getElementById(`st-item-name-${boxId}`);
+      const qtyInput = document.getElementById(`st-item-qty-${boxId}`);
+      const tagsInput = document.getElementById(`st-item-tags-${boxId}`);
+      const photoInput = document.getElementById(`st-item-photo-${boxId}`);
+
+      const name = nameInput?.value.trim();
+      if (!name) return;
+      const qty = Math.max(1, Number(qtyInput?.value || 1));
+      const tags = (tagsInput?.value || '')
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean);
+
+      let photo = '';
+      if (photoInput?.files?.[0]) {
+        try {
+          photo = await compressImageFile(photoInput.files[0]);
+        } catch (_) {}
+      }
+
+      box.items.push({
+        id: 'it-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+        name,
+        qty,
+        tags,
+        photo
+      });
+
+      if (nameInput) nameInput.value = '';
+      if (qtyInput) qtyInput.value = '1';
+      if (tagsInput) tagsInput.value = '';
+      if (photoInput) photoInput.value = '';
+
+      saveState();
+      renderStorageBoxes();
+      showToast(`„${name}“ hinzugefügt.`, 'success');
+    }
+
+    function editStorageItem(boxId, itemId) {
+      const box = (appState.storageBoxes || []).find((b) => b.id === boxId);
+      const item = box?.items?.find((i) => i.id === itemId);
+      if (!item) return;
+      const nextName = prompt('Gegenstand bearbeiten:', item.name);
+      if (nextName === null || !nextName.trim()) return;
+      const nextQty = prompt('Anzahl:', String(item.qty || 1));
+      if (nextQty === null) return;
+      const nextTags = prompt('Tags (kommagetrennt):', (item.tags || []).join(', '));
+      if (nextTags === null) return;
+
+      item.name = nextName.trim();
+      item.qty = Math.max(1, Number(nextQty) || 1);
+      item.tags = nextTags.split(',').map((t) => t.trim()).filter(Boolean);
+      saveState();
+      renderStorageBoxes();
+    }
+
+    function moveStorageItemToBox(fromBoxId, itemId, toBoxId) {
+      if (!toBoxId || fromBoxId === toBoxId) return;
+      const src = (appState.storageBoxes || []).find((b) => b.id === fromBoxId);
+      const dst = (appState.storageBoxes || []).find((b) => b.id === toBoxId);
+      if (!src || !dst) return;
+      const idx = src.items.findIndex((i) => i.id === itemId);
+      if (idx < 0) return;
+      const [moved] = src.items.splice(idx, 1);
+      dst.items.push(moved);
+      saveState();
+      renderStorageBoxes();
+      showToast(`Gegenstand in „${dst.name}“ verschoben.`, 'info');
+    }
+
+    function deleteStorageItem(boxId, itemId) {
+      const box = (appState.storageBoxes || []).find((b) => b.id === boxId);
+      if (!box) return;
+      box.items = (box.items || []).filter((i) => i.id !== itemId);
+      saveState();
+      renderStorageBoxes();
+    }
+
+    function openStorageLabelModal(boxId) {
+      activeLabelBoxId = boxId;
+      document.getElementById('storageLabelModal')?.classList.remove('hidden');
+      updateStorageLabelPreview();
+    }
+
+    function closeStorageLabelModal() {
+      document.getElementById('storageLabelModal')?.classList.add('hidden');
+      activeLabelBoxId = null;
+    }
+
+    function getBoxDeepLink(boxId) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('box', boxId);
+      return url.toString();
+    }
+
+    function updateStorageLabelPreview() {
+      const preview = document.getElementById('storageLabelPreview');
+      if (!preview || !activeLabelBoxId) return;
+      const box = (appState.storageBoxes || []).find((b) => b.id === activeLabelBoxId);
+      if (!box) return;
+
+      const showName = document.getElementById('lblShowName')?.checked;
+      const showRoom = document.getElementById('lblShowRoom')?.checked;
+      const showQr = document.getElementById('lblShowQr')?.checked;
+      const showTags = document.getElementById('lblShowTags')?.checked;
+      const showItems = document.getElementById('lblShowItems')?.checked;
+
+      const meta = getRoomMeta(box.location);
+      const allTags = Array.from(new Set((box.items || []).flatMap((i) => i.tags || [])));
+      const deepLink = getBoxDeepLink(box.id);
+      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(deepLink)}`;
+
+      preview.innerHTML = `
+        <div class="flex items-start justify-between gap-4">
+          <div class="space-y-1.5 flex-1 min-w-0">
+            ${showName ? `<div class="text-lg font-extrabold text-slate-900">${box.name}</div>` : ''}
+            ${showRoom ? `<div class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold border" style="background:${meta.bg};color:${meta.text};border-color:${meta.border}">${meta.label}</div>` : ''}
+            ${showTags && allTags.length ? `<div class="flex flex-wrap gap-1 pt-1">${allTags.map((t) => `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">#${t}</span>`).join('')}</div>` : ''}
+            ${showItems && (box.items || []).length ? `<ul class="text-xs text-slate-700 space-y-0.5 pt-2 list-disc list-inside">${box.items.map((i) => `<li>${i.qty}× ${i.name}</li>`).join('')}</ul>` : ''}
+          </div>
+          ${showQr ? `<div class="text-center shrink-0"><img src="${qrSrc}" alt="QR-Code" class="w-28 h-28 border border-slate-200 rounded-lg" /><div class="text-[9px] text-slate-500 mt-1">Scannen → Kiste öffnen</div></div>` : ''}
+        </div>
+      `;
+    }
+
+    function printStorageLabel() {
+      const content = document.getElementById('storageLabelPreview')?.innerHTML || '';
+      const win = window.open('', '_blank', 'width=700,height=500');
+      if (!win) return showToast('Bitte Pop-ups erlauben, um zu drucken.', 'warn');
+      win.document.write(`
+        <!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><title>Etikett drucken</title>
+        <style>body{font-family:Inter,system-ui,sans-serif;padding:24px;} .card{border:2px dashed #334155;border-radius:12px;padding:18px;max-width:480px;}</style>
+        </head><body><div class="card">${content}</div><script>window.onload=function(){window.print();}<\/script></body></html>
+      `);
+      win.document.close();
+    }
+
+    function renderStorageBoxes() {
+      normalizeStorageBoxes();
+      populateStorageRoomSelect(true);
+      renderRoomManagerList();
+      const filterBar = document.getElementById('storageRoomFilterBar');
+      const tagBar = document.getElementById('storageTagFilterBar');
+      const grid = document.getElementById('storageBoxesGrid');
+      if (!grid) return;
+
+      const rooms = getHouseRooms();
+      const allBoxes = appState.storageBoxes || [];
+      const allTags = Array.from(new Set(allBoxes.flatMap((b) => (b.items || []).flatMap((i) => i.tags || [])))).sort();
+
+      if (filterBar) {
+        const allActive = storageRoomFilter === 'ALL';
+        const btnAll = `<button type="button" onclick="setStorageRoomFilter('ALL')" class="px-2.5 py-1 rounded-full text-[10px] font-bold border transition ${allActive ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300'}">Alle Räume</button>`;
+        const btns = rooms.map((r) => {
+          const active = storageRoomFilter === r.key;
+          return `<button type="button" onclick="setStorageRoomFilter('${r.key}')" class="px-2.5 py-1 rounded-full text-[10px] font-bold border transition ${active ? 'ring-2 ring-slate-900' : 'opacity-85 hover:opacity-100'}" style="background:${r.bg};color:${r.text};border-color:${r.border}">${r.label}</button>`;
+        }).join('');
+        filterBar.innerHTML = btnAll + btns;
+      }
+
+      if (tagBar) {
+        if (!allTags.length) {
+          tagBar.innerHTML = '';
+        } else {
+          const allTagActive = storageTagFilter === 'ALL';
+          tagBar.innerHTML =
+            `<button type="button" onclick="setStorageTagFilter('ALL')" class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${allTagActive ? 'bg-violet-600 text-white border-violet-600' : 'bg-white text-slate-600 border-slate-200'}">Alle Tags</button>` +
+            allTags.map((t) => `<button type="button" onclick="setStorageTagFilter('${t}')" class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${storageTagFilter === t ? 'bg-violet-600 text-white border-violet-600' : 'bg-violet-50 text-violet-800 border-violet-200'}">#${t}</button>`).join('');
+        }
+      }
+
+      const query = (document.getElementById('storageSearchInput')?.value || '').trim().toLowerCase();
+      const boxes = allBoxes.filter((b) => {
+        const meta = getRoomMeta(b.location);
+        if (storageRoomFilter !== 'ALL' && meta.key !== storageRoomFilter) return false;
+        const items = b.items || [];
+        if (storageTagFilter !== 'ALL' && !items.some((i) => (i.tags || []).includes(storageTagFilter))) return false;
+        if (!query) return true;
+        const boxMatch = String(b.name || '').toLowerCase().includes(query) || String(b.location || '').toLowerCase().includes(query);
+        const itemMatch = items.some((i) => String(i.name || '').toLowerCase().includes(query) || (i.tags || []).some((t) => t.toLowerCase().includes(query)));
+        return boxMatch || itemMatch;
+      });
+
+      if (!boxes.length) {
+        grid.innerHTML = '<div class="px-3 py-6 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-500 text-center">Keine passenden Kisten gefunden.</div>';
+        return;
+      }
+
+      const groups = new Map();
+      rooms.forEach((r) => groups.set(r.key, { meta: r, boxes: [] }));
+      groups.set('Sonstiges', { meta: getRoomMeta(''), boxes: [] });
+      boxes.forEach((b) => {
+        const meta = getRoomMeta(b.location);
+        groups.get(groups.has(meta.key) ? meta.key : 'Sonstiges').boxes.push(b);
+      });
+
+      grid.innerHTML = '';
+      groups.forEach(({ meta, boxes: groupBoxes }) => {
+        if (!groupBoxes.length) return;
+        const section = document.createElement('div');
+        section.className = 'rounded-2xl border p-3 space-y-3';
+        section.style.backgroundColor = meta.bg;
+        section.style.borderColor = meta.border;
+
+        section.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-extrabold px-1" style="color:${meta.text}">
+            <span class="flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full" style="background:${meta.color}"></span>${meta.label}</span>
+            <span class="px-2 py-0.5 rounded-full bg-white/80 border text-[10px]" style="border-color:${meta.border}">${groupBoxes.length} Kisten</span>
+          </div>
+        `;
+
+        const cardsWrap = document.createElement('div');
+        cardsWrap.className = 'grid grid-cols-1 lg:grid-cols-2 gap-3';
+
+        groupBoxes.forEach((b) => {
+          const card = document.createElement('div');
+          card.id = `storage-box-card-${b.id}`;
+          card.className = 'rounded-2xl bg-white border p-3 space-y-2.5 text-xs';
+          card.style.borderColor = meta.border;
+
+          const roomOptions = rooms.map((r) => `<option value="${r.key}" ${meta.key === r.key ? 'selected' : ''}>${r.label}</option>`).join('');
+          const otherBoxOptions = allBoxes.map((ob) => `<option value="${ob.id}" ${ob.id === b.id ? 'selected' : ''}>${ob.name}</option>`).join('');
+
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+              <div class="font-extrabold text-sm text-slate-900">📦 ${b.name}</div>
+              <div class="flex flex-wrap items-center gap-1">
+                <select onchange="changeStorageBoxRoom('${b.id}', this.value)" class="px-1.5 py-0.5 rounded border border-slate-200 text-[10px] bg-slate-50 font-semibold">${roomOptions}</select>
+                <button type="button" onclick="openStorageLabelModal('${b.id}')" class="px-2 py-0.5 rounded bg-violet-50 hover:bg-violet-100 text-violet-800 text-[10px] font-bold">🏷️ Etikett</button>
+                <button type="button" onclick="renameStorageBox('${b.id}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-semibold">Edit</button>
+                <button type="button" onclick="deleteStorageBox('${b.id}')" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">×</button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              ${(b.items || []).length ? (b.items || []).map((it) => `
+                <div class="flex items-start justify-between gap-2 rounded-xl bg-slate-50 border border-slate-200/80 p-2">
+                  <div class="flex items-start gap-2 min-w-0 flex-1">
+                    ${it.photo ? `<img src="${it.photo}" alt="${it.name}" class="w-10 h-10 rounded-lg object-cover border border-slate-200 shrink-0" />` : ''}
+                    <div class="min-w-0 flex-1">
+                      <div class="font-semibold text-slate-800 break-words"><span class="font-extrabold text-violet-700">${it.qty}×</span> ${it.name}</div>
+                      ${(it.tags || []).length ? `<div class="flex flex-wrap gap-1 mt-0.5">${it.tags.map((t) => `<span class="px-1.5 py-0.2 rounded bg-white border border-slate-200 text-[10px] text-slate-600">#${t}</span>`).join('')}</div>` : ''}
+                    </div>
+                  </div>
+                  <div class="flex flex-col items-end gap-1 shrink-0">
+                    <div class="flex items-center gap-1">
+                      <button type="button" onclick="editStorageItem('${b.id}','${it.id}')" class="px-1.5 py-0.5 rounded bg-white border border-slate-200 hover:bg-slate-100 text-[10px]">Edit</button>
+                      <button type="button" onclick="deleteStorageItem('${b.id}','${it.id}')" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold">×</button>
+                    </div>
+                    <select onchange="moveStorageItemToBox('${b.id}','${it.id}',this.value)" title="In andere Kiste verschieben" class="px-1 py-0.5 rounded border border-slate-200 text-[9px] bg-white max-w-[110px]">${otherBoxOptions}</select>
+                  </div>
+                </div>
+              `).join('') : '<div class="text-slate-400 italic text-[11px] py-1">Noch keine Gegenstände in dieser Kiste.</div>'}
+            </div>
+
+            <form onsubmit="addStorageItem(event, '${b.id}')" class="grid grid-cols-1 sm:grid-cols-6 gap-1.5 pt-2 border-t border-slate-100">
+              <input id="st-item-name-${b.id}" type="text" required placeholder="Gegenstand..." class="px-2 py-1 rounded-lg border border-slate-300 text-[11px] sm:col-span-3" />
+              <input id="st-item-qty-${b.id}" type="number" min="1" value="1" class="px-2 py-1 rounded-lg border border-slate-300 text-[11px] sm:col-span-1" title="Anzahl" />
+              <input id="st-item-tags-${b.id}" type="text" placeholder="Tags (a, b)" class="px-2 py-1 rounded-lg border border-slate-300 text-[11px] sm:col-span-2" />
+              <input id="st-item-photo-${b.id}" type="file" accept="image/*" capture="environment" class="text-[10px] sm:col-span-4" />
+              <button type="submit" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold sm:col-span-2">+ Gegenstand</button>
+            </form>
+          `;
+          cardsWrap.appendChild(card);
+        });
+
+        section.appendChild(cardsWrap);
+        grid.appendChild(section);
       });
     }
 
@@ -683,87 +1268,131 @@
     const DEFAULT_WEEKLY_PLAN = {
       Montag: {
         S: [
-          { id: 'w-mo-s-1', time: '07:30 – 08:00', text: 'F in die Kita', done: false, starReward: false },
-          { id: 'w-mo-s-2', time: '08:00 – 12:00', text: 'Arbeiten', done: false, starReward: false },
-          { id: 'w-mo-s-3', time: '12:00 – 13:00', text: 'Mittagessen / Pause', done: false, starReward: false },
-          { id: 'w-mo-s-4', time: '14:30', text: 'F abholen', done: false, starReward: false },
-          { id: 'w-mo-s-5', time: 'Nachmittag', text: 'Zeit mit F & Kiwi / Haushalt', done: false, starReward: false }
+          { id: 'w-mo-s-1', time: '07:30 – 08:00', text: 'Frida in die Kita 👧', done: false, starReward: false },
+          { id: 'w-mo-s-2', time: '08:00 – 08:45', text: 'Morgenrunde 🐕', done: false, starReward: false },
+          { id: 'w-mo-s-3', time: '09:00 – 13:15', text: 'Arbeiten inkl. Fahrtzeit 👩‍💻', done: false, starReward: false },
+          { id: 'w-mo-s-4', time: '13:15', text: 'Frida abholen 👧', done: false, starReward: false },
+          { id: 'w-mo-s-5', time: '17:00', text: 'Abendrunde 🐕', done: false, starReward: false },
+          { id: 'w-mo-s-6', time: '18:00', text: 'Abendbrot 🍞', done: false, starReward: false },
+          { id: 'w-mo-s-7', time: '19:00', text: 'Frida ins Bett 🛏️', done: false, starReward: false }
         ],
         E: [
-          { id: 'w-mo-e-1', time: '07:00 – 17:00', text: 'Arbeit', done: false, starReward: false },
-          { id: 'w-mo-e-2', time: 'Abends', text: 'Abendessen & Kiwi-Runde', done: false, starReward: false }
+          { id: 'w-mo-e-1', time: '07:00 – 17:00', text: 'Arbeit 👨‍💻', done: false, starReward: false },
+          { id: 'w-mo-e-2', time: '17:00 – 19:00', text: 'Training 🏋️‍♂️', done: false, starReward: false },
+          { id: 'w-mo-e-3', time: '19:30', text: 'Abendbrot 🍞', done: false, starReward: false }
         ]
       },
       Dienstag: {
         S: [
-          { id: 'w-di-s-1', time: '07:30 – 08:00', text: 'F in die Kita', done: false, starReward: false },
-          { id: 'w-di-s-2', time: '08:00 – 14:30', text: 'Arbeiten / Erledigungen', done: false, starReward: false },
-          { id: 'w-di-s-3', time: '14:30', text: 'F abholen', done: false, starReward: false },
-          { id: 'w-di-s-4', time: 'Nachmittag', text: 'Zeit mit F & Kiwi', done: false, starReward: false }
+          { id: 'w-di-s-1', time: '07:30 – 08:00', text: 'Frida in die Kita 👧', done: false, starReward: false },
+          { id: 'w-di-s-2', time: '08:00 – 08:45', text: 'Wäsche 🧺', done: false, starReward: false },
+          { id: 'w-di-s-3', time: '08:45 – 10:30', text: 'Sport (inkl. Wegezeit) 🏋️‍♀️', done: false, starReward: false },
+          { id: 'w-di-s-4', time: '10:15 – 13:00', text: 'Arbeiten 👩‍💻', done: false, starReward: false },
+          { id: 'w-di-s-5', time: '13:15', text: 'Frida abholen 👧', done: false, starReward: false },
+          { id: 'w-di-s-6', time: '14:00', text: 'Plan & Einkaufsliste 📋', done: false, starReward: false },
+          { id: 'w-di-s-7', time: '15:00', text: 'Einkauf erledigen', done: false, starReward: false },
+          { id: 'w-di-s-8', time: '17:00', text: 'kochen / Abendrunde 🐕', done: false, starReward: false },
+          { id: 'w-di-s-9', time: '18:00', text: 'Abendessen 🍝', done: false, starReward: false },
+          { id: 'w-di-s-10', time: '19:30', text: 'Krafttraining 🏋️‍♀️', done: false, starReward: false }
         ],
         E: [
-          { id: 'w-di-e-1', time: '08:00 – 17:00', text: 'Arbeiten', done: false, starReward: false },
-          { id: 'w-di-e-2', time: 'Abends', text: 'Abendessen & Kiwi-Runde', done: false, starReward: false }
+          { id: 'w-di-e-1', time: '06:00 – 07:00', text: 'Morgenrunde 🐕', done: false, starReward: false },
+          { id: 'w-di-e-2', time: '08:00 – 17:00', text: 'arbeiten 👨‍💻', done: false, starReward: false },
+          { id: 'w-di-e-3', time: '17:00', text: 'kochen / Abendrunde 🐕', done: false, starReward: false },
+          { id: 'w-di-e-4', time: '18:00', text: 'Abendessen 🍝', done: false, starReward: false },
+          { id: 'w-di-e-5', time: '19:00', text: 'Frida ins Bett bringen 🛏️', done: false, starReward: false }
         ]
       },
       Mittwoch: {
         S: [
-          { id: 'w-mi-s-1', time: '07:30 – 08:00', text: 'F in die Kita', done: false, starReward: false },
-          { id: 'w-mi-s-2', time: '08:00 – 12:00', text: 'Arbeiten', done: false, starReward: false },
-          { id: 'w-mi-s-3', time: '14:30', text: 'F abholen', done: false, starReward: false },
-          { id: 'w-mi-s-4', time: 'Nachmittag', text: 'Zeit mit F & Kiwi / Einkauf planen', done: false, starReward: false }
+          { id: 'w-mi-s-1', time: '07:30 – 08:00', text: 'Frida in die Kita 👧', done: false, starReward: false },
+          { id: 'w-mi-s-2', time: '08:00 – 08:45', text: 'Morgen-Runde 🐕', done: false, starReward: false },
+          { id: 'w-mi-s-3', time: '09:15 – 13:15', text: 'Arbeiten (inkl. Wegzeit) 👩‍💻', done: false, starReward: false },
+          { id: 'w-mi-s-4', time: '13:15', text: 'Frida abholen 👧', done: false, starReward: false },
+          { id: 'w-mi-s-5', time: '14:45 – 16:30', text: 'Kinderturnen', done: false, starReward: false },
+          { id: 'w-mi-s-6', time: '17:00', text: 'Abendrunde 🐕', done: false, starReward: false },
+          { id: 'w-mi-s-7', time: '18:00', text: 'Yoga 🧘‍♀️', done: false, starReward: false },
+          { id: 'w-mi-s-8', time: '19:30', text: 'ggf. Frida ins Bett bringen 🛏️ / Abendbrot 🍞', done: false, starReward: false }
         ],
         E: [
-          { id: 'w-mi-e-1', time: '08:00 – 16:30', text: 'Arbeiten', done: false, starReward: false },
-          { id: 'w-mi-e-2', time: 'Abends', text: 'Abendessen & Kiwi-Runde', done: false, starReward: false }
+          { id: 'w-mi-e-1', time: '06:00 – 07:30', text: 'Training 🏋️‍♂️', done: false, starReward: false },
+          { id: 'w-mi-e-2', time: '08:00 – 16:30', text: 'Arbeiten 👨‍💻', done: false, starReward: false },
+          { id: 'w-mi-e-3', time: '17:00', text: 'ggf. Abendrunde 🐕', done: false, starReward: false },
+          { id: 'w-mi-e-4', time: '18:00', text: 'Abendbrot 🍞 / Bettfertig machen', done: false, starReward: false },
+          { id: 'w-mi-e-5', time: '19:00', text: 'ggf. Frida ins Bett bringen 🛏️', done: false, starReward: false }
         ]
       },
       Donnerstag: {
         S: [
-          { id: 'w-do-s-1', time: '07:30', text: 'F in die Kita', done: false, starReward: false },
-          { id: 'w-do-s-2', time: '08:00 – 14:30', text: 'Arbeiten / Einkauf', done: false, starReward: false },
-          { id: 'w-do-s-3', time: '14:30', text: 'F abholen', done: false, starReward: false },
-          { id: 'w-do-s-4', time: 'Nachmittag', text: 'Zeit mit F & Kiwi', done: false, starReward: false }
+          { id: 'w-do-s-1', time: '07:30', text: 'Frida in die Kita 👧', done: false, starReward: false },
+          { id: 'w-do-s-2', time: '08:00 – 09:00', text: 'Arbeiten 👩‍💻', done: false, starReward: false },
+          { id: 'w-do-s-3', time: '09:00 – 10:00', text: 'Krafttraining 🏋️‍♀️', done: false, starReward: false },
+          { id: 'w-do-s-4', time: '10:00 – 13:00', text: 'Arbeiten 👩‍💻', done: false, starReward: false },
+          { id: 'w-do-s-5', time: '13:15', text: 'Frida abholen 👧', done: false, starReward: false },
+          { id: 'w-do-s-6', time: '17:00', text: 'ggf. Abendrunde 🐕 / kochen 🍲', done: false, starReward: false },
+          { id: 'w-do-s-7', time: '18:00', text: 'Abendessen 🍝', done: false, starReward: false },
+          { id: 'w-do-s-8', time: '19:00', text: 'ggf. Frida ins Bett bringen 🛏️', done: false, starReward: false }
         ],
         E: [
-          { id: 'w-do-e-1', time: '07:00 – 17:00', text: 'Arbeiten', done: false, starReward: false },
-          { id: 'w-do-e-2', time: 'Abends', text: 'Abendessen & Kiwi-Runde', done: false, starReward: false }
+          { id: 'w-do-e-1', time: '06:00 – 07:00', text: 'Morgenrunde 🐕', done: false, starReward: false },
+          { id: 'w-do-e-2', time: '07:00 – 17:00', text: 'Arbeiten 👨‍💻', done: false, starReward: false },
+          { id: 'w-do-e-3', time: '17:00', text: 'evtl. Abendrunde 🐕', done: false, starReward: false },
+          { id: 'w-do-e-4', time: '18:00', text: 'Abendessen 🍝', done: false, starReward: false },
+          { id: 'w-do-e-5', time: '19:00', text: 'ggf. Frida ins Bett bringen 🛏️', done: false, starReward: false }
         ]
       },
       Freitag: {
         S: [
-          { id: 'w-fr-s-1', time: '07:30 – 08:00', text: 'F in die Kita', done: false, starReward: false },
-          { id: 'w-fr-s-2', time: '08:00 – 12:30', text: 'Arbeiten', done: false, starReward: false },
-          { id: 'w-fr-s-3', time: '14:30', text: 'F abholen', done: false, starReward: false },
-          { id: 'w-fr-s-4', time: 'Nachmittag', text: 'Wochenend-Start mit F & Kiwi', done: false, starReward: false }
+          { id: 'w-fr-s-1', time: '07:30 – 08:00', text: 'Frida in die Kita (mit Auto) 👧', done: false, starReward: false },
+          { id: 'w-fr-s-2', time: '08:30 – 11:00', text: 'Morgenrunde mit Pferd 🐕🐎', done: false, starReward: false },
+          { id: 'w-fr-s-3', time: '11:30', text: 'Mittagessen vorbereiten 🍲', done: false, starReward: false },
+          { id: 'w-fr-s-4', time: '13:15', text: 'Frida abholen 👧', done: false, starReward: false },
+          { id: 'w-fr-s-5', time: '17:00', text: 'ggf. Abendrunde 🐕', done: false, starReward: false },
+          { id: 'w-fr-s-6', time: '18:00', text: 'Abendbrot 🍞 / Yoga 🧘‍♀️', done: false, starReward: false },
+          { id: 'w-fr-s-7', time: '19:30', text: 'ggf. Frida ins Bett bringen 🛏️', done: false, starReward: false }
         ],
         E: [
-          { id: 'w-fr-e-1', time: '07:00 – 16:00', text: 'Arbeiten', done: false, starReward: false },
-          { id: 'w-fr-e-2', time: 'Abends', text: 'Wochenend-Start / Kiwi-Runde', done: false, starReward: false }
+          { id: 'w-fr-e-1', time: '07:00 – 16:00', text: 'Arbeiten 👨‍💻', done: false, starReward: false },
+          { id: 'w-fr-e-2', time: '17:00', text: 'ggf. Abendrunde 🐕', done: false, starReward: false },
+          { id: 'w-fr-e-3', time: '18:00', text: 'Abendbrot 🍞', done: false, starReward: false },
+          { id: 'w-fr-e-4', time: '19:00', text: 'ggf. Frida ins Bett bringen 🛏️', done: false, starReward: false }
         ]
       },
       Samstag: {
         S: [
-          { id: 'w-sa-s-1', time: '08:00 – 09:00', text: 'Frühstück mit Familie', done: false, starReward: false },
-          { id: 'w-sa-s-2', time: '09:45 – 11:00 Uhr', text: 'S putzt (Samstags-Putzroutine)', done: false, starReward: false },
-          { id: 'w-sa-s-3', time: 'Nachmittag', text: 'Familienzeit / Ausflug', done: false, starReward: false }
+          { id: 'w-sa-s-1', time: '08:00 – 08:45 Uhr', text: 'Familien-Frühstück', done: false, starReward: false },
+          { id: 'w-sa-s-2', time: '08:45 – 09:45 Uhr', text: 'Hund & Frida-Auslauf: Eik (oder alle) große Hunde-Runde mit Fahrrad', done: false, starReward: false },
+          { id: 'w-sa-s-3', time: '09:45 – 11:00 Uhr', text: 'Silke putzt (ungestört)', done: false, starReward: false },
+          { id: 'w-sa-s-4', time: '11:00 – 12:30', text: 'betreut Frida & bereitet Mittagessen vor', done: false, starReward: false },
+          { id: 'w-sa-s-5', time: '12:30', text: 'Mittagessen, danach Nachmittagsprogramm', done: false, starReward: false },
+          { id: 'w-sa-s-6', time: '17:00', text: 'ggf. Abendrunde 🐕 / kochen 🍲', done: false, starReward: false },
+          { id: 'w-sa-s-7', time: '18:00', text: 'Abendessen 🍝', done: false, starReward: false },
+          { id: 'w-sa-s-8', time: '19:00', text: 'ggf. Frida ins Bett bringen 🛏️', done: false, starReward: false }
         ],
         E: [
-          { id: 'w-sa-e-1', time: '08:00 – 09:00', text: 'Frühstück mit Familie', done: false, starReward: false },
-          { id: 'w-sa-e-2', time: '11:00 – 12:30', text: 'E mäht & putzt (Samstags-Putzroutine)', done: false, starReward: false },
-          { id: 'w-sa-e-3', time: 'Nachmittag', text: 'Familienzeit / Ausflug', done: false, starReward: false }
+          { id: 'w-sa-e-1', time: '08:00 – 08:45', text: 'Frühstück', done: false, starReward: false },
+          { id: 'w-sa-e-2', time: '08:45 – 09:45', text: 'Hund & Frida-Auslauf: Eik (oder alle) große Hunde-Runde', done: false, starReward: false },
+          { id: 'w-sa-e-3', time: '11:00 – 12:30', text: 'Eik mäht & putzt (ungestört)', done: false, starReward: false },
+          { id: 'w-sa-e-4', time: '12:30', text: 'Mittagessen, danach Nachmittagsprogramm', done: false, starReward: false },
+          { id: 'w-sa-e-5', time: '17:00', text: 'ggf. Abendrunde 🐕 / kochen 🍲', done: false, starReward: false },
+          { id: 'w-sa-e-6', time: '18:00', text: 'Abendessen 🍝', done: false, starReward: false },
+          { id: 'w-sa-e-7', time: '19:00', text: 'ggf. Frida ins Bett bringen 🛏️', done: false, starReward: false }
         ]
       },
       Sonntag: {
         S: [
           { id: 'w-so-s-1', time: '08:00 – 08:45', text: 'Frühstück', done: false, starReward: false },
-          { id: 'w-so-s-2', time: 'Vormittag', text: 'Familienzeit / Spaziergang mit F & Kiwi', done: false, starReward: false },
-          { id: 'w-so-s-3', time: 'Abends', text: 'Woche vorbereiten & Essensplan prüfen', done: false, starReward: false }
+          { id: 'w-so-s-2', time: '09:45 – 11:45', text: 'Gottesdienst, danach Nachmittagsprogramm', done: false, starReward: false },
+          { id: 'w-so-s-3', time: '17:00', text: 'ggf. Abendrunde 🐕 / kochen 🍲', done: false, starReward: false },
+          { id: 'w-so-s-4', time: '18:00', text: 'Abendessen 🍝', done: false, starReward: false },
+          { id: 'w-so-s-5', time: '19:00', text: 'ggf. Frida ins Bett bringen 🛏️', done: false, starReward: false }
         ],
         E: [
           { id: 'w-so-e-1', time: '08:00 – 08:45', text: 'Frühstück', done: false, starReward: false },
-          { id: 'w-so-e-2', time: 'Vormittag', text: 'Familienzeit / Spaziergang mit F & Kiwi', done: false, starReward: false },
-          { id: 'w-so-e-3', time: 'Abends', text: 'Müllplan & nächste Woche prüfen', done: false, starReward: false }
+          { id: 'w-so-e-2', time: '09:45 – 11:00', text: 'Morgenrunde 🐕, danach Nachmittagsprogramm', done: false, starReward: false },
+          { id: 'w-so-e-3', time: '17:00', text: 'ggf. Abendrunde 🐕 / kochen 🍲', done: false, starReward: false },
+          { id: 'w-so-e-4', time: '18:00', text: 'Abendessen 🍝', done: false, starReward: false },
+          { id: 'w-so-e-5', time: '19:00', text: 'ggf. Frida ins Bett bringen 🛏️', done: false, starReward: false }
         ]
       }
     };
@@ -937,6 +1566,10 @@
           { id: 't-2', text: 'Futtervorrat für Kiwi und Rusty kontrollieren', assignee: 'S', done: false, starReward: false }
         ],
         projectLists: createDefaultProjectLists(),
+        storageBoxes: [
+          { id: 'box-1', name: 'Kiste 1 · Deko', location: 'Keller', content: 'Weihnachtsdeko, Lichterketten' },
+          { id: 'box-2', name: 'Kiste 2 · Camping', location: 'Garage', content: 'Gaskocher, Heringe, Taschenlampen' }
+        ],
         fridaTasks: createDefaultFridaTasks(),
         treasureChests: createDefaultTreasureChests(),
         wishlists: [{ id: 'wl-1', text: 'Buntes Bilderbuch & Sternenlampe', person: 'F' }],
@@ -964,6 +1597,7 @@
           specialEvents: Array.isArray(parsed.specialEvents) ? parsed.specialEvents : base.specialEvents,
           todos: Array.isArray(parsed.todos) ? parsed.todos : base.todos,
           projectLists: ensureNuggetProjectList(parsed.projectLists),
+          storageBoxes: Array.isArray(parsed.storageBoxes) ? parsed.storageBoxes : base.storageBoxes,
           fridaTasks: Array.isArray(parsed.fridaTasks) ? parsed.fridaTasks : base.fridaTasks,
           treasureChests: Array.isArray(parsed.treasureChests) ? parsed.treasureChests : base.treasureChests,
           wishlists: Array.isArray(parsed.wishlists) ? parsed.wishlists : base.wishlists
@@ -1022,6 +1656,7 @@
         specialEvents: Array.isArray(rawObj.specialEvents) ? rawObj.specialEvents : [],
         todos: Array.isArray(rawObj.todos) ? rawObj.todos : base.todos,
         projectLists: ensureNuggetProjectList(rawObj.projectLists),
+        storageBoxes: Array.isArray(rawObj.storageBoxes) ? rawObj.storageBoxes : base.storageBoxes,
         fridaTasks: Array.isArray(rawObj.fridaTasks) ? rawObj.fridaTasks : base.fridaTasks,
         treasureChests: Array.isArray(rawObj.treasureChests) ? rawObj.treasureChests : base.treasureChests,
         wishlists: Array.isArray(rawObj.wishlists) ? rawObj.wishlists : base.wishlists
@@ -1205,7 +1840,8 @@
         projects: document.getElementById('section-projects'),
         todos: document.getElementById('section-todos'),
         wishlists: document.getElementById('section-wishlists'),
-        stars: document.getElementById('section-stars')
+        stars: document.getElementById('section-stars'),
+        storage: document.getElementById('section-storage')
       };
       const gridWrap = document.getElementById('section-todos-grid');
       if (current === 'all') {
@@ -1214,7 +1850,7 @@
         return;
       }
       Object.entries(sectionMap).forEach(([k, el]) => el && el.classList.toggle('hidden', k !== current));
-      if (gridWrap) gridWrap.classList.toggle('hidden', !['todos', 'wishlists', 'stars'].includes(current));
+      if (gridWrap) gridWrap.classList.toggle('hidden', !['todos', 'wishlists', 'stars', 'storage'].includes(current));
     }
 
     function renderViewVisibility() {
@@ -1412,6 +2048,8 @@
     }
 
     let cleaningPersonFilter = 'ALL';
+    let draggedCleaningTask = null;
+
     function setCleaningPersonFilter(filter) {
       cleaningPersonFilter = filter || 'ALL';
       renderCleaningPlan();
@@ -1422,6 +2060,49 @@
       const item = list.find((c) => c.id === id);
       if (!item) return;
       item.done = !item.done;
+      saveState();
+      renderCleaningPlan();
+    }
+
+    function editCleaningTask(bucket, person, id) {
+      const list = appState.cleaningPlan?.[bucket]?.[person] || [];
+      const item = list.find((c) => c.id === id);
+      if (!item) return;
+      const nextTitle = prompt('Putzaufgabe bearbeiten:', item.title);
+      if (nextTitle === null) return;
+      const nextRhythm = prompt('Zeit / Rhythmus bearbeiten (optional):', item.rhythm || '');
+      if (nextRhythm === null) return;
+      if (!nextTitle.trim()) return;
+      item.title = nextTitle.trim();
+      item.rhythm = nextRhythm.trim();
+      saveState();
+      renderCleaningPlan();
+    }
+
+    function deleteCleaningTask(bucket, person, id) {
+      appState.cleaningPlan[bucket][person] = (appState.cleaningPlan?.[bucket]?.[person] || []).filter((c) => c.id !== id);
+      saveState();
+      renderCleaningPlan();
+    }
+
+    function moveCleaningTaskOrder(bucket, person, id, dir) {
+      const list = appState.cleaningPlan?.[bucket]?.[person] || [];
+      const idx = list.findIndex((c) => c.id === id);
+      const nextIdx = idx + dir;
+      if (idx < 0 || nextIdx < 0 || nextIdx >= list.length) return;
+      const [moved] = list.splice(idx, 1);
+      list.splice(nextIdx, 0, moved);
+      saveState();
+      renderCleaningPlan();
+    }
+
+    function moveCleaningTaskTo(fromBucket, fromPerson, id, toBucket, toPerson) {
+      if (fromBucket === toBucket && fromPerson === toPerson) return;
+      const src = appState.cleaningPlan?.[fromBucket]?.[fromPerson] || [];
+      const idx = src.findIndex((c) => c.id === id);
+      if (idx < 0) return;
+      const [moved] = src.splice(idx, 1);
+      appState.cleaningPlan[toBucket][toPerson].push(moved);
       saveState();
       renderCleaningPlan();
     }
@@ -1445,6 +2126,7 @@
       if (!title) return;
       appState.cleaningPlan[b][p].push({ id: 'c-' + Date.now(), title, rhythm, done: false });
       document.getElementById('cleaningTitleInput').value = '';
+      document.getElementById('cleaningRhythmInput').value = '';
       saveState(); renderCleaningPlan();
     }
 
@@ -1475,13 +2157,16 @@
         const doneCount = allItems.filter((c) => c.done).length;
 
         const details = document.createElement('details');
-        details.open = true;
-        details.className = 'rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-2';
+        details.open = false;
+        details.className = 'group rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-2';
 
         const summary = document.createElement('summary');
-        summary.className = 'cursor-pointer font-extrabold text-sm text-slate-900 flex items-center justify-between gap-2 list-none';
+        summary.className = 'cursor-pointer font-extrabold text-sm text-slate-900 flex items-center justify-between gap-2 list-none select-none';
         summary.innerHTML = `
-          <span>${b === 'fixed' ? '📋 Allgemeine Festaufteilung' : '🧽 Samstags-Putzroutine'}</span>
+          <span class="flex items-center gap-2">
+            <span class="inline-block transition-transform duration-200 group-open:rotate-180 text-slate-500">▾</span>
+            <span>${b === 'fixed' ? '📋 Allgemeine Festaufteilung' : '🧽 Samstags-Putzroutine'}</span>
+          </span>
           <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700">${doneCount}/${allItems.length} erledigt</span>
         `;
         details.appendChild(summary);
@@ -1491,21 +2176,85 @@
 
         persons.forEach((p) => {
           const col = document.createElement('div');
-          col.className = 'rounded-xl bg-white/80 border border-slate-200 p-2.5 space-y-1.5';
+          col.className = 'rounded-xl bg-white/80 border border-dashed border-slate-200 p-2.5 space-y-1.5 min-h-[68px]';
+          col.ondragover = (ev) => { ev.preventDefault(); col.classList.add('ring-2', 'ring-emerald-300'); };
+          col.ondragleave = () => col.classList.remove('ring-2', 'ring-emerald-300');
+          col.ondrop = (ev) => {
+            ev.preventDefault();
+            col.classList.remove('ring-2', 'ring-emerald-300');
+            if (!draggedCleaningTask) return;
+            moveCleaningTaskTo(draggedCleaningTask.bucket, draggedCleaningTask.person, draggedCleaningTask.id, b, p);
+            draggedCleaningTask = null;
+          };
+
           const timeHint = b === 'saturday' ? (p === 'S' ? ' · 09:45 – 11:00 Uhr' : ' · 11:00 – 12:30 Uhr') : '';
           col.innerHTML = `<div class="text-xs font-extrabold text-slate-800 border-b border-slate-100 pb-1">${p === 'S' ? 'SILKE (S)' : 'EIK (E)'}${timeHint}</div>`;
 
-          (appState.cleaningPlan?.[b]?.[p] || []).forEach((c) => {
+          const list = appState.cleaningPlan?.[b]?.[p] || [];
+          list.forEach((c, idx) => {
+            const card = document.createElement('div');
+            card.draggable = true;
+            card.ondragstart = () => { draggedCleaningTask = { bucket: b, person: p, id: c.id }; };
+            card.ondragend = () => { draggedCleaningTask = null; };
+            card.className = 'px-2.5 py-2 rounded-lg bg-white border border-slate-200/90 text-xs space-y-1.5 cursor-move';
+
+            const top = document.createElement('div');
+            top.className = 'flex items-start justify-between gap-2';
+
             const label = document.createElement('label');
-            label.className = 'flex items-start gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200/80 text-xs cursor-pointer';
+            label.className = 'flex items-start gap-2 min-w-0 flex-1 cursor-pointer';
             label.innerHTML = `
               <input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleCleaningTaskDone('${b}', '${p}', '${c.id}')" class="mt-0.5 rounded shrink-0" />
               <div class="min-w-0 flex-1">
-                <div class="${c.done ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">${c.title}</div>
+                <div class="${c.done ? 'line-through text-slate-400' : 'text-slate-800 font-medium'} break-words">${c.title}</div>
                 ${c.rhythm ? `<div class="text-[10px] text-slate-500">${c.rhythm}</div>` : ''}
               </div>
             `;
-            col.appendChild(label);
+
+            const actions = document.createElement('div');
+            actions.className = 'flex items-center gap-1 shrink-0';
+            actions.innerHTML = `
+              <button type="button" onclick="moveCleaningTaskOrder('${b}','${p}','${c.id}',-1)" ${idx === 0 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-[10px] font-bold" title="Nach oben">↑</button>
+              <button type="button" onclick="moveCleaningTaskOrder('${b}','${p}','${c.id}',1)" ${idx === list.length - 1 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-[10px] font-bold" title="Nach unten">↓</button>
+              <button type="button" onclick="editCleaningTask('${b}','${p}','${c.id}')" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-semibold" title="Bearbeiten">Edit</button>
+              <button type="button" onclick="deleteCleaningTask('${b}','${p}','${c.id}')" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold" title="Löschen">×</button>
+            `;
+
+            top.appendChild(label);
+            top.appendChild(actions);
+            card.appendChild(top);
+
+            const moveRow = document.createElement('div');
+            moveRow.className = 'flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100';
+
+            const bucketSel = document.createElement('select');
+            bucketSel.className = 'px-1.5 py-0.5 rounded border border-slate-200 text-[10px] bg-slate-50';
+            [['fixed', 'Festaufteilung'], ['saturday', 'Samstags-Routine']].forEach(([val, txt]) => {
+              const opt = document.createElement('option');
+              opt.value = val;
+              opt.textContent = txt;
+              if (val === b) opt.selected = true;
+              bucketSel.appendChild(opt);
+            });
+
+            const personSel = document.createElement('select');
+            personSel.className = 'px-1.5 py-0.5 rounded border border-slate-200 text-[10px] bg-slate-50';
+            ['S', 'E'].forEach((pOpt) => {
+              const opt = document.createElement('option');
+              opt.value = pOpt;
+              opt.textContent = pOpt;
+              if (pOpt === p) opt.selected = true;
+              personSel.appendChild(opt);
+            });
+
+            bucketSel.onchange = () => moveCleaningTaskTo(b, p, c.id, bucketSel.value, personSel.value);
+            personSel.onchange = () => moveCleaningTaskTo(b, p, c.id, bucketSel.value, personSel.value);
+
+            moveRow.appendChild(bucketSel);
+            moveRow.appendChild(personSel);
+            card.appendChild(moveRow);
+
+            col.appendChild(card);
           });
           cols.appendChild(col);
         });
@@ -2077,13 +2826,57 @@
       const g = document.getElementById('treasureChestsGrid');
       if (g) g.innerHTML = appState.treasureChests.map((ch) => `<div class="rounded-2xl border bg-slate-50 p-3 text-xs font-bold">🪙 ${ch.name} (${c}/${ch.cost})</div>`).join('');
     }
-    function renderDailyView() {
-      const now = new Date();
-      const iso = formatIsoDate(now);
-      const t = document.getElementById('dailyDateTitle');
-      if (t) t.textContent = `${DAYS_ORDER[(now.getDay() + 6) % 7]}, ${iso}`;
-      const st = document.getElementById('dailyStarsText');
-      if (st) st.textContent = `${appState.fridaStars || 0} Sterne`;
+
+    function addStorageBox(e) {
+      e.preventDefault();
+      const name = document.getElementById('storageBoxNameInput')?.value.trim();
+      const location = document.getElementById('storageBoxLocationInput')?.value.trim() || '';
+      const content = document.getElementById('storageBoxContentInput')?.value.trim() || '';
+      if (!name) return;
+      if (!Array.isArray(appState.storageBoxes)) appState.storageBoxes = [];
+      appState.storageBoxes.push({ id: 'box-' + Date.now(), name, location, content });
+      document.getElementById('storageBoxNameInput').value = '';
+      document.getElementById('storageBoxLocationInput').value = '';
+      document.getElementById('storageBoxContentInput').value = '';
+      saveState();
+      renderStorageBoxes();
+      showToast(`Kiste „${name}“ gespeichert.`, 'success');
+    }
+
+    function deleteStorageBox(id) {
+      appState.storageBoxes = (appState.storageBoxes || []).filter((b) => b.id !== id);
+      saveState();
+      renderStorageBoxes();
+    }
+
+    function renderStorageBoxes() {
+      const grid = document.getElementById('storageBoxesGrid');
+      if (!grid) return;
+      const query = (document.getElementById('storageSearchInput')?.value || '').trim().toLowerCase();
+      const boxes = (appState.storageBoxes || []).filter((b) => {
+        if (!query) return true;
+        return (
+          String(b.name || '').toLowerCase().includes(query) ||
+          String(b.location || '').toLowerCase().includes(query) ||
+          String(b.content || '').toLowerCase().includes(query)
+        );
+      });
+
+      if (!boxes.length) {
+        grid.innerHTML = '<div class="col-span-full px-3 py-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-500 text-center">Keine passenden Kisten gefunden.</div>';
+        return;
+      }
+
+      grid.innerHTML = boxes.map((b) => `
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1.5 text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-extrabold text-slate-900">📦 ${b.name}</div>
+            <button type="button" onclick="deleteStorageBox('${b.id}')" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold shrink-0" title="Kiste löschen">×</button>
+          </div>
+          ${b.location ? `<div class="text-[11px] font-semibold text-violet-700">Ort: ${b.location}</div>` : ''}
+          ${b.content ? `<div class="text-slate-600">${b.content}</div>` : '<div class="text-slate-400 italic">Noch kein Inhalt eingetragen</div>'}
+        </div>
+      `).join('');
     }
 
     function exportJsonBackup() {
@@ -2104,15 +2897,98 @@
 
     function resetToDefaultState() { appState = createDefaultState(); saveState(); renderAll(); }
 
+    function renderDailyView() {
+      const now = new Date();
+      const todayIso = formatIsoDate(now);
+      const dayNamesDe = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+      const dayName = dayNamesDe[now.getDay()];
+
+      const titleEl = document.getElementById('dailyDateTitle');
+      if (titleEl) {
+        titleEl.textContent = now.toLocaleDateString('de-DE', {
+          weekday: 'long',
+          day: '2-digit',
+          month: 'long',
+          year: 'numeric'
+        });
+      }
+
+      const wasteBox = document.getElementById('dailyWasteBox');
+      if (wasteBox) {
+        const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+        const todayWaste = getWasteForDate(todayIso);
+        const tomorrowWaste = getWasteForDate(formatIsoDate(tomorrow));
+        const parts = [];
+        if (todayWaste) parts.push(`Heute: ${WASTE_META[todayWaste.type].icon} ${WASTE_META[todayWaste.type].label}`);
+        if (tomorrowWaste) parts.push(`Morgen: ${WASTE_META[tomorrowWaste.type].icon} ${WASTE_META[tomorrowWaste.type].label}`);
+        wasteBox.textContent = parts.length ? parts.join(' · ') : 'Heute & morgen keine Müllabfuhr in Arnbach.';
+      }
+
+      const eventsList = document.getElementById('dailySpecialEventsList');
+      if (eventsList) {
+        const events = getVisibleSpecialEventsForDate(todayIso);
+        if (!events.length) {
+          eventsList.innerHTML = '<li class="text-xs text-slate-500">Heute keine besonderen Termine eingetragen.</li>';
+        } else {
+          eventsList.innerHTML = events.map((ev) => {
+            const cat = CALENDAR_CATEGORIES[ev.category || 'S_private'];
+            return `<li class="px-3 py-2 rounded-xl border text-xs font-semibold" style="background:${cat.style.bg};color:${cat.style.fg};border-color:${cat.style.border}">${cat.initial}: ${ev.title}</li>`;
+          }).join('');
+        }
+      }
+
+      const tasksList = document.getElementById('dailyWeeklyTasksList');
+      if (tasksList) {
+        const dayPlan = appState.weeklyPlan?.[dayName] || { S: [], E: [] };
+        const items = [
+          ...(dayPlan.S || []).map((t) => ({ ...t, person: 'S' })),
+          ...(dayPlan.E || []).map((t) => ({ ...t, person: 'E' }))
+        ];
+        if (!items.length) {
+          tasksList.innerHTML = '<li class="text-xs text-slate-500">Keine Wochenaufgaben für heute.</li>';
+        } else {
+          tasksList.innerHTML = items.map((t) => `
+            <li class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <label class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer">
+                <input type="checkbox" ${t.done ? 'checked' : ''} ${appState.childLock ? 'disabled' : ''} onchange="toggleWeeklyTaskDone('${dayName}', '${t.person}', '${t.id}')" class="rounded shrink-0" />
+                <span class="${t.done ? 'line-through text-slate-400' : 'text-slate-800 font-medium'} truncate">${t.person}${t.time ? ` · ${t.time}` : ''}: ${t.text}</span>
+              </label>
+            </li>
+          `).join('');
+        }
+      }
+
+      const starsText = document.getElementById('dailyStarsText');
+      if (starsText) {
+        starsText.textContent = `${appState.fridaStars || 0} Sterne gesammelt`;
+      }
+    }
+
     function renderAll() {
       renderSectionFilter(); renderViewVisibility(); evaluateEveWasteReminder();
       renderCalendar(); renderUpcomingWaste(); renderWeeklyPlan(); renderCleaningPlan();
-      renderProjectLists(); renderTodos(); renderWishlists(); renderFridaTasks(); renderFridaStars(); renderDailyView();
+      renderProjectLists(); renderTodos(); renderWishlists(); renderFridaTasks(); renderFridaStars(); renderStorageBoxes(); renderDailyView();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       syncInputsFromState();
       renderAll();
+      // Deep-Link beim QR-Code-Scan (?box=ID) automatisch öffnen
+      const params = new URLSearchParams(window.location.search);
+      const boxParam = params.get('box');
+      if (boxParam) {
+        appState.viewMode = 'classic';
+        appState.activeSection = 'storage';
+        renderSectionFilter();
+        renderViewVisibility();
+        setTimeout(() => {
+          const el = document.getElementById(`storage-box-card-${boxParam}`);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.classList.add('ring-4', 'ring-violet-400');
+          }
+        }, 150);
+      }
       if (appState.syncSettings?.nasUrl) pullStateFromNas(false);
       else if (appState.syncSettings?.cloudRoom && appState.syncSettings?.cloudAnonKey) pullStateFromCloud(false);
       setInterval(evaluateEveWasteReminder, 60000);
