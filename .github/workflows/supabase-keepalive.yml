@@ -16,9 +16,9 @@ jobs:
           KEY="${SUPABASE_PUBLISHABLE_KEY:-}"
 
           if [ -z "$KEY" ]; then
-          echo "Kein SUPABASE_PUBLISHABLE_KEY Secret gesetzt – sende Basis-Ping."
+          echo "No SUPABASE_PUBLISHABLE_KEY secret set - sending basic ping."
           CODE=$(curl -sS -o /dev/null -w "\%{http_code}" "$URL" || true)
-          echo "Basis-Ping HTTP Status: $CODE"
+          echo "Basic ping HTTP status: $CODE"
           exit 0
           fi
 
@@ -33,5 +33,5 @@ jobs:
 
           echo "Supabase Keepalive Status: $CODE"
           test "$CODE" -eq 200
-      env:
-              SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+    env:
+             SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
