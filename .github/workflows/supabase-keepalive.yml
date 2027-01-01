@@ -1,8 +1,12 @@
-name: Supabase Keepaliveon:
+name: Supabase Keepalive
+
+on:
 schedule:
-# Läuft alle 5 Tage um 08:00 UTC (ca. 09:00 / 10:00 Uhr MEZ/MESZ)
+# Läuft alle 5 Tage um 08:00 UTC
 - cron: '0 8 */5 * *'
-workflow_dispatch: {}jobs:
+workflow_dispatch: {}
+
+jobs:
 ping-supabase:
 runs-on: ubuntu-latest
 steps:
@@ -11,13 +15,3 @@ run: |
 set -euo pipefail
 URL="https://srugmuuyxpqhoemealxk.supabase.co/rest/v1/family_brain_rooms?select=room&limit=1"
 KEY="${SUPABASE_PUBLISHABLE_KEY:-}"
-if [ -z "$KEY" ]; then
-echo "Kein SUPABASE_PUBLISHABLE_KEY Secret gesetzt – sende Basis-Ping."
-curl -sS -o /dev/null -w "HTTP %{http_code}\n" "$URL" || true
-exit 0
-fi
-CODE=$(curl -sS -o /dev/null -w "%{http_code}" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" "$URL")
-echo "Supabase Keepalive Status: $CODE"
-test "$CODE" -eq 200
-env:
-SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
