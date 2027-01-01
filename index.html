@@ -498,15 +498,27 @@
         </div>
 
         <div id="section-wishlists" class="glass-card p-4 sm:p-5 space-y-3">
-          <h2 class="text-base sm:text-lg font-bold text-slate-900">🎁 Wunschlisten</h2>
-          <form id="wishlistForm" onsubmit="addWishlistItem(event)" class="flex gap-2">
-            <input type="text" id="wishlistInput" required placeholder="Wunsch eintragen..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white" />
-            <select id="wishlistPersonSelect" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">🎁 Wunschlisten</h2>
+            <button
+              type="button"
+              onclick="addWishlistPerson()"
+              class="px-2.5 py-1 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[11px] font-bold text-slate-700 transition"
+              title="Weitere Person zur Wunschliste hinzufügen"
+            >
+              + Person
+            </button>
+          </div>
+          <form id="wishlistForm" onsubmit="addWishlistItem(event)" class="grid grid-cols-1 sm:grid-cols-6 gap-2">
+            <input type="text" id="wishlistInput" required placeholder="Wunsch eintragen..." class="sm:col-span-4 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white" />
+            <select id="wishlistPersonSelect" class="sm:col-span-2 px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold">
               <option value="F">F</option><option value="S">S</option><option value="E">E</option>
             </select>
-            <button type="submit" class="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition shrink-0">Wünschen</button>
+            <input type="text" id="wishlistSourceInput" placeholder="Bezugsquelle (Link / Laden, optional)" class="sm:col-span-3 px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white" />
+            <input type="text" id="wishlistPriceInput" placeholder="Preis (optional)" class="sm:col-span-1 px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs bg-white" />
+            <button type="submit" class="sm:col-span-2 px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition shrink-0">+ Wünschen</button>
           </form>
-          <ul id="wishlistList" class="space-y-2 max-h-72 overflow-y-auto custom-scroll pr-1"></ul>
+          <ul id="wishlistList" class="space-y-2 max-h-80 overflow-y-auto custom-scroll pr-1"></ul>
         </div>
 
         <!-- Lager & Kisten direkt neben den To-Do-Listen im Grid -->
@@ -1932,6 +1944,67 @@
     function deleteAllImportedIcsEvents() { appState.specialEvents = appState.specialEvents.filter((e) => !e.isImported); saveState(); renderCalendar(); renderDailyView(); }
     function deleteImportedEventsForCategory(cat) { appState.specialEvents = appState.specialEvents.filter((e) => !(e.isImported && e.category === cat)); saveState(); renderCalendar(); renderDailyView(); }
 
+    function setCalendarCategoryFilter(categoryKey) {
+      appState.calendarCategoryFilter = categoryKey || 'ALL';
+      saveState();
+      renderCalendar();
+      renderDailyView();
+    }
+
+    function renderCalendarLegendAndFilters() {
+      const legendEl = document.getElementById('calendarCategoryLegend');
+      const filterEl = document.getElementById('calendarCategoryFilterChips');
+      const active = appState.calendarCategoryFilter || 'ALL';
+
+      if (legendEl) {
+        legendEl.innerHTML = Object.entries(CALENDAR_CATEGORIES).map(([, cat]) =>
+          `<span class="px-2 py-0.5 rounded-full border text-[10px] font-bold" style="background:${cat.style.bg};color:${cat.style.fg};border-color:${cat.style.border}">${cat.label}</span>`
+        ).join('');
+      }
+
+      if (filterEl) {
+        const allBtn = `<button type="button" onclick="setCalendarCategoryFilter('ALL')" class="px-2 py-0.5 rounded-full border text-[10px] font-bold transition ${active === 'ALL' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300'}">Alle</button>`;
+        const catBtns = Object.entries(CALENDAR_CATEGORIES).map(([key, cat]) =>
+          `<button type="button" onclick="setCalendarCategoryFilter('${key}')" class="px-2 py-0.5 rounded-full border text-[10px] font-bold transition ${active === key ? 'ring-2 ring-slate-900' : 'opacity-80 hover:opacity-100'}" style="background:${cat.style.bg};color:${cat.style.fg};border-color:${cat.style.border}">${cat.initial}</button>`
+        ).join('');
+        filterEl.innerHTML = allBtn + catBtns;
+      }
+    }
+
+    function removeCalendarFeed(id) {
+      appState.calendarFeeds = (appState.calendarFeeds || []).filter((f) => f.id !== id);
+      saveState();
+      renderCalendarFeedsList();
+    }
+
+    function renderCalendarFeedsList() {
+      const listEl = document.getElementById('calendarFeedsList');
+      if (!listEl) return;
+      const feeds = appState.calendarFeeds || [];
+      if (!feeds.length) {
+        listEl.innerHTML = '<div class="text-[11px] text-slate-500 col-span-full">Noch keine Kalender-Feeds hinterlegt.</div>';
+        return;
+      }
+      listEl.innerHTML = feeds.map((f) => {
+        const cat = CALENDAR_CATEGORIES[f.category || 'S_private'] || CALENDAR_CATEGORIES.S_private;
+        return `
+          <div class="rounded-xl bg-white border border-slate-200 p-2.5 flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-slate-900 truncate">${f.name}</div>
+              <div class="flex items-center gap-1.5 mt-0.5">
+                <span class="px-1.5 py-0.5 rounded border text-[9px] font-bold" style="background:${cat.style.bg};color:${cat.style.fg};border-color:${cat.style.border}">${cat.label}</span>
+                ${f.url ? '<span class="text-[10px] text-emerald-700 font-semibold">URL aktiv</span>' : '<span class="text-[10px] text-slate-400">Ohne URL</span>'}
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              ${f.url ? `<button type="button" onclick="syncSingleCalendarFeed('${f.id}', true)" class="px-2 py-1 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-800 text-[10px] font-bold" title="Feed jetzt abrufen">↻</button>` : ''}
+              <button type="button" onclick="removeCalendarFeed('${f.id}')" class="px-1.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold" title="Feed entfernen">×</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderCalendar() {
       const isWeek = appState.calendarView === 'week';
       document.getElementById('calendarMonthNav')?.classList.toggle('hidden', isWeek);
@@ -1944,41 +2017,45 @@
       if (isWeek) return renderCalendarWeekView();
 
       const y = appState.calendarYear, m = appState.calendarMonth;
-      const names = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-      document.getElementById('calendarMonthLabel').textContent = `${names[m]} ${y}`;
+      const monthLabel = document.getElementById('calendarMonthLabel');
+      const monthNames = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+      if (monthLabel) monthLabel.textContent = `${monthNames[m]} ${y}`;
+
       const grid = document.getElementById('calendarGrid');
+      if (!grid) return;
       grid.innerHTML = '';
 
       const firstDay = new Date(y, m, 1);
       const startOffset = (firstDay.getDay() + 6) % 7;
       const daysInMonth = new Date(y, m + 1, 0).getDate();
-      const todayIso = formatIsoDate(new Date());
 
       for (let i = 0; i < startOffset; i++) {
         const empty = document.createElement('div');
-        empty.className = 'min-h-[72px] rounded-xl bg-slate-50/60 border border-dashed border-slate-200/70';
+        empty.className = 'min-h-[64px] sm:min-h-[82px] rounded-xl bg-slate-50/60 border border-slate-100';
         grid.appendChild(empty);
       }
 
+      const todayIso = formatIsoDate(new Date());
       for (let d = 1; d <= daysInMonth; d++) {
-        const iso = formatIsoDate(new Date(y, m, d));
+        const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const waste = getWasteForDate(iso);
         const events = getVisibleSpecialEventsForDate(iso);
+        const isToday = iso === todayIso;
 
         const cell = document.createElement('div');
-        cell.className = `min-h-[78px] rounded-xl border p-1.5 flex flex-col gap-1 ${iso === todayIso ? 'bg-violet-50/70 border-violet-400' : 'bg-white border-slate-200'}`;
+        cell.className = `min-h-[64px] sm:min-h-[82px] rounded-xl border p-1 sm:p-1.5 flex flex-col gap-1 transition ${isToday ? 'bg-violet-50/60 border-violet-400 ring-1 ring-violet-300' : 'bg-white border-slate-200'}`;
 
-        const head = document.createElement('div');
-        head.className = 'flex items-center justify-between text-[11px] font-bold text-slate-700';
-        head.innerHTML = `<span>${d}</span>${waste ? `<span title="${WASTE_META[waste.type].label}">${WASTE_META[waste.type].icon}</span>` : ''}`;
-        cell.appendChild(head);
+        const top = document.createElement('div');
+        top.className = 'flex items-center justify-between text-[11px] font-bold';
+        top.innerHTML = `<span class="${isToday ? 'text-violet-800' : 'text-slate-700'}">${d}</span>${waste ? `<span title="${WASTE_META[waste.type].label}">${WASTE_META[waste.type].icon}</span>` : ''}`;
+        cell.appendChild(top);
 
         events.forEach((ev) => {
-          const cat = CALENDAR_CATEGORIES[ev.category || 'S_private'];
+          const cat = CALENDAR_CATEGORIES[ev.category || 'S_private'] || CALENDAR_CATEGORIES.S_private;
           const pill = document.createElement('div');
-          pill.className = 'px-1.5 py-0.5 rounded-md border text-[10px] font-semibold truncate flex items-center justify-between gap-1';
+          pill.className = 'px-1 py-0.5 rounded border text-[9px] sm:text-[10px] font-semibold leading-tight truncate flex items-center justify-between gap-1';
           applyCategoryInlineStyle(pill, cat);
-          pill.innerHTML = `<span class="truncate">${cat ? cat.initial + ': ' : ''}${ev.title}</span><button type="button" onclick="removeSpecialEvent('${ev.id}')" class="opacity-70 hover:opacity-100 shrink-0" title="Löschen">×</button>`;
+          pill.innerHTML = `<span class="truncate" title="${ev.title}">${cat.initial}: ${ev.title}</span><button type="button" onclick="removeSpecialEvent('${ev.id}')" class="opacity-60 hover:opacity-100 shrink-0" title="Löschen">×</button>`;
           cell.appendChild(pill);
         });
 
@@ -1986,37 +2063,122 @@
       }
     }
 
-    function renderCalendarLegendAndFilters() {
-      const legend = document.getElementById('calendarCategoryLegend');
-      const chips = document.getElementById('calendarCategoryFilterChips');
-      if (legend) {
-        legend.innerHTML = Object.values(CALENDAR_CATEGORIES).map((c) => (
-          `<span class="px-2 py-0.5 rounded-full border text-[10px] font-bold" style="background:${c.style.bg};color:${c.style.fg};border-color:${c.style.border}">${c.label}</span>`
-        )).join('');
+    function getWishlistPeople() {
+      if (!Array.isArray(appState.wishlistPeople) || !appState.wishlistPeople.length) {
+        appState.wishlistPeople = ['F', 'S', 'E'];
       }
-      if (chips) {
-        const active = appState.calendarCategoryFilter || 'ALL';
-        const btnAll = `<button type="button" onclick="appState.calendarCategoryFilter='ALL';saveState();renderCalendar();" class="px-2.5 py-1 rounded-full text-[10px] font-bold border transition ${active === 'ALL' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300'}">Alle</button>`;
-        const btns = Object.entries(CALENDAR_CATEGORIES).map(([k, c]) => (
-          `<button type="button" onclick="appState.calendarCategoryFilter='${k}';saveState();renderCalendar();" class="px-2.5 py-1 rounded-full text-[10px] font-bold border transition ${active === k ? 'ring-2 ring-slate-900' : 'opacity-80'}" style="background:${c.style.bg};color:${c.style.fg};border-color:${c.style.border}">${c.initial}</button>`
-        )).join('');
-        chips.innerHTML = btnAll + btns;
-      }
+      // Auch Personen aus bestehenden Einträgen automatisch in der Auswahl behalten
+      (appState.wishlists || []).forEach((w) => {
+        const name = String(w.person || '').trim();
+        if (name && !appState.wishlistPeople.includes(name)) {
+          appState.wishlistPeople.push(name);
+        }
+      });
+      return appState.wishlistPeople;
     }
 
-    function renderCalendarFeedsList() {
-      const list = document.getElementById('calendarFeedsList');
-      if (!list) return;
-      list.innerHTML = (appState.calendarFeeds || []).map((f) => {
-        const cat = CALENDAR_CATEGORIES[f.category] || CALENDAR_CATEGORIES.S_private;
+    function populateWishlistPersonSelect() {
+      const sel = document.getElementById('wishlistPersonSelect');
+      if (!sel) return;
+      const prev = sel.value;
+      const people = getWishlistPeople();
+      sel.innerHTML = people.map((p) => `<option value="${p}">${p}</option>`).join('');
+      if (prev && people.includes(prev)) sel.value = prev;
+    }
+
+    function addWishlistPerson() {
+      const name = prompt('Neue Person für die Wunschliste (z. B. Oma, Opa, Laura):');
+      if (name === null || !name.trim()) return;
+      const clean = name.trim();
+      const people = getWishlistPeople();
+      if (people.some((p) => p.toLowerCase() === clean.toLowerCase())) {
+        return showToast(`Person „${clean}“ ist bereits vorhanden.`, 'warn');
+      }
+      people.push(clean);
+      saveState();
+      populateWishlistPersonSelect();
+      const sel = document.getElementById('wishlistPersonSelect');
+      if (sel) sel.value = clean;
+      showToast(`Person „${clean}“ hinzugefügt.`, 'success');
+    }
+
+    function addWishlistItem(e) {
+      e.preventDefault();
+      const text = document.getElementById('wishlistInput').value.trim();
+      const person = document.getElementById('wishlistPersonSelect').value;
+      const source = (document.getElementById('wishlistSourceInput')?.value || '').trim();
+      const price = (document.getElementById('wishlistPriceInput')?.value || '').trim();
+      if (!text) return;
+      appState.wishlists.push({ id: 'wl-' + Date.now(), text, person, source, price, done: false });
+      document.getElementById('wishlistInput').value = '';
+      if (document.getElementById('wishlistSourceInput')) document.getElementById('wishlistSourceInput').value = '';
+      if (document.getElementById('wishlistPriceInput')) document.getElementById('wishlistPriceInput').value = '';
+      saveState();
+      renderWishlists();
+    }
+    function toggleWishlistItem(id) {
+      const item = (appState.wishlists || []).find((w) => w.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      saveState();
+      renderWishlists();
+    }
+    function editWishlistItem(id) {
+      const item = (appState.wishlists || []).find((w) => w.id === id);
+      if (!item) return;
+      const people = getWishlistPeople();
+      const nextText = prompt('Wunsch bearbeiten:', item.text || '');
+      if (nextText === null || !nextText.trim()) return;
+      const nextPerson = prompt(`Person (${people.join(', ')} oder neuer Name):`, item.person || 'F');
+      if (nextPerson === null) return;
+      const nextSource = prompt('Bezugsquelle (Link oder Laden, optional):', item.source || '');
+      if (nextSource === null) return;
+      const nextPrice = prompt('Preis (optional):', item.price || '');
+      if (nextPrice === null) return;
+      const cleanPerson = nextPerson.trim() || item.person || 'F';
+      if (!people.includes(cleanPerson)) people.push(cleanPerson);
+      item.text = nextText.trim();
+      item.person = cleanPerson;
+      item.source = nextSource.trim();
+      item.price = nextPrice.trim();
+      saveState();
+      renderWishlists();
+    }
+    function deleteWishlistItem(id) {
+      appState.wishlists = (appState.wishlists || []).filter((w) => w.id !== id);
+      saveState();
+      renderWishlists();
+    }
+    function renderWishlists() {
+      populateWishlistPersonSelect();
+      const ul = document.getElementById('wishlistList');
+      if (!ul) return;
+      if (!appState.wishlists || !appState.wishlists.length) {
+        ul.innerHTML = '<li class="px-3 py-2 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-500">Noch keine Wünsche eingetragen.</li>';
+        return;
+      }
+      ul.innerHTML = appState.wishlists.map((w) => {
+        const isUrl = /^https?:\/\//i.test(String(w.source || '').trim());
+        const sourceHtml = w.source
+          ? (isUrl
+              ? `<a href="${w.source}" target="_blank" rel="noopener noreferrer" class="text-violet-700 hover:underline font-medium break-all">🔗 Bezugsquelle</a>`
+              : `<span class="text-slate-600">🛒 ${w.source}</span>`)
+          : '';
+        const priceHtml = w.price ? `<span class="px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">${w.price}</span>` : '';
         return `
-          <div class="rounded-xl bg-white border border-slate-200 p-2 flex items-center justify-between gap-2 text-xs">
-            <div class="min-w-0">
-              <div class="font-bold text-slate-800 truncate">${f.name}</div>
-              <div class="text-[10px] text-slate-500">${cat.label}</div>
+          <li class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs flex items-start justify-between gap-2">
+            <label class="flex items-start gap-2 min-w-0 flex-1 cursor-pointer">
+              <input type="checkbox" ${w.done ? 'checked' : ''} onchange="toggleWishlistItem('${w.id}')" class="mt-0.5 rounded shrink-0" />
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="${w.done ? 'line-through text-slate-400' : 'text-slate-800 font-semibold'} break-words">${w.person}: ${w.text}</div>
+                ${(sourceHtml || priceHtml) ? `<div class="flex flex-wrap items-center gap-1.5 text-[10px]">${priceHtml}${sourceHtml}</div>` : ''}
+              </div>
+            </label>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="editWishlistItem('${w.id}')" class="px-1.5 py-0.5 rounded bg-white border border-slate-200 hover:bg-slate-100 text-[10px] font-semibold">Edit</button>
+              <button type="button" onclick="deleteWishlistItem('${w.id}')" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold" title="Wunsch löschen">×</button>
             </div>
-            ${f.url ? `<button type="button" onclick="syncSingleCalendarFeed('${f.id}', true)" class="px-2 py-1 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-800 text-[10px] font-bold shrink-0">↻</button>` : '<span class="text-[10px] text-slate-400">ohne URL</span>'}
-          </div>
+          </li>
         `;
       }).join('');
     }
@@ -2838,8 +3000,6 @@
         </li>
       `).join('');
     }
-    function addWishlistItem(e) { e.preventDefault(); const t = document.getElementById('wishlistInput').value.trim(); if (!t) return; appState.wishlists.push({ id: 'wl-' + Date.now(), text: t, person: document.getElementById('wishlistPersonSelect').value }); document.getElementById('wishlistInput').value = ''; saveState(); renderWishlists(); }
-    function renderWishlists() { const ul = document.getElementById('wishlistList'); if (ul) ul.innerHTML = appState.wishlists.map((w) => `<li class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium">${w.person}: ${w.text}</li>`).join(''); }
     function addFridaTask(e) { e.preventDefault(); const t = document.getElementById('fridaTaskInput').value.trim(); if (!t) return; appState.fridaTasks.push({ id: 'ft-' + Date.now(), text: t, stars: Number(document.getElementById('fridaTaskStarsInput').value || 1), done: false }); document.getElementById('fridaTaskInput').value = ''; saveState(); renderFridaTasks(); }
     function renderFridaTasks() { const ul = document.getElementById('fridaTasksList'); if (ul) ul.innerHTML = appState.fridaTasks.map((t) => `<li class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold">${t.text} (⭐ +${t.stars})</li>`).join(''); }
     function addTreasureChest(e) { e.preventDefault(); const n = document.getElementById('chestNameInput').value.trim(); if (!n) return; appState.treasureChests.push({ id: 'chest-' + Date.now(), name: n, cost: Number(document.getElementById('chestCostInput').value || 10) }); document.getElementById('chestNameInput').value = ''; saveState(); renderFridaStars(); }
@@ -2849,58 +3009,6 @@
       if (b) b.textContent = `${c} Sterne`;
       const g = document.getElementById('treasureChestsGrid');
       if (g) g.innerHTML = appState.treasureChests.map((ch) => `<div class="rounded-2xl border bg-slate-50 p-3 text-xs font-bold">🪙 ${ch.name} (${c}/${ch.cost})</div>`).join('');
-    }
-
-    function addStorageBox(e) {
-      e.preventDefault();
-      const name = document.getElementById('storageBoxNameInput')?.value.trim();
-      const location = document.getElementById('storageBoxLocationInput')?.value.trim() || '';
-      const content = document.getElementById('storageBoxContentInput')?.value.trim() || '';
-      if (!name) return;
-      if (!Array.isArray(appState.storageBoxes)) appState.storageBoxes = [];
-      appState.storageBoxes.push({ id: 'box-' + Date.now(), name, location, content });
-      document.getElementById('storageBoxNameInput').value = '';
-      document.getElementById('storageBoxLocationInput').value = '';
-      document.getElementById('storageBoxContentInput').value = '';
-      saveState();
-      renderStorageBoxes();
-      showToast(`Kiste „${name}“ gespeichert.`, 'success');
-    }
-
-    function deleteStorageBox(id) {
-      appState.storageBoxes = (appState.storageBoxes || []).filter((b) => b.id !== id);
-      saveState();
-      renderStorageBoxes();
-    }
-
-    function renderStorageBoxes() {
-      const grid = document.getElementById('storageBoxesGrid');
-      if (!grid) return;
-      const query = (document.getElementById('storageSearchInput')?.value || '').trim().toLowerCase();
-      const boxes = (appState.storageBoxes || []).filter((b) => {
-        if (!query) return true;
-        return (
-          String(b.name || '').toLowerCase().includes(query) ||
-          String(b.location || '').toLowerCase().includes(query) ||
-          String(b.content || '').toLowerCase().includes(query)
-        );
-      });
-
-      if (!boxes.length) {
-        grid.innerHTML = '<div class="col-span-full px-3 py-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-500 text-center">Keine passenden Kisten gefunden.</div>';
-        return;
-      }
-
-      grid.innerHTML = boxes.map((b) => `
-        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1.5 text-xs">
-          <div class="flex items-start justify-between gap-2">
-            <div class="font-extrabold text-slate-900">📦 ${b.name}</div>
-            <button type="button" onclick="deleteStorageBox('${b.id}')" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold shrink-0" title="Kiste löschen">×</button>
-          </div>
-          ${b.location ? `<div class="text-[11px] font-semibold text-violet-700">Ort: ${b.location}</div>` : ''}
-          ${b.content ? `<div class="text-slate-600">${b.content}</div>` : '<div class="text-slate-400 italic">Noch kein Inhalt eingetragen</div>'}
-        </div>
-      `).join('');
     }
 
     function exportJsonBackup() {
