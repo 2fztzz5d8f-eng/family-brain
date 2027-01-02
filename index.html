@@ -398,40 +398,52 @@
           <div>
             <h2 class="text-base sm:text-lg font-bold text-slate-900">🗑️ Müllabfuhr &amp; 19:00-Uhr-Vorabend-Erinnerung (E)</h2>
             <p class="text-xs text-slate-500">
-              Alle 69 Arnbach-Leerungstermine sind im Kalender vermerkt; die Vorabend-Erinnerung für E um 19:00 Uhr läuft ohne doppelten Kalendereintrag.
+              Importiere deine <code>.ics</code>-Datei direkt hier – alle Termine erscheinen als Farbkreis im Kalender und lösen die Vorabend-Erinnerung für <strong>E</strong> um <strong>19:00 Uhr</strong> aus.
             </p>
           </div>
           <span id="nextWasteSummaryBadge" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold self-start sm:self-center"></span>
         </div>
-        <div id="upcomingWasteList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
-      </section>
 
-      <!-- Wochenplan -->
-      <section id="section-weekly" class="glass-card p-4 sm:p-5 space-y-4">
-        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <div>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900">🗓️ Wochenplan Familie (S &amp; E · Mo–So, inkl. F &amp; Kiwi)</h2>
-            <p class="text-xs text-slate-500">
-              Aufgaben und Uhrzeiten sind unabhängig editierbar sowie per Drag-and-Drop, Pfeiltasten oder Tag/Person-Wechsel verschiebbar.
-            </p>
+        <!-- .ics-Import direkt im Müll-Reiter -->
+        <div class="rounded-2xl bg-slate-50 border border-slate-200/90 p-3 space-y-2.5 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-extrabold text-slate-900">📥 Müll-Kalender (.ics) importieren oder ersetzen</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-950 inline-block"></span> Restmüll</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span> Glas</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> Papier</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 border border-amber-500 inline-block"></span> Verbundsstoffe</span>
+            </div>
           </div>
+
           <div class="flex flex-wrap items-center gap-2">
-            <form id="weeklyTaskForm" onsubmit="addWeeklyTask(event)" class="flex flex-wrap sm:flex-nowrap gap-2">
-              <select id="weeklyDaySelect" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold">
-                <option value="Montag">Montag</option><option value="Dienstag">Dienstag</option><option value="Mittwoch">Mittwoch</option>
-                <option value="Donnerstag">Donnerstag</option><option value="Freitag">Freitag</option><option value="Samstag">Samstag</option><option value="Sonntag">Sonntag</option>
-              </select>
-              <select id="weeklyPersonSelect" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold">
-                <option value="S">S</option><option value="E">E</option>
-              </select>
-              <input type="text" id="weeklyTimeInput" placeholder="Zeit (optional)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white w-32" />
-              <input type="text" id="weeklyTaskInput" required placeholder="Neue Wochenaufgabe..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white min-w-[165px]" />
-              <button type="submit" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shrink-0">+ Aufgabe</button>
-            </form>
-            <button type="button" onclick="restoreDefaultWeeklyPlan()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition shrink-0">↺ Wochenplan-Standard</button>
+            <label class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold cursor-pointer transition">
+              📄 .ics-Datei wählen
+              <input type="file" id="wasteIcsFileInput" accept=".ics,text/calendar" class="hidden" onchange="importWasteIcsFile(event)" />
+            </label>
+            <button type="button" onclick="toggleWasteIcsPasteBox()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-bold transition">
+              📋 .ics-Text einfügen
+            </button>
+            <button type="button" onclick="restoreDefaultWasteDates()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold transition">
+              ↺ Standard-Liste
+            </button>
+          </div>
+
+          <div id="wasteIcsPasteBox" class="hidden rounded-xl bg-white border border-slate-200 p-2.5 space-y-2">
+            <textarea id="wasteIcsPasteTextarea" rows="4" placeholder="BEGIN:VCALENDAR... hier Inhalt deiner .ics-Datei einfügen" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono bg-slate-50"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 cursor-pointer">
+                <input type="checkbox" id="wasteReplaceExistingCheckbox" checked class="rounded border-slate-300" />
+                Alte Mülltermine beim Import ersetzen
+              </label>
+              <button type="button" onclick="importPastedWasteIcs()" class="px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition">
+                📥 In Müll &amp; Kalender übernehmen
+              </button>
+            </div>
           </div>
         </div>
-        <div id="weeklyPlanGrid" class="space-y-4"></div>
+
+        <div id="upcomingWasteList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
       </section>
 
       <!-- Haushalts- & Samstag-Putzplan -->
