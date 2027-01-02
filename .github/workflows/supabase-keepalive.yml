@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
       steps:
       - name: Ping Supabase REST endpoint
-        run: |
+         run: |
           set -euo pipefail
           URL="https://srugmuuyxpqhoemealxk.supabase.co/rest/v1/family_brain_rooms?select=room&limit=1"
           KEY="${SUPABASE_PUBLISHABLE_KEY:-}"
