@@ -248,7 +248,7 @@
         <div>
           <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">Familien-Planer</h1>
           <p class="text-xs text-slate-500">
-            69 Mülltermine (21.12.2026 – 31.12.2027), Apple/iCloud-Kalender, Wochenplan, Putzplan, To-Dos, Projekt-Listen, Wünsche &amp; Sterne
+            Mülltermine (21.12.2026 – 31.12.2027, .ics-Import), Apple/iCloud-Kalender, Wochenplan, Putzplan, To-Dos, Projekt-Listen, Wünsche &amp; Sterne
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -279,7 +279,7 @@
           <div>
             <h2 class="text-base sm:text-lg font-bold text-slate-900">📅 Kalender · Außergewöhnliche Termine &amp; Müllabfuhr Arnbach</h2>
             <p class="text-xs text-slate-500">
-              Enthält ausschließlich besondere Termine sowie alle 69 Mülltermine (21.12.2026 – 31.12.2027).
+              Enthält besondere Termine sowie alle importierten Mülltermine als Farbkreise (schwarz, blau, grün, gelb).
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -302,11 +302,11 @@
           </div>
         </div>
 
-        <div class="flex flex-wrap gap-2 text-xs">
-          <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-800 font-medium">⚫🗑️ Restmüll</span>
-          <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 font-medium">🟡🗑️ Leichtverpackung</span>
-          <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-900 border border-sky-200 font-medium">🔵🗑️ Glasmüll</span>
-          <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 font-medium">🟢🗑️ Papiermüll</span>
+        <div class="flex flex-wrap gap-3 text-xs font-medium text-slate-700">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-800"><span class="w-2.5 h-2.5 rounded-full bg-slate-950 inline-block"></span> Restmüll</span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 border border-amber-500 inline-block"></span> Verbundsstoffe</span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-50 text-sky-900 border border-sky-200"><span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span> Glas</span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> Papier</span>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-xs">
@@ -392,7 +392,7 @@
         </form>
       </section>
 
-      <!-- Müllübersicht -->
+      <!-- Müllübersicht mit direktem .ics-Import -->
       <section id="section-waste" class="glass-card p-4 sm:p-5 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
@@ -404,15 +404,14 @@
           <span id="nextWasteSummaryBadge" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold self-start sm:self-center"></span>
         </div>
 
-        <!-- .ics-Import direkt im Müll-Reiter -->
         <div class="rounded-2xl bg-slate-50 border border-slate-200/90 p-3 space-y-2.5 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="font-extrabold text-slate-900">📥 Müll-Kalender (.ics) importieren oder ersetzen</div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-950 inline-block"></span> Restmüll</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span> Glas</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> Papier</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 border border-amber-500 inline-block"></span> Verbundsstoffe</span>
+            <div class="flex flex-wrap items-center gap-3 font-medium text-slate-700">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-950 inline-block"></span> Restmüll</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span> Glas</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> Papier</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 border border-amber-500 inline-block"></span> Verbundsstoffe</span>
             </div>
           </div>
 
@@ -444,6 +443,34 @@
         </div>
 
         <div id="upcomingWasteList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+      </section>
+
+      <!-- Wochenplan -->
+      <section id="section-weekly" class="glass-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">🗓️ Wochenplan Familie (S &amp; E · Mo–So, inkl. F &amp; Kiwi)</h2>
+            <p class="text-xs text-slate-500">
+              Aufgaben und Uhrzeiten sind unabhängig editierbar sowie per Drag-and-Drop, Pfeiltasten oder Tag/Person-Wechsel verschiebbar.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <form id="weeklyTaskForm" onsubmit="addWeeklyTask(event)" class="flex flex-wrap sm:flex-nowrap gap-2">
+              <select id="weeklyDaySelect" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold">
+                <option value="Montag">Montag</option><option value="Dienstag">Dienstag</option><option value="Mittwoch">Mittwoch</option>
+                <option value="Donnerstag">Donnerstag</option><option value="Freitag">Freitag</option><option value="Samstag">Samstag</option><option value="Sonntag">Sonntag</option>
+              </select>
+              <select id="weeklyPersonSelect" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold">
+                <option value="S">S</option><option value="E">E</option>
+              </select>
+              <input type="text" id="weeklyTimeInput" placeholder="Zeit (optional)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white w-32" />
+              <input type="text" id="weeklyTaskInput" required placeholder="Neue Wochenaufgabe..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white min-w-[165px]" />
+              <button type="submit" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shrink-0">+ Aufgabe</button>
+            </form>
+            <button type="button" onclick="restoreDefaultWeeklyPlan()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition shrink-0">↺ Wochenplan-Standard</button>
+          </div>
+        </div>
+        <div id="weeklyPlanGrid" class="space-y-4"></div>
       </section>
 
       <!-- Haushalts- & Samstag-Putzplan -->
@@ -533,7 +560,7 @@
           <ul id="wishlistList" class="space-y-2 max-h-80 overflow-y-auto custom-scroll pr-1"></ul>
         </div>
 
-        <!-- Lager & Kisten direkt neben den To-Do-Listen im Grid -->
+        <!-- Lager & Kisten -->
         <div id="section-storage" class="glass-card p-4 sm:p-5 space-y-4 lg:col-span-2">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
@@ -553,7 +580,6 @@
             </div>
           </div>
 
-          <!-- Raum-Filterleiste (Farben von oben nach unten) & Tag-Filter -->
           <div class="space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div id="storageRoomFilterBar" class="flex flex-wrap gap-1.5"></div>
@@ -586,14 +612,12 @@
             <div id="storageTagFilterBar" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <!-- Neue Kiste anlegen -->
           <form onsubmit="addStorageBox(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-2">
             <input type="text" id="storageBoxNameInput" required placeholder="Kistenname (z. B. Kiste 3 · Advent)" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
             <select id="storageBoxLocationInput" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold"></select>
             <button type="submit" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">+ Kiste</button>
           </form>
 
-          <!-- Gruppierte Kisten-Ansicht nach Räumen -->
           <div id="storageBoxesGrid" class="space-y-4"></div>
         </div>
 
@@ -724,12 +748,7 @@
 
     function buildRoomThemeFromColor(hex) {
       const clean = /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : '#475569';
-      return {
-        color: clean,
-        bg: clean + '14',
-        border: clean + '55',
-        text: clean
-      };
+      return { color: clean, bg: clean + '14', border: clean + '55', text: clean };
     }
 
     function getHouseRooms() {
@@ -857,15 +876,8 @@
     let storageTagFilter = 'ALL';
     let activeLabelBoxId = null;
 
-    function setStorageRoomFilter(roomKey) {
-      storageRoomFilter = roomKey || 'ALL';
-      renderStorageBoxes();
-    }
-
-    function setStorageTagFilter(tag) {
-      storageTagFilter = tag || 'ALL';
-      renderStorageBoxes();
-    }
+    function setStorageRoomFilter(roomKey) { storageRoomFilter = roomKey || 'ALL'; renderStorageBoxes(); }
+    function setStorageTagFilter(tag) { storageTagFilter = tag || 'ALL'; renderStorageBoxes(); }
 
     function getRoomMeta(location) {
       const rooms = getHouseRooms();
@@ -886,15 +898,10 @@
       sel.innerHTML = rooms.map((r) => `<option value="${r.key}">${r.label}</option>`).join('');
       if (prev && rooms.some((r) => r.key === prev)) sel.value = prev;
     }
-    function isWasteEventForCategory(ev, cat) {
-      return (ev?.category || 'S_private') === cat && isWasteRelatedEventTitle(ev?.title);
-    }
-    function sanitizeSpecialEventsForEPrivate() {
-      appState.specialEvents = (appState.specialEvents || []).filter((ev) => !isWasteEventForCategory(ev, 'E_private'));
-    }
-    function normalizeFeedUrlToHttps(url) {
-      return String(url || '').trim().replace(/^webcal:\/\//i, 'https://');
-    }
+
+    function isWasteEventForCategory(ev, cat) { return (ev?.category || 'S_private') === cat && isWasteRelatedEventTitle(ev?.title); }
+    function sanitizeSpecialEventsForEPrivate() { appState.specialEvents = (appState.specialEvents || []).filter((ev) => !isWasteEventForCategory(ev, 'E_private')); }
+    function normalizeFeedUrlToHttps(url) { return String(url || '').trim().replace(/^webcal:\/\//i, 'https://'); }
     function getOptionalProxyHeaders() {
       const key = normalizeSupabaseKey(appState.syncSettings?.cloudAnonKey || '');
       return key ? { apikey: key } : {};
@@ -920,13 +927,7 @@
         if (!Array.isArray(b.items)) {
           b.items = [];
           if (b.content && String(b.content).trim()) {
-            b.items.push({
-              id: 'it-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-              name: String(b.content).trim(),
-              qty: 1,
-              tags: [],
-              photo: ''
-            });
+            b.items.push({ id: 'it-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), name: String(b.content).trim(), qty: 1, tags: [], photo: '' });
           }
         }
       });
@@ -940,9 +941,7 @@
       if (!name) return;
       appState.storageBoxes.push({ id: 'box-' + Date.now(), name, location, items: [] });
       document.getElementById('storageBoxNameInput').value = '';
-      saveState();
-      renderStorageBoxes();
-      showToast(`Kiste „${name}“ angelegt.`, 'success');
+      saveState(); renderStorageBoxes(); showToast(`Kiste „${name}“ angelegt.`, 'success');
     }
 
     function renameStorageBox(boxId) {
@@ -950,23 +949,18 @@
       if (!box) return;
       const next = prompt('Kistenname ändern:', box.name);
       if (next === null || !next.trim()) return;
-      box.name = next.trim();
-      saveState();
-      renderStorageBoxes();
+      box.name = next.trim(); saveState(); renderStorageBoxes();
     }
 
     function changeStorageBoxRoom(boxId, newRoom) {
       const box = (appState.storageBoxes || []).find((b) => b.id === boxId);
       if (!box) return;
-      box.location = newRoom;
-      saveState();
-      renderStorageBoxes();
+      box.location = newRoom; saveState(); renderStorageBoxes();
     }
 
     function deleteStorageBox(id) {
       appState.storageBoxes = (appState.storageBoxes || []).filter((b) => b.id !== id);
-      saveState();
-      renderStorageBoxes();
+      saveState(); renderStorageBoxes();
     }
 
     function compressImageFile(file, maxWidth = 480, quality = 0.65) {
@@ -979,8 +973,7 @@
             const canvas = document.createElement('canvas');
             canvas.width = Math.round(img.width * scale);
             canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
             resolve(canvas.toDataURL('image/jpeg', quality));
           };
           img.onerror = reject;
@@ -1002,72 +995,44 @@
       const photoInput = document.getElementById(`st-item-photo-${boxId}`);
       const lentToInput = document.getElementById(`st-item-lentto-${boxId}`);
       const lentDateInput = document.getElementById(`st-item-lentdate-${boxId}`);
-
       const name = nameInput?.value.trim();
       if (!name) return;
-      const qty = Math.max(1, Number(qtyInput?.value || 1));
-      const tags = (tagsInput?.value || '')
-        .split(',')
-        .map((t) => t.trim())
-        .filter(Boolean);
-      const lentTo = lentToInput?.value.trim() || '';
-      const lentDate = lentDateInput?.value || '';
-
       let photo = '';
       if (photoInput?.files?.[0]) {
-        try {
-          photo = await compressImageFile(photoInput.files[0]);
-        } catch (_) {}
+        try { photo = await compressImageFile(photoInput.files[0]); } catch (_) {}
       }
-
       box.items.push({
         id: 'it-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
         name,
-        qty,
-        tags,
+        qty: Math.max(1, Number(qtyInput?.value || 1)),
+        tags: (tagsInput?.value || '').split(',').map((t) => t.trim()).filter(Boolean),
         photo,
-        lentTo,
-        lentDate
+        lentTo: lentToInput?.value.trim() || '',
+        lentDate: lentDateInput?.value || ''
       });
-
       if (nameInput) nameInput.value = '';
       if (qtyInput) qtyInput.value = '1';
       if (tagsInput) tagsInput.value = '';
       if (photoInput) photoInput.value = '';
       if (lentToInput) lentToInput.value = '';
       if (lentDateInput) lentDateInput.value = '';
-
-      saveState();
-      renderStorageBoxes();
-      showToast(`„${name}“ hinzugefügt.`, 'success');
+      saveState(); renderStorageBoxes(); showToast(`„${name}“ hinzugefügt.`, 'success');
     }
 
     function editStorageItem(boxId, itemId) {
       const box = (appState.storageBoxes || []).find((b) => b.id === boxId);
       const item = box?.items?.find((i) => i.id === itemId);
       if (!item) return;
-      const isLentRoom = String(box.location || '').toLowerCase() === 'verliehen';
       const nextName = prompt('Gegenstand bearbeiten:', item.name);
       if (nextName === null || !nextName.trim()) return;
       const nextQty = prompt('Anzahl:', String(item.qty || 1));
       if (nextQty === null) return;
       const nextTags = prompt('Tags (kommagetrennt):', (item.tags || []).join(', '));
       if (nextTags === null) return;
-
-      if (isLentRoom || item.lentTo || item.lentDate) {
-        const nextLentTo = prompt('An wen verliehen?', item.lentTo || '');
-        if (nextLentTo === null) return;
-        const nextLentDate = prompt('Wann verliehen? (z. B. 2027-01-01 oder 01.01.2027)', item.lentDate || '');
-        if (nextLentDate === null) return;
-        item.lentTo = nextLentTo.trim();
-        item.lentDate = nextLentDate.trim();
-      }
-
       item.name = nextName.trim();
       item.qty = Math.max(1, Number(nextQty) || 1);
       item.tags = nextTags.split(',').map((t) => t.trim()).filter(Boolean);
-      saveState();
-      renderStorageBoxes();
+      saveState(); renderStorageBoxes();
     }
 
     function moveStorageItemToBox(fromBoxId, itemId, toBoxId) {
@@ -1079,53 +1044,33 @@
       if (idx < 0) return;
       const [moved] = src.items.splice(idx, 1);
       dst.items.push(moved);
-      saveState();
-      renderStorageBoxes();
-      showToast(`Gegenstand in „${dst.name}“ verschoben.`, 'info');
+      saveState(); renderStorageBoxes();
     }
 
     function deleteStorageItem(boxId, itemId) {
       const box = (appState.storageBoxes || []).find((b) => b.id === boxId);
       if (!box) return;
       box.items = (box.items || []).filter((i) => i.id !== itemId);
-      saveState();
-      renderStorageBoxes();
+      saveState(); renderStorageBoxes();
     }
 
-    function openStorageLabelModal(boxId) {
-      activeLabelBoxId = boxId;
-      document.getElementById('storageLabelModal')?.classList.remove('hidden');
-      updateStorageLabelPreview();
-    }
-
-    function closeStorageLabelModal() {
-      document.getElementById('storageLabelModal')?.classList.add('hidden');
-      activeLabelBoxId = null;
-    }
-
-    function getBoxDeepLink(boxId) {
-      const url = new URL(window.location.href);
-      url.searchParams.set('box', boxId);
-      return url.toString();
-    }
+    function openStorageLabelModal(boxId) { activeLabelBoxId = boxId; document.getElementById('storageLabelModal')?.classList.remove('hidden'); updateStorageLabelPreview(); }
+    function closeStorageLabelModal() { document.getElementById('storageLabelModal')?.classList.add('hidden'); activeLabelBoxId = null; }
+    function getBoxDeepLink(boxId) { const url = new URL(window.location.href); url.searchParams.set('box', boxId); return url.toString(); }
 
     function updateStorageLabelPreview() {
       const preview = document.getElementById('storageLabelPreview');
       if (!preview || !activeLabelBoxId) return;
       const box = (appState.storageBoxes || []).find((b) => b.id === activeLabelBoxId);
       if (!box) return;
-
       const showName = document.getElementById('lblShowName')?.checked;
       const showRoom = document.getElementById('lblShowRoom')?.checked;
       const showQr = document.getElementById('lblShowQr')?.checked;
       const showTags = document.getElementById('lblShowTags')?.checked;
       const showItems = document.getElementById('lblShowItems')?.checked;
-
       const meta = getRoomMeta(box.location);
       const allTags = Array.from(new Set((box.items || []).flatMap((i) => i.tags || [])));
-      const deepLink = getBoxDeepLink(box.id);
-      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(deepLink)}`;
-
+      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(getBoxDeepLink(box.id))}`;
       preview.innerHTML = `
         <div class="flex items-start justify-between gap-4">
           <div class="space-y-1.5 flex-1 min-w-0">
@@ -1143,11 +1088,7 @@
       const content = document.getElementById('storageLabelPreview')?.innerHTML || '';
       const win = window.open('', '_blank', 'width=700,height=500');
       if (!win) return showToast('Bitte Pop-ups erlauben, um zu drucken.', 'warn');
-      win.document.write(`
-        <!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><title>Etikett drucken</title>
-        <style>body{font-family:Inter,system-ui,sans-serif;padding:24px;} .card{border:2px dashed #334155;border-radius:12px;padding:18px;max-width:480px;}</style>
-        </head><body><div class="card">${content}</div><script>window.onload=function(){window.print();}<\/script></body></html>
-      `);
+      win.document.write(`<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><title>Etikett drucken</title><style>body{font-family:Inter,system-ui,sans-serif;padding:24px;}.card{border:2px dashed #334155;border-radius:12px;padding:18px;max-width:480px;}</style></head><body><div class="card">${content}</div><script>window.onload=function(){window.print();}<\/script></body></html>`);
       win.document.close();
     }
 
@@ -1159,32 +1100,19 @@
       const tagBar = document.getElementById('storageTagFilterBar');
       const grid = document.getElementById('storageBoxesGrid');
       if (!grid) return;
-
       const rooms = getHouseRooms();
       const allBoxes = appState.storageBoxes || [];
       const allTags = Array.from(new Set(allBoxes.flatMap((b) => (b.items || []).flatMap((i) => i.tags || [])))).sort();
-
       if (filterBar) {
         const allActive = storageRoomFilter === 'ALL';
-        const btnAll = `<button type="button" onclick="setStorageRoomFilter('ALL')" class="px-2.5 py-1 rounded-full text-[10px] font-bold border transition ${allActive ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300'}">Alle Räume</button>`;
-        const btns = rooms.map((r) => {
-          const active = storageRoomFilter === r.key;
-          return `<button type="button" onclick="setStorageRoomFilter('${r.key}')" class="px-2.5 py-1 rounded-full text-[10px] font-bold border transition ${active ? 'ring-2 ring-slate-900' : 'opacity-85 hover:opacity-100'}" style="background:${r.bg};color:${r.text};border-color:${r.border}">${r.label}</button>`;
-        }).join('');
-        filterBar.innerHTML = btnAll + btns;
+        filterBar.innerHTML = `<button type="button" onclick="setStorageRoomFilter('ALL')" class="px-2.5 py-1 rounded-full text-[10px] font-bold border transition ${allActive ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300'}">Alle Räume</button>` +
+          rooms.map((r) => `<button type="button" onclick="setStorageRoomFilter('${r.key}')" class="px-2.5 py-1 rounded-full text-[10px] font-bold border transition ${storageRoomFilter === r.key ? 'ring-2 ring-slate-900' : 'opacity-85 hover:opacity-100'}" style="background:${r.bg};color:${r.text};border-color:${r.border}">${r.label}</button>`).join('');
       }
-
       if (tagBar) {
-        if (!allTags.length) {
-          tagBar.innerHTML = '';
-        } else {
-          const allTagActive = storageTagFilter === 'ALL';
-          tagBar.innerHTML =
-            `<button type="button" onclick="setStorageTagFilter('ALL')" class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${allTagActive ? 'bg-violet-600 text-white border-violet-600' : 'bg-white text-slate-600 border-slate-200'}">Alle Tags</button>` +
-            allTags.map((t) => `<button type="button" onclick="setStorageTagFilter('${t}')" class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${storageTagFilter === t ? 'bg-violet-600 text-white border-violet-600' : 'bg-violet-50 text-violet-800 border-violet-200'}">#${t}</button>`).join('');
-        }
+        tagBar.innerHTML = !allTags.length ? '' :
+          `<button type="button" onclick="setStorageTagFilter('ALL')" class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${storageTagFilter === 'ALL' ? 'bg-violet-600 text-white border-violet-600' : 'bg-white text-slate-600 border-slate-200'}">Alle Tags</button>` +
+          allTags.map((t) => `<button type="button" onclick="setStorageTagFilter('${t}')" class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${storageTagFilter === t ? 'bg-violet-600 text-white border-violet-600' : 'bg-violet-50 text-violet-800 border-violet-200'}">#${t}</button>`).join('');
       }
-
       const query = (document.getElementById('storageSearchInput')?.value || '').trim().toLowerCase();
       const boxes = allBoxes.filter((b) => {
         const meta = getRoomMeta(b.location);
@@ -1192,16 +1120,13 @@
         const items = b.items || [];
         if (storageTagFilter !== 'ALL' && !items.some((i) => (i.tags || []).includes(storageTagFilter))) return false;
         if (!query) return true;
-        const boxMatch = String(b.name || '').toLowerCase().includes(query) || String(b.location || '').toLowerCase().includes(query);
-        const itemMatch = items.some((i) => String(i.name || '').toLowerCase().includes(query) || (i.tags || []).some((t) => t.toLowerCase().includes(query)));
-        return boxMatch || itemMatch;
+        return String(b.name || '').toLowerCase().includes(query) || String(b.location || '').toLowerCase().includes(query) ||
+          items.some((i) => String(i.name || '').toLowerCase().includes(query) || (i.tags || []).some((t) => t.toLowerCase().includes(query)));
       });
-
       if (!boxes.length) {
         grid.innerHTML = '<div class="px-3 py-6 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-500 text-center">Keine passenden Kisten gefunden.</div>';
         return;
       }
-
       const groups = new Map();
       rooms.forEach((r) => groups.set(r.key, { meta: r, boxes: [] }));
       groups.set('Sonstiges', { meta: getRoomMeta(''), boxes: [] });
@@ -1209,7 +1134,6 @@
         const meta = getRoomMeta(b.location);
         groups.get(groups.has(meta.key) ? meta.key : 'Sonstiges').boxes.push(b);
       });
-
       grid.innerHTML = '';
       groups.forEach(({ meta, boxes: groupBoxes }) => {
         if (!groupBoxes.length) return;
@@ -1217,27 +1141,17 @@
         section.className = 'rounded-2xl border p-3 space-y-3';
         section.style.backgroundColor = meta.bg;
         section.style.borderColor = meta.border;
-
-        section.innerHTML = `
-          <div class="flex items-center justify-between text-xs font-extrabold px-1" style="color:${meta.text}">
-            <span class="flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full" style="background:${meta.color}"></span>${meta.label}</span>
-            <span class="px-2 py-0.5 rounded-full bg-white/80 border text-[10px]" style="border-color:${meta.border}">${groupBoxes.length} Kisten</span>
-          </div>
-        `;
-
+        section.innerHTML = `<div class="flex items-center justify-between text-xs font-extrabold px-1" style="color:${meta.text}"><span class="flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full" style="background:${meta.color}"></span>${meta.label}</span><span class="px-2 py-0.5 rounded-full bg-white/80 border text-[10px]" style="border-color:${meta.border}">${groupBoxes.length} Kisten</span></div>`;
         const cardsWrap = document.createElement('div');
         cardsWrap.className = 'grid grid-cols-1 lg:grid-cols-2 gap-3';
-
         groupBoxes.forEach((b) => {
           const isLentBox = meta.key.toLowerCase() === 'verliehen';
           const card = document.createElement('div');
           card.id = `storage-box-card-${b.id}`;
           card.className = 'rounded-2xl bg-white border p-3 space-y-2.5 text-xs';
           card.style.borderColor = meta.border;
-
           const roomOptions = rooms.map((r) => `<option value="${r.key}" ${meta.key === r.key ? 'selected' : ''}>${r.label}</option>`).join('');
           const otherBoxOptions = allBoxes.map((ob) => `<option value="${ob.id}" ${ob.id === b.id ? 'selected' : ''}>${ob.name}</option>`).join('');
-
           card.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
               <div class="font-extrabold text-sm text-slate-900">📦 ${b.name}</div>
@@ -1248,7 +1162,6 @@
                 <button type="button" onclick="deleteStorageBox('${b.id}')" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">×</button>
               </div>
             </div>
-
             <div class="space-y-1.5">
               ${(b.items || []).length ? (b.items || []).map((it) => `
                 <div class="flex items-start justify-between gap-2 rounded-xl bg-slate-50 border border-slate-200/80 p-2">
@@ -1270,22 +1183,17 @@
                 </div>
               `).join('') : '<div class="text-slate-400 italic text-[11px] py-1">Noch keine Gegenstände in dieser Kiste.</div>'}
             </div>
-
             <form onsubmit="addStorageItem(event, '${b.id}')" class="grid grid-cols-1 sm:grid-cols-6 gap-1.5 pt-2 border-t border-slate-100">
               <input id="st-item-name-${b.id}" type="text" required placeholder="Gegenstand..." class="px-2 py-1 rounded-lg border border-slate-300 text-[11px] sm:col-span-3" />
               <input id="st-item-qty-${b.id}" type="number" min="1" value="1" class="px-2 py-1 rounded-lg border border-slate-300 text-[11px] sm:col-span-1" title="Anzahl" />
               <input id="st-item-tags-${b.id}" type="text" placeholder="Tags (a, b)" class="px-2 py-1 rounded-lg border border-slate-300 text-[11px] sm:col-span-2" />
-              ${isLentBox ? `
-                <input id="st-item-lentto-${b.id}" type="text" placeholder="An wen verliehen?" class="px-2 py-1 rounded-lg border border-rose-300 bg-rose-50/40 text-[11px] sm:col-span-3" />
-                <input id="st-item-lentdate-${b.id}" type="date" class="px-2 py-1 rounded-lg border border-rose-300 bg-rose-50/40 text-[11px] sm:col-span-3" title="Wann verliehen?" />
-              ` : ''}
+              ${isLentBox ? `<input id="st-item-lentto-${b.id}" type="text" placeholder="An wen verliehen?" class="px-2 py-1 rounded-lg border border-rose-300 bg-rose-50/40 text-[11px] sm:col-span-3" /><input id="st-item-lentdate-${b.id}" type="date" class="px-2 py-1 rounded-lg border border-rose-300 bg-rose-50/40 text-[11px] sm:col-span-3" title="Wann verliehen?" />` : ''}
               <input id="st-item-photo-${b.id}" type="file" accept="image/*" capture="environment" class="text-[10px] sm:col-span-4" />
               <button type="submit" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold sm:col-span-2">+ Gegenstand</button>
             </form>
           `;
           cardsWrap.appendChild(card);
         });
-
         section.appendChild(cardsWrap);
         grid.appendChild(section);
       });
@@ -1308,11 +1216,97 @@
     ];
 
     const WASTE_META = {
-      rest: { label: 'Restmüll', icon: '⚫🗑️', badgeClass: 'bg-slate-100 text-slate-900 border-slate-300' },
-      gelb: { label: 'Leichtverpackung', icon: '🟡🗑️', badgeClass: 'bg-amber-50 text-amber-900 border-amber-300' },
-      glas: { label: 'Glasmüll', icon: '🔵🗑️', badgeClass: 'bg-sky-50 text-sky-900 border-sky-300' },
-      papier: { label: 'Papiermüll', icon: '🟢🗑️', badgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-300' }
+      rest: { label: 'Restmüll', icon: '⚫', dotClass: 'bg-slate-950', badgeClass: 'bg-slate-100 text-slate-900 border-slate-300' },
+      gelb: { label: 'Verbundsstoffe', icon: '🟡', dotClass: 'bg-amber-400 border border-amber-500', badgeClass: 'bg-amber-50 text-amber-900 border-amber-300' },
+      glas: { label: 'Glasmüll', icon: '🔵', dotClass: 'bg-blue-600', badgeClass: 'bg-sky-50 text-sky-900 border-sky-300' },
+      papier: { label: 'Papiermüll', icon: '🟢', dotClass: 'bg-emerald-600', badgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-300' }
     };
+
+    function getActiveWasteDates() {
+      return Array.isArray(appState?.wasteDates) && appState.wasteDates.length
+        ? appState.wasteDates
+        : ARNBACH_WASTE_DATES;
+    }
+
+    function classifyWasteTypeFromSummary(summary) {
+      const s = String(summary || '').toLowerCase();
+      if (s.includes('glas')) return 'glas';
+      if (s.includes('papier')) return 'papier';
+      if (s.includes('leichtverpackung') || s.includes('verbund') || s.includes('gelb') || s.includes('lvp')) return 'gelb';
+      return 'rest';
+    }
+
+    function parseWasteIcs(rawText) {
+      const unfolded = String(rawText || '').replace(/\r?\n[ \t]/g, '');
+      const blocks = unfolded.split(/BEGIN:VEVENT/i).slice(1);
+      const parsed = [];
+      blocks.forEach((b) => {
+        const dt = b.match(/DTSTART[^:\r\n]*:(\d{4})(\d{2})(\d{2})/i);
+        const sum = b.match(/SUMMARY[^:\r\n]*:([^\r\n]+)/i);
+        if (!dt || !sum) return;
+        const date = `${dt[1]}-${dt[2]}-${dt[3]}`;
+        const type = classifyWasteTypeFromSummary(sum[1].trim());
+        parsed.push({ date, type });
+      });
+      return parsed.sort((a, b) => a.date.localeCompare(b.date));
+    }
+
+    function applyImportedWasteIcs(rawText, replaceExisting = true) {
+      const parsed = parseWasteIcs(rawText);
+      if (!parsed.length) {
+        showToast('Keine gültigen VEVENT-Mülltermine in der .ics gefunden.', 'warn');
+        return 0;
+      }
+      if (replaceExisting) {
+        appState.wasteDates = parsed;
+      } else {
+        const current = [...getActiveWasteDates()];
+        const seen = new Set(current.map((w) => `${w.date}-${w.type}`));
+        parsed.forEach((w) => {
+          const key = `${w.date}-${w.type}`;
+          if (!seen.has(key)) { current.push(w); seen.add(key); }
+        });
+        appState.wasteDates = current.sort((a, b) => a.date.localeCompare(b.date));
+      }
+      saveState();
+      renderCalendar();
+      renderUpcomingWaste();
+      evaluateEveWasteReminder();
+      renderDailyView();
+      showToast(`${parsed.length} Mülltermine übernommen (Farbkreise & E-Vorabend-Alarm 19:00 aktualisiert).`, 'success');
+      return parsed.length;
+    }
+
+    function toggleWasteIcsPasteBox() {
+      document.getElementById('wasteIcsPasteBox')?.classList.toggle('hidden');
+    }
+
+    function importWasteIcsFile(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const replace = document.getElementById('wasteReplaceExistingCheckbox')?.checked ?? true;
+      const reader = new FileReader();
+      reader.onload = (ev) => applyImportedWasteIcs(ev.target.result, replace);
+      reader.readAsText(file);
+    }
+
+    function importPastedWasteIcs() {
+      const ta = document.getElementById('wasteIcsPasteTextarea');
+      if (!ta) return;
+      const replace = document.getElementById('wasteReplaceExistingCheckbox')?.checked ?? true;
+      const count = applyImportedWasteIcs(ta.value, replace);
+      if (count) ta.value = '';
+    }
+
+    function restoreDefaultWasteDates() {
+      appState.wasteDates = [...ARNBACH_WASTE_DATES];
+      saveState();
+      renderCalendar();
+      renderUpcomingWaste();
+      evaluateEveWasteReminder();
+      renderDailyView();
+      showToast('Standard-Mülltermine wiederhergestellt.', 'info');
+    }
 
     const DAYS_ORDER = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
 
@@ -1539,9 +1533,7 @@
         arr.unshift(createDefaultProjectLists()[0]);
       } else {
         arr.forEach((p) => {
-          if (p.id === 'proj-nugget-packliste' && !p.sourceUrl) {
-            p.sourceUrl = NUGGET_NOTE_URL;
-          }
+          if (p.id === 'proj-nugget-packliste' && !p.sourceUrl) p.sourceUrl = NUGGET_NOTE_URL;
         });
       }
       return arr;
@@ -1575,10 +1567,7 @@
       DAYS_ORDER.forEach((day) => {
         const dayVal = raw[day];
         if (dayVal && typeof dayVal === 'object' && !Array.isArray(dayVal)) {
-          base[day] = {
-            S: Array.isArray(dayVal.S) ? dayVal.S : base[day].S,
-            E: Array.isArray(dayVal.E) ? dayVal.E : base[day].E
-          };
+          base[day] = { S: Array.isArray(dayVal.S) ? dayVal.S : base[day].S, E: Array.isArray(dayVal.E) ? dayVal.E : base[day].E };
         }
       });
       return base;
@@ -1609,6 +1598,7 @@
         childLock: false,
         calendarYear: now.getFullYear(),
         calendarMonth: now.getMonth(),
+        wasteDates: [...ARNBACH_WASTE_DATES],
         specialEvents: [],
         weeklyPlan: JSON.parse(JSON.stringify(DEFAULT_WEEKLY_PLAN)),
         cleaningPlan: JSON.parse(JSON.stringify(DEFAULT_CLEANING_PLAN)),
@@ -1643,6 +1633,7 @@
           calendarView: parsed.calendarView === 'week' ? 'week' : 'month',
           calendarWeekStartIso: parsed.calendarWeekStartIso || base.calendarWeekStartIso,
           calendarFeeds: Array.isArray(parsed.calendarFeeds) ? parsed.calendarFeeds : base.calendarFeeds,
+          wasteDates: Array.isArray(parsed.wasteDates) && parsed.wasteDates.length ? parsed.wasteDates : base.wasteDates,
           weeklyPlan: normalizeWeeklyPlan(parsed.weeklyPlan),
           cleaningPlan: normalizeCleaningPlan(parsed.cleaningPlan),
           specialEvents: Array.isArray(parsed.specialEvents) ? parsed.specialEvents : base.specialEvents,
@@ -1661,20 +1652,12 @@
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (_) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (_) {}
       if (appState.syncSettings?.nasUrl) pushStateToNas(false);
       if (appState.syncSettings?.cloudRoom && appState.syncSettings?.cloudAnonKey) pushStateToCloud(false);
     }
 
-    function toggleSyncDrawer() {
-      const drawer = document.getElementById('syncConfigDrawer');
-      if (!drawer) return;
-      drawer.classList.toggle('hidden');
-      syncInputsFromState();
-    }
-
+    function toggleSyncDrawer() { document.getElementById('syncConfigDrawer')?.classList.toggle('hidden'); syncInputsFromState(); }
     function syncInputsFromState() {
       const settings = appState.syncSettings || { nasUrl: '', cloudRoom: '', cloudAnonKey: '' };
       const nasInput = document.getElementById('nasSyncUrlInput');
@@ -1684,7 +1667,6 @@
       if (roomInput) roomInput.value = settings.cloudRoom || '';
       if (keyInput) keyInput.value = settings.cloudAnonKey || '';
     }
-
     function readSyncInputsIntoState() {
       appState.syncSettings = {
         nasUrl: (document.getElementById('nasSyncUrlInput')?.value || '').trim(),
@@ -1702,6 +1684,7 @@
         ...rawObj,
         syncSettings: { ...(appState.syncSettings || base.syncSettings), ...(rawObj.syncSettings || {}) },
         calendarFeeds: Array.isArray(rawObj.calendarFeeds) ? rawObj.calendarFeeds : base.calendarFeeds,
+        wasteDates: Array.isArray(rawObj.wasteDates) && rawObj.wasteDates.length ? rawObj.wasteDates : base.wasteDates,
         weeklyPlan: normalizeWeeklyPlan(rawObj.weeklyPlan),
         cleaningPlan: normalizeCleaningPlan(rawObj.cleaningPlan),
         specialEvents: Array.isArray(rawObj.specialEvents) ? rawObj.specialEvents : [],
@@ -1752,9 +1735,7 @@
     function buildSupabaseHeaders(apiKey, extraHeaders = {}) {
       const cleanedKey = normalizeSupabaseKey(apiKey);
       const headers = { apikey: cleanedKey, ...extraHeaders };
-      if (!cleanedKey.startsWith('sb_publishable_') && !cleanedKey.startsWith('sb_secret_')) {
-        headers.Authorization = `Bearer ${cleanedKey}`;
-      }
+      if (!cleanedKey.startsWith('sb_publishable_') && !cleanedKey.startsWith('sb_secret_')) headers.Authorization = `Bearer ${cleanedKey}`;
       return headers;
     }
 
@@ -1764,10 +1745,7 @@
       if (!room || !anonKey) return notify && showToast('Bitte Raumname und Anon Key eingeben.', 'warn');
       try {
         const res = await fetch(`${CLOUD_SYNC_BASE_URL}/rest/v1/family_brain_rooms?room=eq.${encodeURIComponent(room)}&select=payload`, { headers: buildSupabaseHeaders(anonKey) });
-        if (!res.ok) {
-          const errText = await res.text().catch(() => '');
-          throw new Error(`HTTP ${res.status}${errText ? ` · ${errText.slice(0, 110)}` : ''}`);
-        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const rows = await res.json();
         if (Array.isArray(rows) && rows[0]?.payload) {
           applyIncomingSyncedState(rows[0].payload);
@@ -1788,20 +1766,14 @@
           headers: buildSupabaseHeaders(anonKey, { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates' }),
           body: JSON.stringify([{ room, payload: appState, updated_at: new Date().toISOString() }])
         });
-        if (!res.ok) {
-          const errText = await res.text().catch(() => '');
-          throw new Error(`HTTP ${res.status}${errText ? ` · ${errText.slice(0, 110)}` : ''}`);
-        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         if (notify) showToast('Datenstand in der Cloud gesichert.', 'success');
       } catch (err) {
         if (notify) showToast(`Cloud-Speichern fehlgeschlagen (${err.message}).`, 'warn');
       }
     }
 
-    function saveCloudSettingsAndSync(direction) {
-      readSyncInputsIntoState();
-      direction === 'pull' ? pullStateFromCloud(true) : pushStateToCloud(true);
-    }
+    function saveCloudSettingsAndSync(direction) { readSyncInputsIntoState(); direction === 'pull' ? pullStateFromCloud(true) : pushStateToCloud(true); }
 
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
@@ -1814,7 +1786,7 @@
       setTimeout(() => toast.remove(), 4200);
     }
 
-    function getWasteForDate(isoDate) { return ARNBACH_WASTE_DATES.find((item) => item.date === isoDate) || null; }
+    function getWasteForDate(isoDate) { return getActiveWasteDates().find((item) => item.date === isoDate) || null; }
 
     function evaluateEveWasteReminder() {
       const now = new Date();
@@ -1824,7 +1796,7 @@
       const banner = document.getElementById('eveWasteBanner');
       if (!banner) return;
       if (tomorrowWaste && now.getHours() >= 19 && appState.dismissedEveWasteDate !== tomorrowIso) {
-        const meta = WASTE_META[tomorrowWaste.type];
+        const meta = WASTE_META[tomorrowWaste.type] || WASTE_META.rest;
         banner.classList.remove('hidden');
         document.getElementById('eveWasteIcon').textContent = meta.icon;
         document.getElementById('eveWasteText').textContent = `Heute ab 19:00 Uhr für E: Morgen (${tomorrowIso}) wird ${meta.label} (${meta.icon}) in Arnbach abgeholt.`;
@@ -1837,15 +1809,12 @@
       const tomorrow = new Date();
       tomorrow.setDate(tomorrow.getDate() + 1);
       appState.dismissedEveWasteDate = formatIsoDate(tomorrow);
-      saveState();
-      evaluateEveWasteReminder();
+      saveState(); evaluateEveWasteReminder();
     }
 
     function changeFridaStars(delta, notify = true) {
       appState.fridaStars = Math.max(0, Number(appState.fridaStars || 0) + Number(delta || 0));
-      saveState();
-      renderFridaStars();
-      renderDailyView();
+      saveState(); renderFridaStars(); renderDailyView();
       if (notify) showToast(`Fridas Sternestand: ${appState.fridaStars}.`, 'success');
     }
 
@@ -1854,25 +1823,19 @@
       if (!chest) return;
       if (appState.fridaStars < chest.cost) return showToast(`Noch ${chest.cost - appState.fridaStars} Sterne benötigt.`, 'warn');
       appState.fridaStars -= chest.cost;
-      saveState();
-      renderFridaStars();
-      renderDailyView();
+      saveState(); renderFridaStars(); renderDailyView();
       showToast(`Schatztruhe „${chest.name}“ eingelöst!`, 'success');
     }
 
     function setViewMode(mode) {
       if (appState.childLock && mode === 'classic') return showToast('Kindersperre ist aktiv.', 'warn');
-      appState.viewMode = mode;
-      saveState();
-      renderAll();
+      appState.viewMode = mode; saveState(); renderAll();
     }
 
     function setActiveSection(sectionKey) {
       appState.activeSection = sectionKey || 'all';
       if (appState.viewMode !== 'classic' && !appState.childLock) appState.viewMode = 'classic';
-      saveState();
-      renderSectionFilter();
-      renderViewVisibility();
+      saveState(); renderSectionFilter(); renderViewVisibility();
     }
 
     function renderSectionFilter() {
@@ -1913,32 +1876,22 @@
       document.getElementById('dailyAddStarBtn')?.classList.toggle('hidden', !!appState.childLock);
     }
 
-    function toggleChildLock() {
-      appState.childLock = !appState.childLock;
-      if (appState.childLock) appState.viewMode = 'daily';
-      saveState();
-      renderAll();
-    }
-
+    function toggleChildLock() { appState.childLock = !appState.childLock; if (appState.childLock) appState.viewMode = 'daily'; saveState(); renderAll(); }
     function setCalendarView(mode) { appState.calendarView = mode === 'week' ? 'week' : 'month'; saveState(); renderCalendar(); }
     function changeCalendarWeek(delta) {
       const d = new Date((appState.calendarWeekStartIso || formatIsoDate(getMondayOfIsoWeek(new Date()))) + 'T00:00:00');
       d.setDate(d.getDate() + delta * 7);
       appState.calendarWeekStartIso = formatIsoDate(getMondayOfIsoWeek(d));
-      saveState();
-      renderCalendar();
+      saveState(); renderCalendar();
     }
     function goToCalendarToday() {
       const now = new Date();
-      appState.calendarYear = now.getFullYear();
-      appState.calendarMonth = now.getMonth();
+      appState.calendarYear = now.getFullYear(); appState.calendarMonth = now.getMonth();
       appState.calendarWeekStartIso = formatIsoDate(getMondayOfIsoWeek(now));
-      saveState();
-      renderCalendar();
+      saveState(); renderCalendar();
     }
     function changeCalendarMonth(delta) {
-      let m = appState.calendarMonth + delta;
-      let y = appState.calendarYear;
+      let m = appState.calendarMonth + delta, y = appState.calendarYear;
       if (m < 0) { m = 11; y -= 1; } else if (m > 11) { m = 0; y += 1; }
       appState.calendarYear = y; appState.calendarMonth = m; saveState(); renderCalendar();
     }
@@ -1957,49 +1910,27 @@
 
     function removeSpecialEvent(id) { appState.specialEvents = appState.specialEvents.filter((e) => e.id !== id); saveState(); renderCalendar(); renderDailyView(); }
     function deleteAllImportedIcsEvents() { appState.specialEvents = appState.specialEvents.filter((e) => !e.isImported); saveState(); renderCalendar(); renderDailyView(); }
-    function deleteImportedEventsForCategory(cat) { appState.specialEvents = appState.specialEvents.filter((e) => !(e.isImported && e.category === cat)); saveState(); renderCalendar(); renderDailyView(); }
-
-    function setCalendarCategoryFilter(categoryKey) {
-      appState.calendarCategoryFilter = categoryKey || 'ALL';
-      saveState();
-      renderCalendar();
-      renderDailyView();
-    }
+    function setCalendarCategoryFilter(categoryKey) { appState.calendarCategoryFilter = categoryKey || 'ALL'; saveState(); renderCalendar(); renderDailyView(); }
 
     function renderCalendarLegendAndFilters() {
       const legendEl = document.getElementById('calendarCategoryLegend');
       const filterEl = document.getElementById('calendarCategoryFilterChips');
       const active = appState.calendarCategoryFilter || 'ALL';
-
-      if (legendEl) {
-        legendEl.innerHTML = Object.entries(CALENDAR_CATEGORIES).map(([, cat]) =>
-          `<span class="px-2 py-0.5 rounded-full border text-[10px] font-bold" style="background:${cat.style.bg};color:${cat.style.fg};border-color:${cat.style.border}">${cat.label}</span>`
-        ).join('');
-      }
-
+      if (legendEl) legendEl.innerHTML = Object.entries(CALENDAR_CATEGORIES).map(([, cat]) => `<span class="px-2 py-0.5 rounded-full border text-[10px] font-bold" style="background:${cat.style.bg};color:${cat.style.fg};border-color:${cat.style.border}">${cat.label}</span>`).join('');
       if (filterEl) {
         const allBtn = `<button type="button" onclick="setCalendarCategoryFilter('ALL')" class="px-2 py-0.5 rounded-full border text-[10px] font-bold transition ${active === 'ALL' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300'}">Alle</button>`;
-        const catBtns = Object.entries(CALENDAR_CATEGORIES).map(([key, cat]) =>
-          `<button type="button" onclick="setCalendarCategoryFilter('${key}')" class="px-2 py-0.5 rounded-full border text-[10px] font-bold transition ${active === key ? 'ring-2 ring-slate-900' : 'opacity-80 hover:opacity-100'}" style="background:${cat.style.bg};color:${cat.style.fg};border-color:${cat.style.border}">${cat.initial}</button>`
-        ).join('');
+        const catBtns = Object.entries(CALENDAR_CATEGORIES).map(([key, cat]) => `<button type="button" onclick="setCalendarCategoryFilter('${key}')" class="px-2 py-0.5 rounded-full border text-[10px] font-bold transition ${active === key ? 'ring-2 ring-slate-900' : 'opacity-80 hover:opacity-100'}" style="background:${cat.style.bg};color:${cat.style.fg};border-color:${cat.style.border}">${cat.initial}</button>`).join('');
         filterEl.innerHTML = allBtn + catBtns;
       }
     }
 
-    function removeCalendarFeed(id) {
-      appState.calendarFeeds = (appState.calendarFeeds || []).filter((f) => f.id !== id);
-      saveState();
-      renderCalendarFeedsList();
-    }
+    function removeCalendarFeed(id) { appState.calendarFeeds = (appState.calendarFeeds || []).filter((f) => f.id !== id); saveState(); renderCalendarFeedsList(); }
 
     function renderCalendarFeedsList() {
       const listEl = document.getElementById('calendarFeedsList');
       if (!listEl) return;
       const feeds = appState.calendarFeeds || [];
-      if (!feeds.length) {
-        listEl.innerHTML = '<div class="text-[11px] text-slate-500 col-span-full">Noch keine Kalender-Feeds hinterlegt.</div>';
-        return;
-      }
+      if (!feeds.length) { listEl.innerHTML = '<div class="text-[11px] text-slate-500 col-span-full">Noch keine Kalender-Feeds hinterlegt.</div>'; return; }
       listEl.innerHTML = feeds.map((f) => {
         const cat = CALENDAR_CATEGORIES[f.category || 'S_private'] || CALENDAR_CATEGORIES.S_private;
         return `
@@ -2032,8 +1963,8 @@
       if (isWeek) return renderCalendarWeekView();
 
       const y = appState.calendarYear, m = appState.calendarMonth;
-      const monthLabel = document.getElementById('calendarMonthLabel');
       const monthNames = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+      const monthLabel = document.getElementById('calendarMonthLabel');
       if (monthLabel) monthLabel.textContent = `${monthNames[m]} ${y}`;
 
       const grid = document.getElementById('calendarGrid');
@@ -2043,7 +1974,6 @@
       const firstDay = new Date(y, m, 1);
       const startOffset = (firstDay.getDay() + 6) % 7;
       const daysInMonth = new Date(y, m + 1, 0).getDate();
-
       for (let i = 0; i < startOffset; i++) {
         const empty = document.createElement('div');
         empty.className = 'min-h-[64px] sm:min-h-[82px] rounded-xl bg-slate-50/60 border border-slate-100';
@@ -2054,6 +1984,7 @@
       for (let d = 1; d <= daysInMonth; d++) {
         const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const waste = getWasteForDate(iso);
+        const wasteMeta = waste ? (WASTE_META[waste.type] || WASTE_META.rest) : null;
         const events = getVisibleSpecialEventsForDate(iso);
         const isToday = iso === todayIso;
 
@@ -2062,7 +1993,7 @@
 
         const top = document.createElement('div');
         top.className = 'flex items-center justify-between text-[11px] font-bold';
-        top.innerHTML = `<span class="${isToday ? 'text-violet-800' : 'text-slate-700'}">${d}</span>${waste ? `<span title="${WASTE_META[waste.type].label}">${WASTE_META[waste.type].icon}</span>` : ''}`;
+        top.innerHTML = `<span class="${isToday ? 'text-violet-800' : 'text-slate-700'}">${d}</span>${wasteMeta ? `<span class="w-3 h-3 rounded-full inline-block shrink-0 ${wasteMeta.dotClass}" title="${wasteMeta.label} · E-Alarm Vorabend 19:00"></span>` : ''}`;
         cell.appendChild(top);
 
         events.forEach((ev) => {
@@ -2073,129 +2004,8 @@
           pill.innerHTML = `<span class="truncate" title="${ev.title}">${cat.initial}: ${ev.title}</span><button type="button" onclick="removeSpecialEvent('${ev.id}')" class="opacity-60 hover:opacity-100 shrink-0" title="Löschen">×</button>`;
           cell.appendChild(pill);
         });
-
         grid.appendChild(cell);
       }
-    }
-
-    function getWishlistPeople() {
-      if (!Array.isArray(appState.wishlistPeople) || !appState.wishlistPeople.length) {
-        appState.wishlistPeople = ['F', 'S', 'E'];
-      }
-      // Auch Personen aus bestehenden Einträgen automatisch in der Auswahl behalten
-      (appState.wishlists || []).forEach((w) => {
-        const name = String(w.person || '').trim();
-        if (name && !appState.wishlistPeople.includes(name)) {
-          appState.wishlistPeople.push(name);
-        }
-      });
-      return appState.wishlistPeople;
-    }
-
-    function populateWishlistPersonSelect() {
-      const sel = document.getElementById('wishlistPersonSelect');
-      if (!sel) return;
-      const prev = sel.value;
-      const people = getWishlistPeople();
-      sel.innerHTML = people.map((p) => `<option value="${p}">${p}</option>`).join('');
-      if (prev && people.includes(prev)) sel.value = prev;
-    }
-
-    function addWishlistPerson() {
-      const name = prompt('Neue Person für die Wunschliste (z. B. Oma, Opa, Laura):');
-      if (name === null || !name.trim()) return;
-      const clean = name.trim();
-      const people = getWishlistPeople();
-      if (people.some((p) => p.toLowerCase() === clean.toLowerCase())) {
-        return showToast(`Person „${clean}“ ist bereits vorhanden.`, 'warn');
-      }
-      people.push(clean);
-      saveState();
-      populateWishlistPersonSelect();
-      const sel = document.getElementById('wishlistPersonSelect');
-      if (sel) sel.value = clean;
-      showToast(`Person „${clean}“ hinzugefügt.`, 'success');
-    }
-
-    function addWishlistItem(e) {
-      e.preventDefault();
-      const text = document.getElementById('wishlistInput').value.trim();
-      const person = document.getElementById('wishlistPersonSelect').value;
-      const source = (document.getElementById('wishlistSourceInput')?.value || '').trim();
-      const price = (document.getElementById('wishlistPriceInput')?.value || '').trim();
-      if (!text) return;
-      appState.wishlists.push({ id: 'wl-' + Date.now(), text, person, source, price, done: false });
-      document.getElementById('wishlistInput').value = '';
-      if (document.getElementById('wishlistSourceInput')) document.getElementById('wishlistSourceInput').value = '';
-      if (document.getElementById('wishlistPriceInput')) document.getElementById('wishlistPriceInput').value = '';
-      saveState();
-      renderWishlists();
-    }
-    function toggleWishlistItem(id) {
-      const item = (appState.wishlists || []).find((w) => w.id === id);
-      if (!item) return;
-      item.done = !item.done;
-      saveState();
-      renderWishlists();
-    }
-    function editWishlistItem(id) {
-      const item = (appState.wishlists || []).find((w) => w.id === id);
-      if (!item) return;
-      const people = getWishlistPeople();
-      const nextText = prompt('Wunsch bearbeiten:', item.text || '');
-      if (nextText === null || !nextText.trim()) return;
-      const nextPerson = prompt(`Person (${people.join(', ')} oder neuer Name):`, item.person || 'F');
-      if (nextPerson === null) return;
-      const nextSource = prompt('Bezugsquelle (Link oder Laden, optional):', item.source || '');
-      if (nextSource === null) return;
-      const nextPrice = prompt('Preis (optional):', item.price || '');
-      if (nextPrice === null) return;
-      const cleanPerson = nextPerson.trim() || item.person || 'F';
-      if (!people.includes(cleanPerson)) people.push(cleanPerson);
-      item.text = nextText.trim();
-      item.person = cleanPerson;
-      item.source = nextSource.trim();
-      item.price = nextPrice.trim();
-      saveState();
-      renderWishlists();
-    }
-    function deleteWishlistItem(id) {
-      appState.wishlists = (appState.wishlists || []).filter((w) => w.id !== id);
-      saveState();
-      renderWishlists();
-    }
-    function renderWishlists() {
-      populateWishlistPersonSelect();
-      const ul = document.getElementById('wishlistList');
-      if (!ul) return;
-      if (!appState.wishlists || !appState.wishlists.length) {
-        ul.innerHTML = '<li class="px-3 py-2 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-500">Noch keine Wünsche eingetragen.</li>';
-        return;
-      }
-      ul.innerHTML = appState.wishlists.map((w) => {
-        const isUrl = /^https?:\/\//i.test(String(w.source || '').trim());
-        const sourceHtml = w.source
-          ? (isUrl
-              ? `<a href="${w.source}" target="_blank" rel="noopener noreferrer" class="text-violet-700 hover:underline font-medium break-all">🔗 Bezugsquelle</a>`
-              : `<span class="text-slate-600">🛒 ${w.source}</span>`)
-          : '';
-        const priceHtml = w.price ? `<span class="px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">${w.price}</span>` : '';
-        return `
-          <li class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs flex items-start justify-between gap-2">
-            <label class="flex items-start gap-2 min-w-0 flex-1 cursor-pointer">
-              <input type="checkbox" ${w.done ? 'checked' : ''} onchange="toggleWishlistItem('${w.id}')" class="mt-0.5 rounded shrink-0" />
-              <div class="min-w-0 flex-1 space-y-1">
-                <div class="${w.done ? 'line-through text-slate-400' : 'text-slate-800 font-semibold'} break-words">${w.person}: ${w.text}</div>
-                ${(sourceHtml || priceHtml) ? `<div class="flex flex-wrap items-center gap-1.5 text-[10px]">${priceHtml}${sourceHtml}</div>` : ''}
-              </div>
-            </label>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="editWishlistItem('${w.id}')" class="px-1.5 py-0.5 rounded bg-white border border-slate-200 hover:bg-slate-100 text-[10px] font-semibold">Edit</button>
-              <button type="button" onclick="deleteWishlistItem('${w.id}')" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold" title="Wunsch löschen">×</button>
-            </div>
-          </li>
-        `;
-      }).join('');
     }
 
     function renderCalendarWeekView() {
@@ -2214,11 +2024,11 @@
         d.setDate(startDate.getDate() + i);
         const iso = formatIsoDate(d);
         const waste = getWasteForDate(iso);
+        const wasteMeta = waste ? (WASTE_META[waste.type] || WASTE_META.rest) : null;
         const events = getVisibleSpecialEventsForDate(iso);
-
         const col = document.createElement('div');
         col.className = 'rounded-xl bg-white border border-slate-200 p-2.5 space-y-1.5 min-h-[110px]';
-        col.innerHTML = `<div class="text-xs font-extrabold text-slate-800 border-b border-slate-100 pb-1 flex justify-between"><span>${DAYS_ORDER[i]} · ${d.getDate()}.${d.getMonth() + 1}.</span>${waste ? `<span>${WASTE_META[waste.type].icon}</span>` : ''}</div>`;
+        col.innerHTML = `<div class="text-xs font-extrabold text-slate-800 border-b border-slate-100 pb-1 flex items-center justify-between"><span>${DAYS_ORDER[i]} · ${d.getDate()}.${d.getMonth() + 1}.</span>${wasteMeta ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold"><span class="w-2.5 h-2.5 rounded-full inline-block ${wasteMeta.dotClass}"></span>${wasteMeta.label}</span>` : ''}</div>`;
         events.forEach((ev) => {
           const cat = CALENDAR_CATEGORIES[ev.category || 'S_private'];
           const pill = document.createElement('div');
@@ -2231,10 +2041,7 @@
       }
     }
 
-    function toggleIcsPasteBox() {
-      document.getElementById('icsPasteBox')?.classList.toggle('hidden');
-    }
-
+    function toggleIcsPasteBox() { document.getElementById('icsPasteBox')?.classList.toggle('hidden'); }
     function addCalendarFeed(e) {
       e.preventDefault();
       const name = document.getElementById('feedLabelInput')?.value.trim();
@@ -2244,224 +2051,76 @@
       appState.calendarFeeds.push({ id: 'feed-' + Date.now(), name, category, url });
       document.getElementById('feedLabelInput').value = '';
       document.getElementById('feedUrlInput').value = '';
-      saveState();
-      renderCalendarFeedsList();
+      saveState(); renderCalendarFeedsList();
     }
 
-    let cleaningPersonFilter = 'ALL';
-    let draggedCleaningTask = null;
-
-    function setCleaningPersonFilter(filter) {
-      cleaningPersonFilter = filter || 'ALL';
-      renderCleaningPlan();
-    }
-
-    function toggleCleaningTaskDone(bucket, person, id) {
-      const list = appState.cleaningPlan?.[bucket]?.[person] || [];
-      const item = list.find((c) => c.id === id);
-      if (!item) return;
-      item.done = !item.done;
-      saveState();
-      renderCleaningPlan();
-    }
-
+    let cleaningPersonFilter = 'ALL', draggedCleaningTask = null;
+    function setCleaningPersonFilter(filter) { cleaningPersonFilter = filter || 'ALL'; renderCleaningPlan(); }
+    function toggleCleaningTaskDone(bucket, person, id) { const item = (appState.cleaningPlan?.[bucket]?.[person] || []).find((c) => c.id === id); if (!item) return; item.done = !item.done; saveState(); renderCleaningPlan(); }
     function editCleaningTask(bucket, person, id) {
-      const list = appState.cleaningPlan?.[bucket]?.[person] || [];
-      const item = list.find((c) => c.id === id);
+      const item = (appState.cleaningPlan?.[bucket]?.[person] || []).find((c) => c.id === id);
       if (!item) return;
-      const nextTitle = prompt('Putzaufgabe bearbeiten:', item.title);
-      if (nextTitle === null) return;
-      const nextRhythm = prompt('Zeit / Rhythmus bearbeiten (optional):', item.rhythm || '');
-      if (nextRhythm === null) return;
+      const nextTitle = prompt('Putzaufgabe bearbeiten:', item.title); if (nextTitle === null) return;
+      const nextRhythm = prompt('Zeit / Rhythmus bearbeiten (optional):', item.rhythm || ''); if (nextRhythm === null) return;
       if (!nextTitle.trim()) return;
-      item.title = nextTitle.trim();
-      item.rhythm = nextRhythm.trim();
-      saveState();
-      renderCleaningPlan();
+      item.title = nextTitle.trim(); item.rhythm = nextRhythm.trim(); saveState(); renderCleaningPlan();
     }
-
-    function deleteCleaningTask(bucket, person, id) {
-      appState.cleaningPlan[bucket][person] = (appState.cleaningPlan?.[bucket]?.[person] || []).filter((c) => c.id !== id);
-      saveState();
-      renderCleaningPlan();
-    }
-
+    function deleteCleaningTask(bucket, person, id) { appState.cleaningPlan[bucket][person] = (appState.cleaningPlan?.[bucket]?.[person] || []).filter((c) => c.id !== id); saveState(); renderCleaningPlan(); }
     function moveCleaningTaskOrder(bucket, person, id, dir) {
       const list = appState.cleaningPlan?.[bucket]?.[person] || [];
-      const idx = list.findIndex((c) => c.id === id);
-      const nextIdx = idx + dir;
+      const idx = list.findIndex((c) => c.id === id), nextIdx = idx + dir;
       if (idx < 0 || nextIdx < 0 || nextIdx >= list.length) return;
-      const [moved] = list.splice(idx, 1);
-      list.splice(nextIdx, 0, moved);
-      saveState();
-      renderCleaningPlan();
+      const [moved] = list.splice(idx, 1); list.splice(nextIdx, 0, moved); saveState(); renderCleaningPlan();
     }
-
     function moveCleaningTaskTo(fromBucket, fromPerson, id, toBucket, toPerson) {
       if (fromBucket === toBucket && fromPerson === toPerson) return;
       const src = appState.cleaningPlan?.[fromBucket]?.[fromPerson] || [];
-      const idx = src.findIndex((c) => c.id === id);
-      if (idx < 0) return;
-      const [moved] = src.splice(idx, 1);
-      appState.cleaningPlan[toBucket][toPerson].push(moved);
-      saveState();
-      renderCleaningPlan();
+      const idx = src.findIndex((c) => c.id === id); if (idx < 0) return;
+      const [moved] = src.splice(idx, 1); appState.cleaningPlan[toBucket][toPerson].push(moved); saveState(); renderCleaningPlan();
     }
-
-    function resetSaturdayChecks() {
-      ['S', 'E'].forEach((p) => {
-        (appState.cleaningPlan?.saturday?.[p] || []).forEach((c) => { c.done = false; });
-      });
-      saveState();
-      renderCleaningPlan();
-      showToast('Samstags-Haken wurden zurückgesetzt.', 'info');
-    }
-
+    function resetSaturdayChecks() { ['S', 'E'].forEach((p) => { (appState.cleaningPlan?.saturday?.[p] || []).forEach((c) => { c.done = false; }); }); saveState(); renderCleaningPlan(); showToast('Samstags-Haken wurden zurückgesetzt.', 'info'); }
     function restoreDefaultCleaningPlan() { appState.cleaningPlan = JSON.parse(JSON.stringify(DEFAULT_CLEANING_PLAN)); saveState(); renderCleaningPlan(); }
     function addCleaningTask(e) {
       e.preventDefault();
-      const b = document.getElementById('cleaningBucketSelect').value;
-      const p = document.getElementById('cleaningOwnerSelect').value;
-      const title = document.getElementById('cleaningTitleInput').value.trim();
-      const rhythm = document.getElementById('cleaningRhythmInput').value.trim();
+      const b = document.getElementById('cleaningBucketSelect').value, p = document.getElementById('cleaningOwnerSelect').value;
+      const title = document.getElementById('cleaningTitleInput').value.trim(), rhythm = document.getElementById('cleaningRhythmInput').value.trim();
       if (!title) return;
       appState.cleaningPlan[b][p].push({ id: 'c-' + Date.now(), title, rhythm, done: false });
-      document.getElementById('cleaningTitleInput').value = '';
-      document.getElementById('cleaningRhythmInput').value = '';
+      document.getElementById('cleaningTitleInput').value = ''; document.getElementById('cleaningRhythmInput').value = '';
       saveState(); renderCleaningPlan();
     }
 
     function renderCleaningPlan() {
-      const el = document.getElementById('cleaningPlanList');
-      if (!el) return;
-      el.innerHTML = '';
-
-      // Personen-Filter (Alle · S · E)
+      const el = document.getElementById('cleaningPlanList'); if (!el) return; el.innerHTML = '';
       const filterBar = document.createElement('div');
       filterBar.className = 'flex flex-wrap items-center justify-between gap-2 pb-1';
-      filterBar.innerHTML = `
-        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 gap-1">
-          ${['ALL', 'S', 'E'].map((f) => {
-            const label = f === 'ALL' ? 'Alle' : `Nur ${f}`;
-            const active = cleaningPersonFilter === f;
-            return `<button type="button" onclick="setCleaningPersonFilter('${f}')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${active ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">${label}</button>`;
-          }).join('')}
-        </div>
-        <button type="button" onclick="resetSaturdayChecks()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">↺ Samstags-Haken zurücksetzen</button>
-      `;
+      filterBar.innerHTML = `<div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 gap-1">${['ALL', 'S', 'E'].map((f) => `<button type="button" onclick="setCleaningPersonFilter('${f}')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${cleaningPersonFilter === f ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">${f === 'ALL' ? 'Alle' : `Nur ${f}`}</button>`).join('')}</div><button type="button" onclick="resetSaturdayChecks()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">↺ Samstags-Haken zurücksetzen</button>`;
       el.appendChild(filterBar);
-
       const persons = cleaningPersonFilter === 'ALL' ? ['S', 'E'] : [cleaningPersonFilter];
-
       ['fixed', 'saturday'].forEach((b) => {
         const allItems = persons.flatMap((p) => (appState.cleaningPlan?.[b]?.[p] || []));
         const doneCount = allItems.filter((c) => c.done).length;
-
-        const details = document.createElement('details');
-        details.open = false;
-        details.className = 'group rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-2';
-
-        const summary = document.createElement('summary');
-        summary.className = 'cursor-pointer font-extrabold text-sm text-slate-900 flex items-center justify-between gap-2 list-none select-none';
-        summary.innerHTML = `
-          <span class="flex items-center gap-2">
-            <span class="inline-block transition-transform duration-200 group-open:rotate-180 text-slate-500">▾</span>
-            <span>${b === 'fixed' ? '📋 Allgemeine Festaufteilung' : '🧽 Samstags-Putzroutine'}</span>
-          </span>
-          <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700">${doneCount}/${allItems.length} erledigt</span>
-        `;
+        const details = document.createElement('details'); details.open = false; details.className = 'group rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-2';
+        const summary = document.createElement('summary'); summary.className = 'cursor-pointer font-extrabold text-sm text-slate-900 flex items-center justify-between gap-2 list-none select-none';
+        summary.innerHTML = `<span class="flex items-center gap-2"><span class="inline-block transition-transform duration-200 group-open:rotate-180 text-slate-500">▾</span><span>${b === 'fixed' ? '📋 Allgemeine Festaufteilung' : '🧽 Samstags-Putzroutine'}</span></span><span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700">${doneCount}/${allItems.length} erledigt</span>`;
         details.appendChild(summary);
-
-        const cols = document.createElement('div');
-        cols.className = `grid grid-cols-1 ${persons.length === 2 ? 'sm:grid-cols-2' : ''} gap-3 pt-2`;
-
+        const cols = document.createElement('div'); cols.className = `grid grid-cols-1 ${persons.length === 2 ? 'sm:grid-cols-2' : ''} gap-3 pt-2`;
         persons.forEach((p) => {
-          const col = document.createElement('div');
-          col.className = 'rounded-xl bg-white/80 border border-dashed border-slate-200 p-2.5 space-y-1.5 min-h-[68px]';
+          const col = document.createElement('div'); col.className = 'rounded-xl bg-white/80 border border-dashed border-slate-200 p-2.5 space-y-1.5 min-h-[68px]';
           col.ondragover = (ev) => { ev.preventDefault(); col.classList.add('ring-2', 'ring-emerald-300'); };
           col.ondragleave = () => col.classList.remove('ring-2', 'ring-emerald-300');
-          col.ondrop = (ev) => {
-            ev.preventDefault();
-            col.classList.remove('ring-2', 'ring-emerald-300');
-            if (!draggedCleaningTask) return;
-            moveCleaningTaskTo(draggedCleaningTask.bucket, draggedCleaningTask.person, draggedCleaningTask.id, b, p);
-            draggedCleaningTask = null;
-          };
-
+          col.ondrop = (ev) => { ev.preventDefault(); col.classList.remove('ring-2', 'ring-emerald-300'); if (!draggedCleaningTask) return; moveCleaningTaskTo(draggedCleaningTask.bucket, draggedCleaningTask.person, draggedCleaningTask.id, b, p); draggedCleaningTask = null; };
           const timeHint = b === 'saturday' ? (p === 'S' ? ' · 09:45 – 11:00 Uhr' : ' · 11:00 – 12:30 Uhr') : '';
           col.innerHTML = `<div class="text-xs font-extrabold text-slate-800 border-b border-slate-100 pb-1">${p === 'S' ? 'SILKE (S)' : 'EIK (E)'}${timeHint}</div>`;
-
-          const list = appState.cleaningPlan?.[b]?.[p] || [];
-          list.forEach((c, idx) => {
-            const card = document.createElement('div');
-            card.draggable = true;
-            card.ondragstart = () => { draggedCleaningTask = { bucket: b, person: p, id: c.id }; };
-            card.ondragend = () => { draggedCleaningTask = null; };
+          (appState.cleaningPlan?.[b]?.[p] || []).forEach((c, idx, list) => {
+            const card = document.createElement('div'); card.draggable = true; card.ondragstart = () => { draggedCleaningTask = { bucket: b, person: p, id: c.id }; }; card.ondragend = () => { draggedCleaningTask = null; };
             card.className = 'px-2.5 py-2 rounded-lg bg-white border border-slate-200/90 text-xs space-y-1.5 cursor-move';
-
-            const top = document.createElement('div');
-            top.className = 'flex items-start justify-between gap-2';
-
-            const label = document.createElement('label');
-            label.className = 'flex items-start gap-2 min-w-0 flex-1 cursor-pointer';
-            label.innerHTML = `
-              <input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleCleaningTaskDone('${b}', '${p}', '${c.id}')" class="mt-0.5 rounded shrink-0" />
-              <div class="min-w-0 flex-1">
-                <div class="${c.done ? 'line-through text-slate-400' : 'text-slate-800 font-medium'} break-words">${c.title}</div>
-                ${c.rhythm ? `<div class="text-[10px] text-slate-500">${c.rhythm}</div>` : ''}
-              </div>
-            `;
-
-            const actions = document.createElement('div');
-            actions.className = 'flex items-center gap-1 shrink-0';
-            actions.innerHTML = `
-              <button type="button" onclick="moveCleaningTaskOrder('${b}','${p}','${c.id}',-1)" ${idx === 0 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-[10px] font-bold" title="Nach oben">↑</button>
-              <button type="button" onclick="moveCleaningTaskOrder('${b}','${p}','${c.id}',1)" ${idx === list.length - 1 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-[10px] font-bold" title="Nach unten">↓</button>
-              <button type="button" onclick="editCleaningTask('${b}','${p}','${c.id}')" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-semibold" title="Bearbeiten">Edit</button>
-              <button type="button" onclick="deleteCleaningTask('${b}','${p}','${c.id}')" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold" title="Löschen">×</button>
-            `;
-
-            top.appendChild(label);
-            top.appendChild(actions);
-            card.appendChild(top);
-
-            const moveRow = document.createElement('div');
-            moveRow.className = 'flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100';
-
-            const bucketSel = document.createElement('select');
-            bucketSel.className = 'px-1.5 py-0.5 rounded border border-slate-200 text-[10px] bg-slate-50';
-            [['fixed', 'Festaufteilung'], ['saturday', 'Samstags-Routine']].forEach(([val, txt]) => {
-              const opt = document.createElement('option');
-              opt.value = val;
-              opt.textContent = txt;
-              if (val === b) opt.selected = true;
-              bucketSel.appendChild(opt);
-            });
-
-            const personSel = document.createElement('select');
-            personSel.className = 'px-1.5 py-0.5 rounded border border-slate-200 text-[10px] bg-slate-50';
-            ['S', 'E'].forEach((pOpt) => {
-              const opt = document.createElement('option');
-              opt.value = pOpt;
-              opt.textContent = pOpt;
-              if (pOpt === p) opt.selected = true;
-              personSel.appendChild(opt);
-            });
-
-            bucketSel.onchange = () => moveCleaningTaskTo(b, p, c.id, bucketSel.value, personSel.value);
-            personSel.onchange = () => moveCleaningTaskTo(b, p, c.id, bucketSel.value, personSel.value);
-
-            moveRow.appendChild(bucketSel);
-            moveRow.appendChild(personSel);
-            card.appendChild(moveRow);
-
+            card.innerHTML = `<div class="flex items-start justify-between gap-2"><label class="flex items-start gap-2 min-w-0 flex-1 cursor-pointer"><input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleCleaningTaskDone('${b}', '${p}', '${c.id}')" class="mt-0.5 rounded shrink-0" /><div class="min-w-0 flex-1"><div class="${c.done ? 'line-through text-slate-400' : 'text-slate-800 font-medium'} break-words">${c.title}</div>${c.rhythm ? `<div class="text-[10px] text-slate-500">${c.rhythm}</div>` : ''}</div></label><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="moveCleaningTaskOrder('${b}','${p}','${c.id}',-1)" ${idx === 0 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-[10px] font-bold">↑</button><button type="button" onclick="moveCleaningTaskOrder('${b}','${p}','${c.id}',1)" ${idx === list.length - 1 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-[10px] font-bold">↓</button><button type="button" onclick="editCleaningTask('${b}','${p}','${c.id}')" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-semibold">Edit</button><button type="button" onclick="deleteCleaningTask('${b}','${p}','${c.id}')" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold">×</button></div></div>`;
             col.appendChild(card);
           });
           cols.appendChild(col);
         });
-
-        details.appendChild(cols);
-        el.appendChild(details);
+        details.appendChild(cols); el.appendChild(details);
       });
     }
 
@@ -2470,41 +2129,18 @@
       const blocks = unfolded.split(/BEGIN:VEVENT/i).slice(1);
       const targetCategory = categoryKey || 'S_private';
       let count = 0;
-
       blocks.forEach((b, i) => {
         const dt = b.match(/DTSTART[^:\r\n]*:(\d{4})(\d{2})(\d{2})/i);
         const sum = b.match(/SUMMARY[^:\r\n]*:([^\r\n]+)/i);
         const uidMatch = b.match(/UID[^:\r\n]*:([^\r\n]+)/i);
         if (!dt || !sum) return;
-
-        const iso = `${dt[1]}-${dt[2]}-${dt[3]}`;
-        const title = sum[1].trim();
-        const uid = uidMatch ? uidMatch[1].trim() : '';
-
+        const iso = `${dt[1]}-${dt[2]}-${dt[3]}`, title = sum[1].trim(), uid = uidMatch ? uidMatch[1].trim() : '';
         if (targetCategory === 'E_private' && isWasteRelatedEventTitle(title)) return;
-
-        // Duplikat-Schutz: Prüfen, ob Termin per UID oder Datum + Titel + Kategorie bereits existiert
-        const alreadyExists = appState.specialEvents.some((ev) => {
-          if (uid && ev.icsUid && ev.icsUid === uid) return true;
-          return (
-            ev.date === iso &&
-            String(ev.title || '').trim() === title &&
-            (ev.category || 'S_private') === targetCategory
-          );
-        });
+        const alreadyExists = appState.specialEvents.some((ev) => (uid && ev.icsUid && ev.icsUid === uid) || (ev.date === iso && String(ev.title || '').trim() === title && (ev.category || 'S_private') === targetCategory));
         if (alreadyExists) return;
-
-        appState.specialEvents.push({
-          id: 'ics-' + Date.now() + '-' + i,
-          icsUid: uid || `ics-${targetCategory}-${iso}-${title}`,
-          date: iso,
-          title,
-          category: targetCategory,
-          isImported: true
-        });
+        appState.specialEvents.push({ id: 'ics-' + Date.now() + '-' + i, icsUid: uid || `ics-${targetCategory}-${iso}-${title}`, date: iso, title, category: targetCategory, isImported: true });
         count++;
       });
-
       if (count) { sanitizeSpecialEventsForEPrivate(); saveState(); renderCalendar(); renderDailyView(); }
       return count;
     }
@@ -2512,15 +2148,10 @@
     async function syncSingleCalendarFeed(id, notify = true) {
       const f = appState.calendarFeeds.find((x) => x.id === id);
       if (!f || !f.url) return 0;
-      const targetHttpsUrl = normalizeFeedUrlToHttps(f.url);
-      const proxyUrl = `${SUPABASE_ICLOUD_PROXY_URL}?url=${encodeURIComponent(targetHttpsUrl)}`;
+      const proxyUrl = `${SUPABASE_ICLOUD_PROXY_URL}?url=${encodeURIComponent(normalizeFeedUrlToHttps(f.url))}`;
       try {
-        // Zuerst über die Supabase Edge Function abrufen (umgeht CORS im Browser)
         const r = await fetch(proxyUrl, { headers: getOptionalProxyHeaders(), cache: 'no-store' });
-        if (!r.ok) {
-          const errBody = await r.text().catch(() => '');
-          throw new Error(`Proxy HTTP ${r.status}${errBody ? `: ${errBody.slice(0, 120)}` : ''}`);
-        }
+        if (!r.ok) throw new Error(`Proxy HTTP ${r.status}`);
         const count = ingestIcsText(await r.text(), f.category);
         if (notify) showToast(`${count} Termine aus „${f.name}“ geladen.`, count ? 'success' : 'info');
         return count;
@@ -2532,34 +2163,10 @@
 
     async function syncAllCalendarFeeds() {
       const feedsWithUrl = (appState.calendarFeeds || []).filter((f) => normalizeFeedUrlToHttps(f.url));
-      if (!feedsWithUrl.length) {
-        showToast('Keine Feed-URLs zum Abrufen vorhanden.', 'info');
-        return;
-      }
+      if (!feedsWithUrl.length) return showToast('Keine Feed-URLs zum Abrufen vorhanden.', 'info');
       let total = 0;
-      let failed = 0;
-      for (const f of feedsWithUrl) {
-        const beforeEvents = appState.specialEvents.length;
-        const added = await syncSingleCalendarFeed(f.id, false);
-        total += added;
-        if (added === 0 && appState.specialEvents.length === beforeEvents) {
-          // Prüft zumindest, ob der Proxy erreichbar war
-          try {
-            const check = await fetch(`${SUPABASE_ICLOUD_PROXY_URL}?url=${encodeURIComponent(normalizeFeedUrlToHttps(f.url))}`, {
-              headers: getOptionalProxyHeaders(),
-              cache: 'no-store'
-            });
-            if (!check.ok) failed += 1;
-          } catch (_) {
-            failed += 1;
-          }
-        }
-      }
-      if (failed > 0 && total === 0) {
-        showToast('Supabase-Proxy hat bei mindestens einem Feed einen Fehler gemeldet.', 'warn');
-      } else {
-        showToast(`${total} neue Termine importiert${failed > 0 ? ` (${failed} Feed-Fehler)` : ''}.`, total ? 'success' : 'info');
-      }
+      for (const f of feedsWithUrl) total += await syncSingleCalendarFeed(f.id, false);
+      showToast(`${total} neue Termine importiert.`, total ? 'success' : 'info');
     }
 
     function importPastedIcsContent() {
@@ -2571,8 +2178,7 @@
     }
 
     function importIcsFile(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
+      const file = e.target.files?.[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => showToast(`${ingestIcsText(ev.target.result, 'S_private')} Termine importiert.`, 'success');
       reader.readAsText(file);
@@ -2583,532 +2189,205 @@
       const badge = document.getElementById('nextWasteSummaryBadge');
       if (!list || !badge) return;
       const todayIso = formatIsoDate(new Date());
-      const pool = ARNBACH_WASTE_DATES.filter((w) => w.date >= todayIso).slice(0, 4);
-      if (pool[0]) badge.textContent = `Nächste Leerung: ${pool[0].date} · ${WASTE_META[pool[0].type].label}`;
-      list.innerHTML = pool.map((w) => `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">${w.date} · ${WASTE_META[w.type].icon} ${WASTE_META[w.type].label}</div>`).join('');
+      const pool = getActiveWasteDates().filter((w) => w.date >= todayIso).slice(0, 8);
+      if (pool[0]) badge.textContent = `Nächste Leerung: ${pool[0].date} · ${WASTE_META[pool[0].type]?.label || 'Müll'}`;
+      list.innerHTML = pool.map((w) => {
+        const meta = WASTE_META[w.type] || WASTE_META.rest;
+        return `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs flex items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0"><span class="w-3 h-3 rounded-full shrink-0 ${meta.dotClass}"></span><span class="font-bold text-slate-900 truncate">${meta.label}</span></div><span class="text-[11px] font-semibold text-slate-600 shrink-0">${w.date}</span></div>`;
+      }).join('');
     }
 
     function restoreDefaultWeeklyPlan() { appState.weeklyPlan = JSON.parse(JSON.stringify(DEFAULT_WEEKLY_PLAN)); saveState(); renderWeeklyPlan(); renderDailyView(); }
     function addWeeklyTask(e) {
       e.preventDefault();
-      const day = document.getElementById('weeklyDaySelect').value;
-      const person = document.getElementById('weeklyPersonSelect').value;
-      const time = document.getElementById('weeklyTimeInput').value.trim();
-      const text = document.getElementById('weeklyTaskInput').value.trim();
+      const day = document.getElementById('weeklyDaySelect').value, person = document.getElementById('weeklyPersonSelect').value;
+      const time = document.getElementById('weeklyTimeInput').value.trim(), text = document.getElementById('weeklyTaskInput').value.trim();
       if (!text) return;
       appState.weeklyPlan[day][person].push({ id: 'w-' + Date.now(), time, text, done: false, starReward: false });
-      document.getElementById('weeklyTaskInput').value = '';
-      document.getElementById('weeklyTimeInput').value = '';
+      document.getElementById('weeklyTaskInput').value = ''; document.getElementById('weeklyTimeInput').value = '';
       saveState(); renderWeeklyPlan(); renderDailyView();
     }
 
-    let weeklyPersonFilter = 'ALL';
-    let draggedWeeklyTask = null;
-
-    function setWeeklyPersonFilter(filter) {
-      weeklyPersonFilter = filter || 'ALL';
-      renderWeeklyPlan();
-    }
-
-    function toggleWeeklyTaskDone(day, person, id) {
-      const list = appState.weeklyPlan?.[day]?.[person] || [];
-      const item = list.find((t) => t.id === id);
-      if (!item) return;
-      item.done = !item.done;
-      saveState(); renderWeeklyPlan(); renderDailyView();
-    }
-
+    let weeklyPersonFilter = 'ALL', draggedWeeklyTask = null;
+    function setWeeklyPersonFilter(filter) { weeklyPersonFilter = filter || 'ALL'; renderWeeklyPlan(); }
+    function toggleWeeklyTaskDone(day, person, id) { const item = (appState.weeklyPlan?.[day]?.[person] || []).find((t) => t.id === id); if (!item) return; item.done = !item.done; saveState(); renderWeeklyPlan(); renderDailyView(); }
     function editWeeklyTask(day, person, id) {
-      const list = appState.weeklyPlan?.[day]?.[person] || [];
-      const item = list.find((t) => t.id === id);
-      if (!item) return;
-      const nextText = prompt('Aufgabe bearbeiten:', item.text);
-      if (nextText === null) return;
-      const nextTime = prompt('Uhrzeit / Zeitraum bearbeiten (optional):', item.time || '');
-      if (nextTime === null) return;
+      const item = (appState.weeklyPlan?.[day]?.[person] || []).find((t) => t.id === id); if (!item) return;
+      const nextText = prompt('Aufgabe bearbeiten:', item.text); if (nextText === null) return;
+      const nextTime = prompt('Uhrzeit / Zeitraum bearbeiten (optional):', item.time || ''); if (nextTime === null) return;
       if (!nextText.trim()) return;
-      item.text = nextText.trim();
-      item.time = nextTime.trim();
-      saveState(); renderWeeklyPlan(); renderDailyView();
+      item.text = nextText.trim(); item.time = nextTime.trim(); saveState(); renderWeeklyPlan(); renderDailyView();
     }
-
-    function deleteWeeklyTask(day, person, id) {
-      appState.weeklyPlan[day][person] = (appState.weeklyPlan?.[day]?.[person] || []).filter((t) => t.id !== id);
-      saveState(); renderWeeklyPlan(); renderDailyView();
-    }
-
+    function deleteWeeklyTask(day, person, id) { appState.weeklyPlan[day][person] = (appState.weeklyPlan?.[day]?.[person] || []).filter((t) => t.id !== id); saveState(); renderWeeklyPlan(); renderDailyView(); }
     function moveWeeklyTaskOrder(day, person, id, dir) {
       const list = appState.weeklyPlan?.[day]?.[person] || [];
-      const idx = list.findIndex((t) => t.id === id);
-      const nextIdx = idx + dir;
+      const idx = list.findIndex((t) => t.id === id), nextIdx = idx + dir;
       if (idx < 0 || nextIdx < 0 || nextIdx >= list.length) return;
-      const [moved] = list.splice(idx, 1);
-      list.splice(nextIdx, 0, moved);
-      saveState(); renderWeeklyPlan(); renderDailyView();
+      const [moved] = list.splice(idx, 1); list.splice(nextIdx, 0, moved); saveState(); renderWeeklyPlan(); renderDailyView();
     }
-
     function moveWeeklyTaskTo(fromDay, fromPerson, id, toDay, toPerson) {
       if (fromDay === toDay && fromPerson === toPerson) return;
       const src = appState.weeklyPlan?.[fromDay]?.[fromPerson] || [];
-      const idx = src.findIndex((t) => t.id === id);
-      if (idx < 0) return;
-      const [moved] = src.splice(idx, 1);
-      appState.weeklyPlan[toDay][toPerson].push(moved);
-      saveState(); renderWeeklyPlan(); renderDailyView();
+      const idx = src.findIndex((t) => t.id === id); if (idx < 0) return;
+      const [moved] = src.splice(idx, 1); appState.weeklyPlan[toDay][toPerson].push(moved); saveState(); renderWeeklyPlan(); renderDailyView();
     }
 
     function renderWeeklyPlan() {
-      const grid = document.getElementById('weeklyPlanGrid');
-      if (!grid) return;
-      grid.innerHTML = '';
-
-      // Personen-Filter (Alle · Nur S · Nur E)
+      const grid = document.getElementById('weeklyPlanGrid'); if (!grid) return; grid.innerHTML = '';
       const filterBar = document.createElement('div');
       filterBar.className = 'flex flex-wrap items-center justify-between gap-2 pb-1';
-      filterBar.innerHTML = `
-        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 gap-1">
-          ${['ALL', 'S', 'E'].map((f) => {
-            const label = f === 'ALL' ? 'Alle' : `Nur ${f}`;
-            const active = weeklyPersonFilter === f;
-            return `<button type="button" onclick="setWeeklyPersonFilter('${f}')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${active ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">${label}</button>`;
-          }).join('')}
-        </div>
-        <span class="text-[11px] text-slate-500">Tipp: Einträge per Drag &amp; Drop zwischen Tagen/Personen ziehen.</span>
-      `;
+      filterBar.innerHTML = `<div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 gap-1">${['ALL', 'S', 'E'].map((f) => `<button type="button" onclick="setWeeklyPersonFilter('${f}')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${weeklyPersonFilter === f ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">${f === 'ALL' ? 'Alle' : `Nur ${f}`}</button>`).join('')}</div><span class="text-[11px] text-slate-500">Tipp: Einträge per Drag &amp; Drop zwischen Tagen/Personen ziehen.</span>`;
       grid.appendChild(filterBar);
-
       const persons = weeklyPersonFilter === 'ALL' ? ['S', 'E'] : [weeklyPersonFilter];
-
       DAYS_ORDER.forEach((day) => {
-        const card = document.createElement('div');
-        card.className = 'rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5';
-
-        const header = document.createElement('div');
-        header.className = 'font-extrabold text-sm text-slate-900 border-b border-slate-200 pb-1.5';
-        header.textContent = day;
-        card.appendChild(header);
-
-        const columnsWrap = document.createElement('div');
-        columnsWrap.className = `grid grid-cols-1 ${persons.length === 2 ? 'sm:grid-cols-2' : ''} gap-2.5 items-start`;
-        card.appendChild(columnsWrap);
-
+        const card = document.createElement('div'); card.className = 'rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5';
+        card.innerHTML = `<div class="font-extrabold text-sm text-slate-900 border-b border-slate-200 pb-1.5">${day}</div>`;
+        const columnsWrap = document.createElement('div'); columnsWrap.className = `grid grid-cols-1 ${persons.length === 2 ? 'sm:grid-cols-2' : ''} gap-2.5 items-start`; card.appendChild(columnsWrap);
         persons.forEach((p) => {
-          const col = document.createElement('div');
-          col.className = 'space-y-1.5 rounded-xl bg-white/80 border border-dashed border-slate-200 p-2 min-w-0 min-h-[68px]';
+          const col = document.createElement('div'); col.className = 'space-y-1.5 rounded-xl bg-white/80 border border-dashed border-slate-200 p-2 min-w-0 min-h-[68px]';
           col.ondragover = (ev) => { ev.preventDefault(); col.classList.add('ring-2', 'ring-violet-300'); };
           col.ondragleave = () => col.classList.remove('ring-2', 'ring-violet-300');
-          col.ondrop = (ev) => {
-            ev.preventDefault();
-            col.classList.remove('ring-2', 'ring-violet-300');
-            if (!draggedWeeklyTask) return;
-            moveWeeklyTaskTo(draggedWeeklyTask.day, draggedWeeklyTask.person, draggedWeeklyTask.id, day, p);
-            draggedWeeklyTask = null;
-          };
+          col.ondrop = (ev) => { ev.preventDefault(); col.classList.remove('ring-2', 'ring-violet-300'); if (!draggedWeeklyTask) return; moveWeeklyTaskTo(draggedWeeklyTask.day, draggedWeeklyTask.person, draggedWeeklyTask.id, day, p); draggedWeeklyTask = null; };
           col.innerHTML = `<div class="text-[11px] font-extrabold text-slate-600 uppercase tracking-wide">${p}</div>`;
-
-          const list = appState.weeklyPlan[day][p] || [];
-          list.forEach((t, idx) => {
-            const item = document.createElement('div');
-            item.draggable = true;
-            item.ondragstart = () => { draggedWeeklyTask = { day, person: p, id: t.id }; };
-            item.ondragend = () => { draggedWeeklyTask = null; };
+          (appState.weeklyPlan[day][p] || []).forEach((t, idx, list) => {
+            const item = document.createElement('div'); item.draggable = true; item.ondragstart = () => { draggedWeeklyTask = { day, person: p, id: t.id }; }; item.ondragend = () => { draggedWeeklyTask = null; };
             item.className = 'bg-white rounded-xl px-2.5 py-2 border border-slate-200 space-y-1.5 text-xs cursor-move';
-
-            const top = document.createElement('div');
-            top.className = 'flex items-start justify-between gap-2';
-
-            const left = document.createElement('label');
-            left.className = 'flex items-start gap-2 min-w-0 flex-1 cursor-pointer';
-            const cb = document.createElement('input');
-            cb.type = 'checkbox';
-            cb.checked = !!t.done;
-            cb.className = 'mt-0.5 rounded shrink-0';
-            cb.onchange = () => toggleWeeklyTaskDone(day, p, t.id);
-
-            const txtWrap = document.createElement('div');
-            txtWrap.className = 'min-w-0 flex-1';
-            txtWrap.innerHTML = `${t.time ? `<div class="text-[10px] font-bold text-slate-500">${t.time}</div>` : ''}<div class="${t.done ? 'line-through text-slate-400' : 'text-slate-800 font-medium'} break-words">${t.text}</div>`;
-            left.appendChild(cb);
-            left.appendChild(txtWrap);
-
-            const actions = document.createElement('div');
-            actions.className = 'flex items-center gap-1 shrink-0';
-            actions.innerHTML = `
-              <button type="button" onclick="moveWeeklyTaskOrder('${day}','${p}','${t.id}',-1)" ${idx === 0 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-[10px] font-bold" title="Nach oben">↑</button>
-              <button type="button" onclick="moveWeeklyTaskOrder('${day}','${p}','${t.id}',1)" ${idx === list.length - 1 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-[10px] font-bold" title="Nach unten">↓</button>
-              <button type="button" onclick="editWeeklyTask('${day}','${p}','${t.id}')" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-semibold" title="Bearbeiten">Edit</button>
-              <button type="button" onclick="deleteWeeklyTask('${day}','${p}','${t.id}')" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold" title="Löschen">×</button>
-            `;
-            top.appendChild(left);
-            top.appendChild(actions);
-            item.appendChild(top);
-
-            const moveRow = document.createElement('div');
-            moveRow.className = 'flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100';
-            const daySel = document.createElement('select');
-            daySel.className = 'px-1.5 py-0.5 rounded border border-slate-200 text-[10px] bg-slate-50';
-            DAYS_ORDER.forEach((dOpt) => {
-              const opt = document.createElement('option');
-              opt.value = dOpt;
-              opt.textContent = dOpt;
-              if (dOpt === day) opt.selected = true;
-              daySel.appendChild(opt);
-            });
-            const personSel = document.createElement('select');
-            personSel.className = 'px-1.5 py-0.5 rounded border border-slate-200 text-[10px] bg-slate-50';
-            ['S', 'E'].forEach((pOpt) => {
-              const opt = document.createElement('option');
-              opt.value = pOpt;
-              opt.textContent = pOpt;
-              if (pOpt === p) opt.selected = true;
-              personSel.appendChild(opt);
-            });
-            daySel.onchange = () => moveWeeklyTaskTo(day, p, t.id, daySel.value, personSel.value);
-            personSel.onchange = () => moveWeeklyTaskTo(day, p, t.id, daySel.value, personSel.value);
-            moveRow.appendChild(daySel);
-            moveRow.appendChild(personSel);
-            item.appendChild(moveRow);
-
+            item.innerHTML = `<div class="flex items-start justify-between gap-2"><label class="flex items-start gap-2 min-w-0 flex-1 cursor-pointer"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleWeeklyTaskDone('${day}', '${p}', '${t.id}')" class="mt-0.5 rounded shrink-0" /><div class="min-w-0 flex-1">${t.time ? `<div class="text-[10px] font-bold text-slate-500">${t.time}</div>` : ''}<div class="${t.done ? 'line-through text-slate-400' : 'text-slate-800 font-medium'} break-words">${t.text}</div></div></label><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="moveWeeklyTaskOrder('${day}','${p}','${t.id}',-1)" ${idx === 0 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-[10px] font-bold">↑</button><button type="button" onclick="moveWeeklyTaskOrder('${day}','${p}','${t.id}',1)" ${idx === list.length - 1 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-[10px] font-bold">↓</button><button type="button" onclick="editWeeklyTask('${day}','${p}','${t.id}')" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-semibold">Edit</button><button type="button" onclick="deleteWeeklyTask('${day}','${p}','${t.id}')" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold">×</button></div></div>`;
             col.appendChild(item);
           });
-
           columnsWrap.appendChild(col);
         });
-
         grid.appendChild(card);
       });
     }
 
-    /* Projekt-Listen inkl. editierbarer Nugget-Packliste */
-    function addProjectList(e) {
-      e.preventDefault();
-      const input = document.getElementById('projectListTitleInput');
-      const title = input?.value.trim();
-      if (!title) return;
-      appState.projectLists.push({ id: 'proj-' + Date.now(), title, items: [] });
-      input.value = '';
-      saveState();
-      renderProjectLists();
-      showToast(`Projekt-Liste „${title}“ angelegt.`, 'success');
-    }
-
-    function renameProjectList(projectId) {
-      const proj = appState.projectLists.find((p) => p.id === projectId);
-      if (!proj) return;
-      const next = prompt('Projekt-Liste umbenennen:', proj.title);
-      if (next === null || !next.trim()) return;
-      proj.title = next.trim();
-      saveState();
-      renderProjectLists();
-    }
-
-    function editProjectItem(projectId, itemId) {
-      const proj = appState.projectLists.find((p) => p.id === projectId);
-      const item = proj?.items?.find((i) => i.id === itemId);
-      if (!item) return;
-      const next = prompt('Eintrag bearbeiten:', item.text);
-      if (next === null || !next.trim()) return;
-      item.text = next.trim();
-      saveState();
-      renderProjectLists();
-    }
-
-    function deleteProjectList(projectId) {
-      appState.projectLists = appState.projectLists.filter((p) => p.id !== projectId);
-      saveState();
-      renderProjectLists();
-    }
-
-    function addProjectItem(e, projectId) {
-      e.preventDefault();
-      const input = document.getElementById(`proj-item-input-${projectId}`);
-      const text = input?.value.trim();
-      if (!text) return;
-      const proj = appState.projectLists.find((p) => p.id === projectId);
-      if (!proj) return;
-      proj.items.push({ id: 'pi-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5), text, done: false });
-      input.value = '';
-      saveState();
-      renderProjectLists();
-    }
+    function addProjectList(e) { e.preventDefault(); const input = document.getElementById('projectListTitleInput'); const title = input?.value.trim(); if (!title) return; appState.projectLists.push({ id: 'proj-' + Date.now(), title, items: [] }); input.value = ''; saveState(); renderProjectLists(); }
+    function renameProjectList(projectId) { const proj = appState.projectLists.find((p) => p.id === projectId); if (!proj) return; const next = prompt('Projekt-Liste umbenennen:', proj.title); if (next === null || !next.trim()) return; proj.title = next.trim(); saveState(); renderProjectLists(); }
+    function editProjectItem(projectId, itemId) { const proj = appState.projectLists.find((p) => p.id === projectId); const item = proj?.items?.find((i) => i.id === itemId); if (!item) return; const next = prompt('Eintrag bearbeiten:', item.text); if (next === null || !next.trim()) return; item.text = next.trim(); saveState(); renderProjectLists(); }
+    function deleteProjectList(projectId) { appState.projectLists = appState.projectLists.filter((p) => p.id !== projectId); saveState(); renderProjectLists(); }
+    function addProjectItem(e, projectId) { e.preventDefault(); const input = document.getElementById(`proj-item-input-${projectId}`); const text = input?.value.trim(); const proj = appState.projectLists.find((p) => p.id === projectId); if (!text || !proj) return; proj.items.push({ id: 'pi-' + Date.now(), text, done: false }); input.value = ''; saveState(); renderProjectLists(); }
 
     function renderProjectLists() {
-      const container = document.getElementById('projectListsContainer');
-      if (!container) return;
-      container.innerHTML = '';
-
+      const container = document.getElementById('projectListsContainer'); if (!container) return; container.innerHTML = '';
       appState.projectLists.forEach((proj) => {
         const items = Array.isArray(proj.items) ? proj.items : [];
         const doneCount = items.filter((i) => i.done).length;
         const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
-
-        const card = document.createElement('div');
-        card.className = 'rounded-2xl bg-slate-50/90 border border-slate-200/90 p-3.5 space-y-3 flex flex-col';
-
-        const header = document.createElement('div');
-        header.className = 'flex items-start justify-between gap-2 pb-2 border-b border-slate-200';
-
-        const titleWrap = document.createElement('div');
-        titleWrap.className = 'min-w-0';
-        const h3 = document.createElement('h3');
-        h3.className = 'text-sm font-extrabold text-slate-900 truncate';
-        h3.textContent = proj.title;
-        const meta = document.createElement('div');
-        meta.className = 'text-[11px] font-semibold text-slate-500';
-        meta.textContent = `${doneCount}/${items.length} abgehakt (${pct}%)`;
-        titleWrap.appendChild(h3);
-        titleWrap.appendChild(meta);
-
-        if (proj.sourceUrl) {
-          const link = document.createElement('a');
-          link.href = proj.sourceUrl;
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          link.className = 'inline-block mt-1 text-[11px] font-semibold text-violet-700 hover:underline';
-          link.textContent = 'iCloud-Notiz öffnen';
-          titleWrap.appendChild(link);
-        }
-
-        const actions = document.createElement('div');
-        actions.className = 'flex items-center gap-1.5 shrink-0';
-        const renBtn = document.createElement('button');
-        renBtn.type = 'button';
-        renBtn.className = 'px-2 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-[11px] font-semibold text-slate-700';
-        renBtn.textContent = 'Umbenennen';
-        renBtn.onclick = () => renameProjectList(proj.id);
-
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'px-2 py-1 rounded-lg bg-rose-50 border border-rose-200 hover:bg-rose-100 text-[11px] font-bold text-rose-700';
-        delBtn.textContent = 'Löschen';
-        delBtn.onclick = () => deleteProjectList(proj.id);
-
-        actions.appendChild(renBtn);
-        actions.appendChild(delBtn);
-        header.appendChild(titleWrap);
-        header.appendChild(actions);
-        card.appendChild(header);
-
-        const barTrack = document.createElement('div');
-        barTrack.className = 'w-full h-2 rounded-full bg-slate-200 overflow-hidden';
-        const barFill = document.createElement('div');
-        barFill.className = 'h-full bg-violet-600 transition-all';
-        barFill.style.width = `${pct}%`;
-        barTrack.appendChild(barFill);
-        card.appendChild(barTrack);
-
-        const ul = document.createElement('ul');
-        ul.className = 'space-y-1.5 max-h-64 overflow-y-auto custom-scroll pr-1';
+        const card = document.createElement('div'); card.className = 'rounded-2xl bg-slate-50/90 border border-slate-200/90 p-3.5 space-y-3 flex flex-col';
+        card.innerHTML = `<div class="flex items-start justify-between gap-2 pb-2 border-b border-slate-200"><div class="min-w-0"><h3 class="text-sm font-extrabold text-slate-900 truncate">${proj.title}</h3><div class="text-[11px] font-semibold text-slate-500">${doneCount}/${items.length} abgehakt (${pct}%)</div>${proj.sourceUrl ? `<a href="${proj.sourceUrl}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 text-[11px] font-semibold text-violet-700 hover:underline">iCloud-Notiz öffnen</a>` : ''}</div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="renameProjectList('${proj.id}')" class="px-2 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-[11px] font-semibold text-slate-700">Umbenennen</button><button type="button" onclick="deleteProjectList('${proj.id}')" class="px-2 py-1 rounded-lg bg-rose-50 border border-rose-200 hover:bg-rose-100 text-[11px] font-bold text-rose-700">Löschen</button></div></div><div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-violet-600 transition-all" style="width:${pct}%"></div></div>`;
+        const ul = document.createElement('ul'); ul.className = 'space-y-1.5 max-h-64 overflow-y-auto custom-scroll pr-1';
         items.forEach((item) => {
-          const li = document.createElement('li');
-          li.className = 'flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200/80 text-xs';
-
-          const left = document.createElement('label');
-          left.className = 'flex items-center gap-2 min-w-0 flex-1 cursor-pointer';
-          const cb = document.createElement('input');
-          cb.type = 'checkbox';
-          cb.checked = !!item.done;
-          cb.onchange = () => { item.done = cb.checked; saveState(); renderProjectLists(); };
-          const span = document.createElement('span');
-          span.className = `font-medium ${item.done ? 'line-through text-slate-400' : 'text-slate-800'}`;
-          span.textContent = item.text;
-          left.appendChild(cb);
-          left.appendChild(span);
-
-          const right = document.createElement('div');
-          right.className = 'flex items-center gap-1 shrink-0';
-          const editBtn = document.createElement('button');
-          editBtn.type = 'button';
-          editBtn.className = 'px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-semibold text-slate-700';
-          editBtn.textContent = 'Edit';
-          editBtn.onclick = () => editProjectItem(proj.id, item.id);
-
-          const delItemBtn = document.createElement('button');
-          delItemBtn.type = 'button';
-          delItemBtn.className = 'px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-[10px] font-bold text-rose-700';
-          delItemBtn.textContent = '×';
-          delItemBtn.onclick = () => {
-            proj.items = proj.items.filter((i) => i.id !== item.id);
-            saveState();
-            renderProjectLists();
-          };
-
-          right.appendChild(editBtn);
-          right.appendChild(delItemBtn);
-          li.appendChild(left);
-          li.appendChild(right);
+          const li = document.createElement('li'); li.className = 'flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200/80 text-xs';
+          li.innerHTML = `<label class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer"><input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleProjectItemDone('${proj.id}','${item.id}',this.checked)" /><span class="font-medium ${item.done ? 'line-through text-slate-400' : 'text-slate-800'}">${item.text}</span></label><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="editProjectItem('${proj.id}','${item.id}')" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-semibold text-slate-700">Edit</button><button type="button" onclick="deleteProjectItem('${proj.id}','${item.id}')" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-[10px] font-bold text-rose-700">×</button></div>`;
           ul.appendChild(li);
         });
         card.appendChild(ul);
-
-        const form = document.createElement('form');
-        form.className = 'flex gap-2 pt-1';
-        form.onsubmit = (ev) => addProjectItem(ev, proj.id);
-
-        const input = document.createElement('input');
-        input.id = `proj-item-input-${proj.id}`;
-        input.type = 'text';
-        input.required = true;
-        input.placeholder = 'Neuer Punkt...';
-        input.className = 'flex-1 px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs bg-white';
-
-        const addBtn = document.createElement('button');
-        addBtn.type = 'submit';
-        addBtn.className = 'px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shrink-0';
-        addBtn.textContent = '+ Punkt';
-
-        form.appendChild(input);
-        form.appendChild(addBtn);
+        const form = document.createElement('form'); form.className = 'flex gap-2 pt-1'; form.onsubmit = (ev) => addProjectItem(ev, proj.id);
+        form.innerHTML = `<input id="proj-item-input-${proj.id}" type="text" required placeholder="Neuer Punkt..." class="flex-1 px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs bg-white" /><button type="submit" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shrink-0">+ Punkt</button>`;
         card.appendChild(form);
-
         container.appendChild(card);
       });
     }
 
+    function toggleProjectItemDone(projectId, itemId, checked) { const proj = appState.projectLists.find((p) => p.id === projectId); const item = proj?.items?.find((i) => i.id === itemId); if (!item) return; item.done = checked; saveState(); renderProjectLists(); }
+    function deleteProjectItem(projectId, itemId) { const proj = appState.projectLists.find((p) => p.id === projectId); if (!proj) return; proj.items = proj.items.filter((i) => i.id !== itemId); saveState(); renderProjectLists(); }
+
     function addTodoItem(e) {
-      e.preventDefault();
-      const t = document.getElementById('todoInput').value.trim();
-      if (!t) return;
-      appState.todos.push({
-        id: 't-' + Date.now(),
-        text: t,
-        assignee: document.getElementById('todoAssigneeSelect').value,
-        done: false,
-        starReward: document.getElementById('todoStarRewardInput').checked
-      });
-      document.getElementById('todoInput').value = '';
-      document.getElementById('todoStarRewardInput').checked = false;
-      saveState();
-      renderTodos();
+      e.preventDefault(); const t = document.getElementById('todoInput').value.trim(); if (!t) return;
+      appState.todos.push({ id: 't-' + Date.now(), text: t, assignee: document.getElementById('todoAssigneeSelect').value, done: false, starReward: document.getElementById('todoStarRewardInput').checked });
+      document.getElementById('todoInput').value = ''; document.getElementById('todoStarRewardInput').checked = false; saveState(); renderTodos();
     }
-    function toggleTodoItem(id) {
-      const todo = (appState.todos || []).find((t) => t.id === id);
-      if (!todo) return;
-      const wasDone = !!todo.done;
-      todo.done = !wasDone;
-      if (!wasDone && todo.done && todo.starReward) {
-        changeFridaStars(1, false);
-      }
-      saveState();
-      renderTodos();
-    }
-    function deleteTodoItem(id) {
-      appState.todos = (appState.todos || []).filter((t) => t.id !== id);
-      saveState();
-      renderTodos();
-    }
+    function toggleTodoItem(id) { const todo = (appState.todos || []).find((t) => t.id === id); if (!todo) return; const wasDone = !!todo.done; todo.done = !wasDone; if (!wasDone && todo.done && todo.starReward) changeFridaStars(1, false); saveState(); renderTodos(); }
+    function deleteTodoItem(id) { appState.todos = (appState.todos || []).filter((t) => t.id !== id); saveState(); renderTodos(); }
     function renderTodos() {
-      const ul = document.getElementById('todoList');
-      if (!ul) return;
-      if (!appState.todos || !appState.todos.length) {
-        ul.innerHTML = '<li class="px-3 py-2 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-500">Keine To-Dos vorhanden.</li>';
-        return;
-      }
-      ul.innerHTML = appState.todos.map((t) => `
-        <li class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium flex items-center justify-between gap-2">
-          <label class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer">
-            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTodoItem('${t.id}')" class="rounded shrink-0" />
-            <span class="${t.done ? 'line-through text-slate-400' : 'text-slate-800'} truncate">${t.assignee}: ${t.text}</span>
-            ${t.starReward ? '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold shrink-0">⭐ +1</span>' : ''}
-          </label>
-          <button type="button" onclick="deleteTodoItem('${t.id}')" class="px-2 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold shrink-0" title="To-Do löschen">×</button>
-        </li>
-      `).join('');
+      const ul = document.getElementById('todoList'); if (!ul) return;
+      if (!appState.todos?.length) { ul.innerHTML = '<li class="px-3 py-2 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-500">Keine To-Dos vorhanden.</li>'; return; }
+      ul.innerHTML = appState.todos.map((t) => `<li class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium flex items-center justify-between gap-2"><label class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTodoItem('${t.id}')" class="rounded shrink-0" /><span class="${t.done ? 'line-through text-slate-400' : 'text-slate-800'} truncate">${t.assignee}: ${t.text}</span>${t.starReward ? '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold shrink-0">⭐ +1</span>' : ''}</label><button type="button" onclick="deleteTodoItem('${t.id}')" class="px-2 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold shrink-0">×</button></li>`).join('');
     }
+
+    function getWishlistPeople() {
+      if (!Array.isArray(appState.wishlistPeople) || !appState.wishlistPeople.length) appState.wishlistPeople = ['F', 'S', 'E'];
+      (appState.wishlists || []).forEach((w) => { const name = String(w.person || '').trim(); if (name && !appState.wishlistPeople.includes(name)) appState.wishlistPeople.push(name); });
+      return appState.wishlistPeople;
+    }
+    function populateWishlistPersonSelect() {
+      const sel = document.getElementById('wishlistPersonSelect'); if (!sel) return;
+      const prev = sel.value, people = getWishlistPeople();
+      sel.innerHTML = people.map((p) => `<option value="${p}">${p}</option>`).join('');
+      if (prev && people.includes(prev)) sel.value = prev;
+    }
+    function addWishlistPerson() {
+      const name = prompt('Neue Person für die Wunschliste:'); if (!name || !name.trim()) return;
+      const clean = name.trim(), people = getWishlistPeople();
+      if (!people.includes(clean)) people.push(clean);
+      saveState(); populateWishlistPersonSelect();
+    }
+    function addWishlistItem(e) {
+      e.preventDefault();
+      const text = document.getElementById('wishlistInput').value.trim(), person = document.getElementById('wishlistPersonSelect').value;
+      const source = (document.getElementById('wishlistSourceInput')?.value || '').trim(), price = (document.getElementById('wishlistPriceInput')?.value || '').trim();
+      if (!text) return;
+      appState.wishlists.push({ id: 'wl-' + Date.now(), text, person, source, price, done: false });
+      document.getElementById('wishlistInput').value = ''; if (document.getElementById('wishlistSourceInput')) document.getElementById('wishlistSourceInput').value = ''; if (document.getElementById('wishlistPriceInput')) document.getElementById('wishlistPriceInput').value = '';
+      saveState(); renderWishlists();
+    }
+    function toggleWishlistItem(id) { const item = (appState.wishlists || []).find((w) => w.id === id); if (!item) return; item.done = !item.done; saveState(); renderWishlists(); }
+    function editWishlistItem(id) {
+      const item = (appState.wishlists || []).find((w) => w.id === id); if (!item) return;
+      const nextText = prompt('Wunsch bearbeiten:', item.text || ''); if (nextText === null || !nextText.trim()) return;
+      item.text = nextText.trim(); saveState(); renderWishlists();
+    }
+    function deleteWishlistItem(id) { appState.wishlists = (appState.wishlists || []).filter((w) => w.id !== id); saveState(); renderWishlists(); }
+    function renderWishlists() {
+      populateWishlistPersonSelect();
+      const ul = document.getElementById('wishlistList'); if (!ul) return;
+      if (!appState.wishlists?.length) { ul.innerHTML = '<li class="px-3 py-2 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-500">Noch keine Wünsche eingetragen.</li>'; return; }
+      ul.innerHTML = appState.wishlists.map((w) => `<li class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs flex items-start justify-between gap-2"><label class="flex items-start gap-2 min-w-0 flex-1 cursor-pointer"><input type="checkbox" ${w.done ? 'checked' : ''} onchange="toggleWishlistItem('${w.id}')" class="mt-0.5 rounded shrink-0" /><div class="min-w-0 flex-1 space-y-1"><div class="${w.done ? 'line-through text-slate-400' : 'text-slate-800 font-semibold'} break-words">${w.person}: ${w.text}</div>${(w.source || w.price) ? `<div class="flex flex-wrap items-center gap-1.5 text-[10px]">${w.price ? `<span class="px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">${w.price}</span>` : ''}${w.source ? `<span class="text-slate-600">${w.source}</span>` : ''}</div>` : ''}</div></label><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="editWishlistItem('${w.id}')" class="px-1.5 py-0.5 rounded bg-white border border-slate-200 hover:bg-slate-100 text-[10px] font-semibold">Edit</button><button type="button" onclick="deleteWishlistItem('${w.id}')" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold">×</button></div></li>`).join('');
+    }
+
     function addFridaTask(e) { e.preventDefault(); const t = document.getElementById('fridaTaskInput').value.trim(); if (!t) return; appState.fridaTasks.push({ id: 'ft-' + Date.now(), text: t, stars: Number(document.getElementById('fridaTaskStarsInput').value || 1), done: false }); document.getElementById('fridaTaskInput').value = ''; saveState(); renderFridaTasks(); }
     function renderFridaTasks() { const ul = document.getElementById('fridaTasksList'); if (ul) ul.innerHTML = appState.fridaTasks.map((t) => `<li class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold">${t.text} (⭐ +${t.stars})</li>`).join(''); }
     function addTreasureChest(e) { e.preventDefault(); const n = document.getElementById('chestNameInput').value.trim(); if (!n) return; appState.treasureChests.push({ id: 'chest-' + Date.now(), name: n, cost: Number(document.getElementById('chestCostInput').value || 10) }); document.getElementById('chestNameInput').value = ''; saveState(); renderFridaStars(); }
     function renderFridaStars() {
       const c = appState.fridaStars || 0;
-      const b = document.getElementById('fridaStarCountBadge');
-      if (b) b.textContent = `${c} Sterne`;
-      const g = document.getElementById('treasureChestsGrid');
-      if (g) g.innerHTML = appState.treasureChests.map((ch) => `<div class="rounded-2xl border bg-slate-50 p-3 text-xs font-bold">🪙 ${ch.name} (${c}/${ch.cost})</div>`).join('');
+      const b = document.getElementById('fridaStarCountBadge'); if (b) b.textContent = `${c} Sterne`;
+      const g = document.getElementById('treasureChestsGrid'); if (g) g.innerHTML = appState.treasureChests.map((ch) => `<div class="rounded-2xl border bg-slate-50 p-3 text-xs font-bold flex items-center justify-between gap-2"><span>🪙 ${ch.name} (${c}/${ch.cost})</span><button type="button" onclick="redeemTreasureChest('${ch.id}')" class="px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[10px] font-extrabold">Einlösen</button></div>`).join('');
     }
 
-    function exportJsonBackup() {
-      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `family-brain-${formatIsoDate(new Date())}.json`;
-      a.click();
-    }
-
-    function importJsonBackup(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = (ev) => { applyIncomingSyncedState(JSON.parse(ev.target.result)); showToast('JSON-Backup wiederhergestellt.', 'success'); };
-      r.readAsText(file);
-    }
-
+    function exportJsonBackup() { const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `family-brain-${formatIsoDate(new Date())}.json`; a.click(); }
+    function importJsonBackup(e) { const file = e.target.files?.[0]; if (!file) return; const r = new FileReader(); r.onload = (ev) => { applyIncomingSyncedState(JSON.parse(ev.target.result)); showToast('JSON-Backup wiederhergestellt.', 'success'); }; r.readAsText(file); }
     function resetToDefaultState() { appState = createDefaultState(); saveState(); renderAll(); }
 
     function renderDailyView() {
-      const now = new Date();
-      const todayIso = formatIsoDate(now);
+      const now = new Date(), todayIso = formatIsoDate(now);
       const dayNamesDe = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
       const dayName = dayNamesDe[now.getDay()];
-
       const titleEl = document.getElementById('dailyDateTitle');
-      if (titleEl) {
-        titleEl.textContent = now.toLocaleDateString('de-DE', {
-          weekday: 'long',
-          day: '2-digit',
-          month: 'long',
-          year: 'numeric'
-        });
-      }
-
+      if (titleEl) titleEl.textContent = now.toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
       const wasteBox = document.getElementById('dailyWasteBox');
       if (wasteBox) {
         const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-        const todayWaste = getWasteForDate(todayIso);
-        const tomorrowWaste = getWasteForDate(formatIsoDate(tomorrow));
+        const todayWaste = getWasteForDate(todayIso), tomorrowWaste = getWasteForDate(formatIsoDate(tomorrow));
         const parts = [];
-        if (todayWaste) parts.push(`Heute: ${WASTE_META[todayWaste.type].icon} ${WASTE_META[todayWaste.type].label}`);
-        if (tomorrowWaste) parts.push(`Morgen: ${WASTE_META[tomorrowWaste.type].icon} ${WASTE_META[tomorrowWaste.type].label}`);
+        if (todayWaste) parts.push(`Heute: ${WASTE_META[todayWaste.type]?.icon || ''} ${WASTE_META[todayWaste.type]?.label || ''}`);
+        if (tomorrowWaste) parts.push(`Morgen: ${WASTE_META[tomorrowWaste.type]?.icon || ''} ${WASTE_META[tomorrowWaste.type]?.label || ''}`);
         wasteBox.textContent = parts.length ? parts.join(' · ') : 'Heute & morgen keine Müllabfuhr in Arnbach.';
       }
-
       const eventsList = document.getElementById('dailySpecialEventsList');
       if (eventsList) {
         const events = getVisibleSpecialEventsForDate(todayIso);
-        if (!events.length) {
-          eventsList.innerHTML = '<li class="text-xs text-slate-500">Heute keine besonderen Termine eingetragen.</li>';
-        } else {
-          eventsList.innerHTML = events.map((ev) => {
-            const cat = CALENDAR_CATEGORIES[ev.category || 'S_private'];
-            return `<li class="px-3 py-2 rounded-xl border text-xs font-semibold" style="background:${cat.style.bg};color:${cat.style.fg};border-color:${cat.style.border}">${cat.initial}: ${ev.title}</li>`;
-          }).join('');
-        }
+        eventsList.innerHTML = !events.length ? '<li class="text-xs text-slate-500">Heute keine besonderen Termine eingetragen.</li>' :
+          events.map((ev) => { const cat = CALENDAR_CATEGORIES[ev.category || 'S_private']; return `<li class="px-3 py-2 rounded-xl border text-xs font-semibold" style="background:${cat.style.bg};color:${cat.style.fg};border-color:${cat.style.border}">${cat.initial}: ${ev.title}</li>`; }).join('');
       }
-
       const tasksList = document.getElementById('dailyWeeklyTasksList');
       if (tasksList) {
         const dayPlan = appState.weeklyPlan?.[dayName] || { S: [], E: [] };
-        const items = [
-          ...(dayPlan.S || []).map((t) => ({ ...t, person: 'S' })),
-          ...(dayPlan.E || []).map((t) => ({ ...t, person: 'E' }))
-        ];
-        if (!items.length) {
-          tasksList.innerHTML = '<li class="text-xs text-slate-500">Keine Wochenaufgaben für heute.</li>';
-        } else {
-          tasksList.innerHTML = items.map((t) => `
-            <li class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-              <label class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer">
-                <input type="checkbox" ${t.done ? 'checked' : ''} ${appState.childLock ? 'disabled' : ''} onchange="toggleWeeklyTaskDone('${dayName}', '${t.person}', '${t.id}')" class="rounded shrink-0" />
-                <span class="${t.done ? 'line-through text-slate-400' : 'text-slate-800 font-medium'} truncate">${t.person}${t.time ? ` · ${t.time}` : ''}: ${t.text}</span>
-              </label>
-            </li>
-          `).join('');
-        }
+        const items = [...(dayPlan.S || []).map((t) => ({ ...t, person: 'S' })), ...(dayPlan.E || []).map((t) => ({ ...t, person: 'E' }))];
+        tasksList.innerHTML = !items.length ? '<li class="text-xs text-slate-500">Keine Wochenaufgaben für heute.</li>' :
+          items.map((t) => `<li class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs"><label class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer"><input type="checkbox" ${t.done ? 'checked' : ''} ${appState.childLock ? 'disabled' : ''} onchange="toggleWeeklyTaskDone('${dayName}', '${t.person}', '${t.id}')" class="rounded shrink-0" /><span class="${t.done ? 'line-through text-slate-400' : 'text-slate-800 font-medium'} truncate">${t.person}${t.time ? ` · ${t.time}` : ''}: ${t.text}</span></label></li>`).join('');
       }
-
       const starsText = document.getElementById('dailyStarsText');
-      if (starsText) {
-        starsText.textContent = `${appState.fridaStars || 0} Sterne gesammelt`;
-      }
+      if (starsText) starsText.textContent = `${appState.fridaStars || 0} Sterne gesammelt`;
     }
 
     function renderAll() {
@@ -3118,23 +2397,11 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      syncInputsFromState();
-      renderAll();
-      // Deep-Link beim QR-Code-Scan (?box=ID) automatisch öffnen
-      const params = new URLSearchParams(window.location.search);
-      const boxParam = params.get('box');
+      syncInputsFromState(); renderAll();
+      const boxParam = new URLSearchParams(window.location.search).get('box');
       if (boxParam) {
-        appState.viewMode = 'classic';
-        appState.activeSection = 'storage';
-        renderSectionFilter();
-        renderViewVisibility();
-        setTimeout(() => {
-          const el = document.getElementById(`storage-box-card-${boxParam}`);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            el.classList.add('ring-4', 'ring-violet-400');
-          }
-        }, 150);
+        appState.viewMode = 'classic'; appState.activeSection = 'storage'; renderSectionFilter(); renderViewVisibility();
+        setTimeout(() => { const el = document.getElementById(`storage-box-card-${boxParam}`); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('ring-4', 'ring-violet-400'); } }, 150);
       }
       if (appState.syncSettings?.nasUrl) pullStateFromNas(false);
       else if (appState.syncSettings?.cloudRoom && appState.syncSettings?.cloudAnonKey) pullStateFromCloud(false);
