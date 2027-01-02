@@ -93,17 +93,20 @@
           >
             🔗 Sync &amp; NAS
           </button>
+  <!-- Benachrichtigungs-/Toast-Leiste -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-3 sm:px-0 pointer-events-none"></div>
 
-          <button
-            id="btnChildLock"
-            type="button"
-            onclick="toggleChildLock()"
-            class="px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold transition"
-            title="Kindersicherung für Dæly-Heute umschalten"
-          >
-            🔓 Kindersperre
-          </button>
-        </div>
+  <!-- Dezenter Erinnerungs-Banner bei ungesicherten Cloud-Änderungen -->
+  <div id="unsavedCloudBanner" class="hidden fixed bottom-4 left-4 z-40 max-w-md w-[calc(100%-2rem)] sm:w-auto px-4 py-3 rounded-2xl bg-red-900 text-red-50 border border-red-700 shadow-xl flex items-center justify-between gap-3 text-xs">
+    <span class="font-semibold">⚠️ Ungesicherte Änderungen – bitte in der Cloud sichern!</span>
+    <button
+      type="button"
+      onclick="saveCloudSettingsAndSync('push')"
+      class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold shrink-0 transition"
+    >
+      ↑ Jetzt sichern
+    </button>
+  </div>
       </div>
 
       <!-- Konfigurationsbereich für NAS-Speicherpfad/Endpunkt und Cloud-Sync -->
@@ -1611,32 +1614,32 @@
           { id: 'box-1', name: 'Kiste 1 · Deko', location: 'Keller', content: 'Weihnachtsdeko, Lichterketten' },
           { id: 'box-2', name: 'Kiste 2 · Camping', location: 'Garage', content: 'Gaskocher, Heringe, Taschenlampen' }
         ],
+        fridaStars: 0,
         fridaTasks: createDefaultFridaTasks(),
         treasureChests: createDefaultTreasureChests(),
-        wishlists: [{ id: 'wl-1', text: 'Buntes Bilderbuch & Sternenlampe', person: 'F' }],
-        fridaStars: 3,
-        dismissedEveWasteDate: null
+        wishlists: [],
+        wishlistPeople: ['F', 'S', 'E'],
+        houseRooms: JSON.parse(JSON.stringify(DEFAULT_HOUSE_ROOMS)),
+        dismissedEveWasteDate: ''
       };
     }
 
-    let appState = loadInitialState();
-
-    function loadInitialState() {
+    function loadState() {
+      const base = createDefaultState();
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createDefaultState();
+        if (!raw) return base;
         const parsed = JSON.parse(raw);
-        const base = createDefaultState();
-        const merged = {
+        if (!parsed || typeof parsed !== 'object') return base;
+        return {
           ...base,
           ...parsed,
-          calendarView: parsed.calendarView === 'week' ? 'week' : 'month',
-          calendarWeekStartIso: parsed.calendarWeekStartIso || base.calendarWeekStartIso,
+          syncSettings: { ...base.syncSettings, ...(parsed.syncSettings || {}) },
           calendarFeeds: Array.isArray(parsed.calendarFeeds) ? parsed.calendarFeeds : base.calendarFeeds,
           wasteDates: Array.isArray(parsed.wasteDates) && parsed.wasteDates.length ? parsed.wasteDates : base.wasteDates,
           weeklyPlan: normalizeWeeklyPlan(parsed.weeklyPlan),
           cleaningPlan: normalizeCleaningPlan(parsed.cleaningPlan),
-          specialEvents: Array.isArray(parsed.specialEvents) ? parsed.specialEvents : base.specialEvents,
+          specialEvents: Array.isArray(parsed.specialEvents) ? parsed.specialEvents : [],
           todos: Array.isArray(parsed.todos) ? parsed.todos : base.todos,
           projectLists: ensureNuggetProjectList(parsed.projectLists),
           storageBoxes: Array.isArray(parsed.storageBoxes) ? parsed.storageBoxes : base.storageBoxes,
@@ -1644,15 +1647,54 @@
           treasureChests: Array.isArray(parsed.treasureChests) ? parsed.treasureChests : base.treasureChests,
           wishlists: Array.isArray(parsed.wishlists) ? parsed.wishlists : base.wishlists
         };
-        merged.specialEvents = merged.specialEvents.filter((ev) => !isWasteEventForCategory(ev, 'E_private'));
-        return merged;
-      } catch (err) {
-        return createDefaultState();
+      } catch (_) {
+        return base;
       }
     }
 
+    let appState = loadState();
+    let hasUnsavedCloudChanges = false;
+    let isCloudSyncInProgress = false;
+
+    function updateUnsavedCloudUI() {
+      const banner = document.getElementById('unsavedCloudBanner');
+      const syncBtn = document.getElementById('btnSyncSettings');
+      if (banner) banner.classList.toggle('hidden', !hasUnsavedCloudChanges);
+      if (syncBtn) {
+        if (hasUnsavedCloudChanges) {
+          syncBtn.classList.remove('border-slate-300', 'bg-white', 'text-slate-800');
+          syncBtn.classList.add('border-red-600', 'bg-red-600', 'text-white', 'ring-2', 'ring-red-300');
+          syncBtn.textContent = '⚠️ Sync & NAS (sichern!)';
+        } else {
+          syncBtn.classList.remove('border-red-600', 'bg-red-600', 'text-white', 'ring-2', 'ring-red-300');
+          syncBtn.classList.add('border-slate-300', 'bg-white', 'text-slate-800');
+          syncBtn.textContent = '🔗 Sync & NAS';
+        }
+      }
+    }
+
+    function markCloudChangesUnsaved() {
+      hasUnsavedCloudChanges = true;
+      updateUnsavedCloudUI();
+    }
+
+    function clearCloudChangesUnsaved() {
+      hasUnsavedCloudChanges = false;
+      updateUnsavedCloudUI();
+    }
+
+    window.addEventListener('beforeunload', (e) => {
+      if (hasUnsavedCloudChanges) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (_) {}
+      if (!isCloudSyncInProgress) {
+        markCloudChangesUnsaved();
+      }
       if (appState.syncSettings?.nasUrl) pushStateToNas(false);
       if (appState.syncSettings?.cloudRoom && appState.syncSettings?.cloudAnonKey) pushStateToCloud(false);
     }
@@ -1697,8 +1739,11 @@
       };
       appState.specialEvents = appState.specialEvents.filter((ev) => !isWasteEventForCategory(ev, 'E_private'));
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      isCloudSyncInProgress = true;
       renderAll();
       syncInputsFromState();
+      isCloudSyncInProgress = false;
+      clearCloudChangesUnsaved();
       return true;
     }
 
@@ -1767,6 +1812,7 @@
           body: JSON.stringify([{ room, payload: appState, updated_at: new Date().toISOString() }])
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        clearCloudChangesUnsaved();
         if (notify) showToast('Datenstand in der Cloud gesichert.', 'success');
       } catch (err) {
         if (notify) showToast(`Cloud-Speichern fehlgeschlagen (${err.message}).`, 'warn');
